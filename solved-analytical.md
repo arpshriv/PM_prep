@@ -706,3 +706,88 @@ Guardrail in both directions: if too high, users feel the overview is an ad vehi
 - **Click-out disambiguation table**: distinguished success click-out (cited source) from failure click-out (ignoring overview, clicking organic) — most candidates treat all click-out as negative
 - **Publisher CTR as existential guardrail**: not just a quality signal — a structural risk to the content flywheel
 - **Three biases with category + fix**: training data skew, adoption ramp, query type — each with segment-level fix
+
+# Model Answer: "The design team wants to show 3 videos per screen instead of 2. How would you discuss this with designers? How would you measure success? If 3 videos reduces CTR, what would you do next?"
+
+**Product**: YouTube mobile feed (home/discovery surface)
+**Framework**: Hybrid Product Sense + Analytical/Tradeoff
+
+---
+
+### Clarify & Push Back Before Solving
+
+Before agreeing this is even the right change, I'd ask the design team three things:
+
+1. **What problem is this solving?** Is there a UX research finding, a support-ticket pattern, or a metric regression (e.g., declining scroll depth, declining session starts) that motivated this? Or is this an aesthetic/density preference without a tied metric?
+2. **What's the hypothesis for why 3 videos helps?** My working assumption: more videos visible per screen → faster visual scanning → shorter time-to-click → more discovery per session, with a secondary benefit of more ad inventory per scroll.
+3. **What alternatives were considered?** Smaller thumbnail padding, adjustable density (user-controlled), or testing 3-per-screen only on larger devices (tablets, foldables) where density is naturally less costly. I wouldn't want to greenlight a global layout change without knowing cheaper/lower-risk variants were considered first.
+
+This isn't obstruction — it's making sure we're solving a real, measured problem before committing engineering and risking a core surface. Once I have a clear hypothesis, I'd move to trade-off analysis and propose we test it, not ship it.
+
+---
+
+### The Core Trade-off
+
+**What we gain**: Faster visual scanning (more options in one glance), potentially fewer swipes needed to reach a decision, more ad slots per scroll (revenue upside).
+
+**What we risk**: Reduced thumbnail size — the main lever that makes 3-per-screen possible — degrades legibility of thumbnails/titles, which disproportionately hurts:
+- **Low-vision / partially sighted users** who rely on visual scanning and larger thumbnail cues — this is the segment with the highest risk, since totally blind users primarily use audio-based accessibility tools (screen readers, voice navigation) and are largely insulated from a purely visual density change.
+- **Small-screen device users** where 3-per-screen compresses thumbnails hardest.
+- **Ad legibility**: smaller ad units may also see reduced CTR, directly hitting revenue even as impression count rises — a trade-off design may not have modeled.
+
+### Users / Segments Affected
+
+| Segment | Impact |
+|---|---|
+| Fully-sighted, standard device | Moderate — some annoyance risk, but adaptable |
+| Low-vision / partially sighted | High — most exposed to legibility loss; deprioritize this format for them, or exempt via accessibility settings |
+| Fully blind (audio-first navigation) | Low — largely unaffected, since they don't rely on visual scan density |
+| Small-screen device users | High — thumbnail compression is most severe here |
+
+**Prioritize**: partially-sighted / low-vision users as the segment needing explicit protection (e.g., feature flag to opt out, or exclude from the 3-per-screen treatment entirely) — highest harm, lowest visibility in a typical A/B test unless segmented for deliberately.
+
+---
+
+### Recommended Path: A/B Test, Not a Global Ship
+
+Test 3-per-screen against the existing 2-per-screen control, segmented by device size and (where detectable) accessibility settings usage, before any global rollout.
+
+**NSM for the test: Feed CTR, broken down by screen position** (position 1, 2, 3) — this is tighter than overall watch hours or session duration, because it isolates the exact mechanism being changed (density/layout), rather than picking up downstream effects that could mask or exaggerate the real signal.
+
+**Secondary metrics**:
+- **Scroll depth** (do users reach further into the feed, or bail earlier — tests the "faster discovery" hypothesis directly)
+- **Time-to-first-click** (seconds from feed load to first video tap — the literal mechanism design is betting on)
+- **Session duration** (guardrail — are people spending the same or more total time, or leaving sooner)
+- **Ad CTR and ad viewability** (revenue-adjacent guardrail — smaller units could hurt monetization even if content CTR holds)
+
+**Guardrail**: Accessibility complaint rate / opt-out rate among users with larger font/display accessibility settings enabled — an early warning signal independent of aggregate CTR.
+
+---
+
+### If 3 Videos Reduces CTR — Diagnostic Branches, Each With an Action
+
+I wouldn't react to a CTR drop by reverting immediately — I'd decompose it first, because "CTR went down" has several very different underlying causes with different fixes:
+
+**Branch 1 — Is the drop concentrated in position 3 (the new slot) specifically, or uniform across all three positions?**
+- *If isolated to position 3*: The layout mechanism itself isn't broken — the newest/lowest slot is underperforming, likely because it's the least visually prominent (furthest down, smallest visual weight). **Action**: keep 2-video prominence for top positions, treat position 3 as a smaller "preview" tier rather than a full parity slot, and re-test.
+- *If uniform across all three*: The change degraded the whole feed experience, not just the new slot. **Action**: this points toward a genuine legibility/density problem — revert to 2-per-screen as default, but consider testing an intermediate density (e.g., larger thumbnails at 3-per-screen only for large-screen devices) rather than abandoning the concept entirely.
+
+**Branch 2 — Is scroll depth up while CTR is down?**
+- *If yes*: Users are scanning more content per session (discovery breadth increasing) but converting less per item — this could mean the *rate* is down mechanically (more impressions shown per click is expected math), while total engagement is actually healthy. **Action**: don't revert on CTR alone — check total clicks per session before deciding this is a real regression.
+- *If scroll depth is flat or down alongside CTR*: This is a genuine engagement regression, not a rate artifact. **Action**: proceed toward reverting or redesigning.
+
+**Branch 3 — Is the CTR drop concentrated in low-vision / small-screen segments?**
+- *If yes*: This confirms the accessibility hypothesis directly — the harm is real and localized. **Action**: exempt these segments via accessibility settings detection rather than reverting the change for everyone; ship 3-per-screen only where it doesn't cause harm.
+- *If the drop is uniform across all device/vision segments*: The problem isn't accessibility-specific — it's a general density/legibility issue. **Action**: broader revert or redesign is warranted.
+
+**The governing principle**: a single aggregate CTR number is not a decision — it's a prompt to decompose by position, by session-level behavior, and by segment before choosing revert, adjust, or ship.
+
+---
+
+### L6 Altitude Moves in This Answer
+
+- **Pushed back on the design ask with specific questions, not blanket resistance** — asked for hypothesis and alternatives before agreeing to build/test anything
+- **Segmented by actual accessibility mechanism** (visual scanning vs. audio navigation), not just a generic "accessibility" bucket — correctly identified partially-sighted users as most exposed, and fully-blind users as largely unaffected
+- **NSM tightly scoped to the mechanism under test** (position-level feed CTR), not a loose platform-wide metric that could mask the real signal
+- **Every diagnostic branch paired with a specific action** — never just "investigate further" without saying what changes based on what's found
+- **Distinguished a rate artifact from a real regression** (scroll depth up + CTR down ≠ automatically bad) before recommending any reversal
