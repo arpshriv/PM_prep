@@ -813,3 +813,170 @@ That's what organizing information and making it universally accessible looks li
 - **NSM measures meaningful engagement not vanity**: 10min + 3 exchanges filters for depth, not opens
 - **Mental health guardrails are non-negotiable**: crisis escalation + "made me feel worse" rate + hard self-harm keyword rule
 - **Imagine close**: specific person, specific emotional arc, all product bets visible in one scene
+
+  # Model Answer: "Build a shopping experience on YouTube. What would you build, and how would you measure success?"
+
+**Company**: YouTube/Google
+**Framework**: Canonical Product Sense (Comprehend)
+
+---
+
+### Comprehend: Clarify Goals & Assumptions
+
+**What does "shopping experience" mean here?** YouTube already has fragmented commerce touchpoints — product tags in Shopping ads, affiliate links in creator descriptions, Shopping Shelves under some videos. None of it is a coherent *experience* — it's disconnected surfaces bolted onto a video platform. The prompt is asking me to design the thing that ties intent-to-purchase together as one system.
+
+**Assumption**: US market first, mobile + CTV as primary surfaces (mobile for browsing/impulse, CTV for lean-back discovery), building within the existing YouTube app rather than a standalone shopping app.
+
+**Why should we care?**
+
+YouTube captures purchase intent at every stage of its funnel but monetizes almost none of it directly — the actual transaction happens elsewhere (advertiser site, in-store, Amazon). This is the **same undermonetization pattern as Google Maps**: massive intent signal, thin transaction capture. Shopping is the highest-leverage unmonetized surface on YouTube because:
+
+1. **Intent is already being harvested for free** — a user who watches a 12-minute "best running shoes 2026" review has told YouTube more purchase-intent signal than almost any other action on the internet, and today that signal mostly benefits Google Search retargeting, not YouTube itself.
+2. **The funnel already exists**: Shorts (high attention, low/latent intent) → long-form (intent formation, consideration) → currently a dead end, where the natural next step (purchase) happens off-platform.
+3. **CPM economics reward closing the loop**: intent-adjacent inventory already commands a premium; a verified in-platform purchase path would let YouTube capture commerce-attributed CPMs closer to Amazon's ($40-60 range) rather than standard display.
+
+**Mission**: "Give everyone a voice and show them the world" — creators already act as trusted product guides (reviews, hauls, tutorials); a real shopping experience turns that trust into a transaction path instead of losing it at the moment of conversion.
+
+**Strengths**: Massive intent-rich content library (reviews, unboxings, hauls); Google Shopping graph + merchant data; GPay for trusted payment; cross-surface signal (Search + YouTube history) for personalization; creator affiliate relationships already exist informally.
+
+**Weaknesses**: No merchant catalog infrastructure comparable to Amazon; brand-safety/quality perception gap (UGC content, not curated retail); YouTube has no return/dispute-resolution muscle; past commerce attempts (Shopping Shelf) have been thin, bolted-on features, not core product bets.
+
+**Macro trends**: Social commerce normalizing (TikTok Shop, Instagram Shopping) — consumers increasingly expect to buy where they discover; rising skepticism of ads generally, but creator recommendations retain trust; short-form video driving impulse-purchase behavior; AI-powered product matching lowering the cost of personalized commerce.
+
+**Competitors**:
+- **TikTok Shop**: Best-in-class algorithmic intent-matching and creator affiliate program (drove 30%+ of TikTok Shop GMV), but trust/fulfillment problems (counterfeits, returns) — the exact gap GPay could close.
+- **Instagram Shopping**: Native checkout, strong for fashion/beauty, but weaker discovery algorithm than TikTok.
+- **Amazon (incl. Amazon Live)**: Owns fulfillment, trust, and returns — the full loop — but lacks YouTube's depth of *consideration* content (long-form reviews, tutorials, comparisons).
+- **The real competitor**: the advertiser's own website, which is where 100% of YouTube-driven purchase intent currently resolves — clunky, inconsistent, and where YouTube captures zero commerce value today.
+
+### Goal
+
+**Capture the purchase moment that currently leaks off-platform by closing the loop between content-driven intent and transaction — turning YouTube's existing (and currently unmonetized) intent signal into commerce revenue, without requiring YouTube to become a full retailer.**
+
+---
+
+### Identify Users
+
+**Ecosystem**: Creators (product guides/affiliates), Consumers (intent spectrum), Merchants/Advertisers (supply + fulfillment), Platform.
+
+**Segmentation by purchase-intent stage** (behavioral, not demographic):
+
+| Segment | Behavior | Current experience |
+|---|---|---|
+| **Browsing/informational** | Watching for entertainment or education, no active purchase intent yet | Ads shown, mostly ignored |
+| **Consideration** | Actively comparing options ("best X for Y"), forming a decision | Watches reviews, may open a new tab to research further, but hasn't decided |
+| **Transactional** | Decision made, ready to buy — knows the exact product/model | Currently forced off-platform to a website that may not even have accurate inventory |
+
+**Prioritized segment: Transactional consumers**
+
+**Why:**
+1. **Highest conversion probability per session** — this user has already done the work of deciding; YouTube's job is to not lose them at the last step, not to persuade them.
+2. **Cleanest problem to solve first** — informational and consideration users require personalization/recommendation infrastructure (harder, slower). Transactional users need one thing: a reliable path from "I know what I want" to "I bought it."
+3. **De-risks the business bet** — proving commerce works for users who've already decided is the fastest way to validate whether YouTube-native commerce works at all, before investing in earlier-funnel discovery/AI-matching products.
+4. **Sets up the funnel for V2** — once the transactional layer works, consideration-stage users become "transactional users we help arrive faster" — a natural extension, not a new build.
+
+**Deprioritizing**: Browsing/informational users (no clear intent to act on yet — solving for them is a discovery/algorithm problem, not a shopping-experience problem) and consideration-stage users (requires comparison/recommendation tooling that depends on the transactional layer existing first).
+
+---
+
+You're right — good catch. Look at journey step 3: *"sometimes doesn't even show the specific model/color from the video"* — that's already pain point #2, editorialized into the journey narrative. Step 5 does the same thing with pain point about post-purchase support. The journey should be a **neutral walkthrough of what the user does**, and pain points should be a **separate diagnostic pass** over that journey — not restated, but *extracted* from it with frequency/severity reasoning attached.
+
+Here's the corrected version of that section:
+
+---
+
+### Report Needs: User Journey & Pain Points
+
+**Journey of a transactional consumer** (decided they want a specific pair of running shoes after watching a review) — neutral walkthrough, no diagnosis yet:
+
+1. Sees a product tag or "shop this" CTA on the video/ad
+2. Taps it → routed to the advertiser's website (in-app browser or external tab)
+3. Lands on the merchant's product listing page
+4. Reviews product details, decides to proceed
+5. Creates an account or checks out as guest, enters shipping/payment info
+6. Receives order confirmation, waits for delivery
+7. If there's a problem (wrong size, damaged item), contacts the merchant directly to resolve it
+
+**Pain points** (diagnosed by mapping frequency × severity onto the journey above, not restating it):
+
+1. **"The handoff breaks the moment"** (Journey step 2 → severity: HIGH, frequency: every transactional click) — The jump off-YouTube introduces friction and doubt at the exact point of highest intent. This is a structural failure point, not an occasional one — it happens on 100% of transactional-intent clicks.
+
+2. **"What I see isn't what I get"** (Journey step 3 → severity: HIGH, frequency: moderate-high) — Product listings often don't match the specific model/variant shown in the video; advertiser catalogs go stale while video content is evergreen. Diagnosed by comparing what step 1 promised against what step 3 actually delivers.
+
+3. **"I don't trust a checkout I've never seen before"** (Journey step 5 → severity: MEDIUM-HIGH, frequency: every new-merchant transaction) — Entering payment info on an unfamiliar site is a real hesitation point, especially for first-time purchases from a given advertiser. This is TikTok Shop's documented failure mode.
+
+**Deprioritized**: Post-purchase support (Journey step 7) — real pain, but solving the front half of the funnel has to work before the back half matters.
+
+---
+
+### Product Principles
+
+1. **Don't build a marketplace — build a bridge.** YouTube shouldn't try to become Amazon. It should make the existing merchant relationship (advertiser's product, advertiser's fulfillment) feel native, trustworthy, and fast — without YouTube owning inventory or logistics.
+2. **The product shown must be the product sold.** Any solution has to guarantee catalog accuracy in real time, or it just relocates pain point #2 instead of solving it.
+3. **Trust is inherited, not built from scratch.** Use GPay (established buyer protection, saved payment info) rather than asking users to trust a new checkout flow per-merchant.
+
+---
+
+### Solutions
+
+**Solution 1: In-App Verified Product Page + GPay Checkout** ✅ (MVP)
+
+When a user taps a product tag, instead of leaving YouTube, they see a native product page — pulled live from the merchant's product feed (not a static link), showing accurate price/stock/variant, with the exact model matched to what's shown in the video. Checkout happens via GPay, in-app, with saved payment/shipping info and Google's existing buyer protection.
+
+**Solution 2: Creator Affiliate Storefronts** (V2)
+
+Creators get a persistent, native "Shop" tab on their channel listing every product they've reviewed/recommended, with live pricing and availability, and they earn a commission on purchases — formalizing what's currently happening informally via description-box links.
+
+**Solution 3: AI Product Matching for Consideration-Stage Users** (V3)
+
+Once the transactional layer is proven, extend backward in the funnel — Gemini helps users who are still comparing ("which of these three running shoes is best for flat feet?") move toward a decision, then hands off into Solution 1's flow.
+
+**Why Solution 1 first, not 2 or 3**: Solution 1 is the foundational infrastructure — verified live catalog + native checkout — that both 2 and 3 depend on. Building creator storefronts or AI matching on top of a broken/off-platform checkout just adds more traffic into the same leaky funnel. Fix the leak first.
+
+**V1 explicitly excludes**: Full marketplace/inventory ownership, creator storefronts, AI-powered recommendation, and post-purchase dispute resolution beyond what GPay already provides.
+
+---
+
+### MVP
+
+Pilot with a small set of merchant partners (existing YouTube advertisers) who can provide a real-time product feed API — not scraped or manually updated listings. Start in **1-2 high-consideration, low-return-rate categories** (e.g., consumer electronics, footwear) where product specificity matters and impulse-driven cart abandonment is lower than in categories like fashion (sizing uncertainty) — this maximizes the odds V1 proves the concept cleanly. Cap initial merchant count low (handful of partners) to ensure feed reliability before scaling breadth.
+
+---
+
+### Success Metrics
+
+**NSM: Verified purchase completion rate** — % of product-page views (from the native, catalog-verified page) that result in a completed GPay purchase.
+
+*Why this, not add-to-cart*: Add-to-cart is a weaker signal — it doesn't resolve the actual pain points (trust, accuracy) unless it converts. Since V1 includes native checkout (not just a cart handoff), completed purchase is the real value moment: the user's intent was captured AND resolved without leaving YouTube.
+
+*Why rate, not raw volume*: Raw purchases can grow just by adding more merchants; rate isolates whether the *experience itself* is converting better than the old off-platform flow, which is the actual product bet being tested.
+
+**Revenue connection**: Verified purchase completion rate × sessions with transactional intent × AOV = incremental commerce revenue directly attributable to closing the handoff gap. Compare against baseline off-platform conversion rate for the same merchants to isolate the lift, not just absolute revenue.
+
+**Secondary metrics**:
+- Catalog accuracy rate (% of product pages where price/stock/variant matches merchant system in real time) — leading indicator for pain point #2
+- Checkout time (tap-to-purchase-confirmation) — leading indicator for pain point #1/#3
+- GPay attach rate (% of purchases using saved payment vs. re-entering info) — trust signal
+
+**Guardrail — Merchant catalog freshness / SLA compliance**: If merchant feeds go stale, we've just re-created the exact pain point (wrong model/inventory) inside a nicer wrapper. Track % of feed syncs completed within SLA; if this degrades, halt onboarding new merchants until fixed.
+
+**Bias**: **Category skew** — high-consideration categories (electronics) will show artificially strong completion rates because users arrive nearly decided already; this doesn't prove the experience generalizes to impulse-driven or sizing-uncertain categories (fashion, home goods) where return risk and hesitation are structurally higher. **Fix**: segment completion rate by category from day one; don't extrapolate pilot electronics/footwear results to a "shopping experience works on YouTube" claim without testing a higher-uncertainty category.
+
+---
+
+### Summarize — "Imagine..."
+
+"Imagine you just finished watching a review of a pair of trail running shoes — the reviewer showed the exact colorway, talked through the sizing, convinced you. You tap 'Shop this.' Instead of a new tab, a slow-loading site, and a size chart that doesn't match what you just watched, the exact shoe appears — same photos, same price, in stock. You tap once with GPay, using the card already saved from your last Google purchase. Fifteen seconds later, you're back watching the next video in your queue, and a shoebox is on its way.
+
+That's not YouTube becoming a store. That's YouTube finally finishing the sentence it was already halfway through — the intent it earned by being the place you go to decide, resolved without ever making you leave."
+
+---
+
+### L6 Altitude Moves in This Answer
+
+- **Named the strategic pattern before any feature**: same undermonetization structure as Maps — intent captured, transaction lost
+- **Behavior-based, funnel-stage segmentation**: informational → consideration → transactional, chosen for de-risking sequencing, not just "biggest segment"
+- **Solution ladder with explicit dependency logic**: Solution 1 as infrastructure that 2 and 3 require — not three independent ideas
+- **"Bridge, not marketplace" as the governing principle** — explicitly rejects the tempting-but-wrong "become Amazon" instinct
+- **NSM is purchase completion, not proxy engagement** — matches the actual V1 scope (checkout is in-app, so the value moment is real, not deferred)
+- **Bias section ties directly back to MVP category choice** — flags the exact risk of over-generalizing pilot results
