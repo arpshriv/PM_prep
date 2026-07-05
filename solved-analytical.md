@@ -791,3 +791,94 @@ I wouldn't react to a CTR drop by reverting immediately — I'd decompose it fir
 - **NSM tightly scoped to the mechanism under test** (position-level feed CTR), not a loose platform-wide metric that could mask the real signal
 - **Every diagnostic branch paired with a specific action** — never just "investigate further" without saying what changes based on what's found
 - **Distinguished a rate artifact from a real regression** (scroll depth up + CTR down ≠ automatically bad) before recommending any reversal
+
+-----
+
+# Model Answer: "Convince Google execs to keep growing YouTube Shorts. You can put 3 graphs in your slide deck. What graphs would you create?"
+
+**Product**: YouTube Shorts
+**Framework**: Canonical Analytical
+**Key framing**: This is a persuasion exercise, not a metrics-listing exercise. The audience is skeptical executives who already suspect the real tension: is Shorts' low-CPM watch time cannibalizing YouTube's high-CPM long-form watch time? Every graph must directly answer a doubt they already have — not just showcase growth.
+
+---
+
+### What is Shorts designed to do?
+
+YouTube Shorts is a vertical, short-form (up to 3 min) video format that competes for the same attention TikTok and Instagram Reels have captured. Structurally, it plays two roles simultaneously: (1) a standalone entertainment surface competing directly with TikTok, and (2) a top-of-funnel discovery layer that can graduate viewers into YouTube's higher-CPM long-form ecosystem.
+
+### Competitors
+
+- **TikTok**: Originated and perfected the format; an entire generation (Gen Z, increasingly Millennials) now defaults to short-form vertical video as a primary entertainment mode.
+- **Instagram Reels**: Meta's parity play — strong distribution via existing social graph, but without a comparable long-form ecosystem to funnel viewers into.
+- **The real competitive risk isn't Shorts vs. LFV — it's Shorts vs. TikTok/Reels.** If YouTube doesn't have a short-form product, that attention doesn't shift to YouTube LFV — it shifts entirely to a competitor. This is the single most important framing for the deck: not-having-Shorts is not neutral, it's a loss of attention to TikTok and Reels.
+
+### Why is Google investing?
+
+- **Mission**: "Give everyone a voice and show them the world" — Shorts lowers the production barrier to near-zero (no editing skill, no equipment) compared to long-form, meaning far more people can become creators, not just consumers. This is a distinct mission argument from LFV, not a repeat of it.
+- **Ecosystem impact**: Shorts acts as a discovery/trailer mechanism — creators use it to surface content that pulls viewers into their long-form catalog, and new creators use it as a lower-barrier entry point into the YouTube ecosystem entirely.
+- **Revenue**: Currently monetized via ads inserted between Shorts, at meaningfully lower CPM than long-form — this is the exact number-sounding-bad fact that makes execs nervous, and the deck has to reframe it correctly: the alternative isn't "the same attention at higher CPM," it's "no attention at all, captured by a competitor."
+
+### Goal (stated explicitly — the spine the graphs ladder to)
+
+**Defend and grow YouTube's total share of short-form attention against TikTok and Reels, using Shorts as both a standalone product and a funnel into YouTube's higher-CPM long-form ecosystem — without materially cannibalizing existing long-form watch time.**
+
+Everything in the deck exists to prove this goal is being achieved, or to honestly show where it isn't and what we'd do about it.
+
+### When do users derive value?
+
+- **Consumers**: entertained in short, low-commitment sessions; discover creators/content they wouldn't have found via long-form search or recommendations.
+- **Creators**: reach a lower-barrier audience faster, and use Shorts as a "trailer" that pulls viewers toward their long-form catalog.
+- **Google**: captures attention that would otherwise fully migrate to TikTok/Reels, and converts a portion of it into long-form, higher-CPM watch time over time.
+
+---
+
+### The 3 Graphs
+
+**Graph 1 — Short-form video market share: YouTube Shorts vs. TikTok vs. Reels, monthly, as % of total SFV consumption**
+
+*X-axis*: Month. *Y-axis*: % share of total SFV watch time across the three platforms (or total SFV market size + Shorts' share overlaid).
+
+*What it proves*: If total SFV consumption in the market is flat or growing, and Shorts' share of that pie is flat or growing, this demonstrates that users aren't choosing Shorts *instead of* TikTok — they're doing both, and any attention YouTube doesn't capture via Shorts isn't recovered by LFV, it's lost to a competitor entirely. This directly answers the unspoken exec question: "why not just let this format live on TikTok and focus resources on LFV?" — because that attention doesn't come back.
+
+**Graph 2 — Total platform watch hours (Shorts + LFV combined): Shorts-heavy users vs. a matched cohort of non-Shorts users, over time**
+
+*X-axis*: Time (weekly, trailing 12 months). *Y-axis*: Total watch hours per user (both formats summed), two cohort lines.
+
+*What it proves*: This is the direct cannibalization test. If Shorts-heavy users show *higher* total watch hours than the matched non-Shorts cohort (not just higher Shorts hours), that's the single strongest piece of evidence that Shorts isn't stealing from LFV — it's expanding total engagement. If the lines converge or invert, that's the honest signal the strategy needs rebalancing (see trade-off section below).
+
+**Graph 3 — New-to-YouTube user funnel: % of new users whose first session was a Shorts view, and their subsequent 30-day long-form conversion + WoW retention, per cohort month**
+
+*X-axis*: Cohort month (when the user joined). *Y-axis*: Two lines — % of that cohort that watched ≥1 long-form video within 30 days, and WoW retention rate.
+
+*What it proves*: This answers "is Shorts actually a funnel, or just a standalone habit that never converts?" If new users acquired via Shorts increasingly convert to long-form viewing and retain well, Shorts is functioning as intended — a top-of-funnel acquisition channel, not a dead-end distraction.
+
+---
+
+### If Graph 2 shows real cannibalization (the honest counterfactual)
+
+If Shorts-heavy users show *lower* total watch hours than the non-Shorts cohort, I wouldn't argue the graph away — I'd present the trade-off honestly and pivot to a different case for continued investment:
+
+1. **Check whether the drop is offset by ad-load/monetization efficiency** — even if watch hours shift toward lower-CPM Shorts, if Shorts ad load or CPM has been improving (e.g., new ad formats, better targeting), total revenue per user might still be flat or growing. This reframes the conversation from "watch hours" to "revenue per user," which is the metric execs actually care about.
+2. **If revenue per user is also declining**, the honest recommendation shifts: continue defending market share (Graph 1's argument doesn't disappear — losing the format entirely to TikTok is still worse), but rebalance investment toward Shorts monetization efficiency (ad load, CPM improvement) rather than pure growth, and set an explicit revenue-per-user floor as a guardrail for how far cannibalization can go before the calculus changes.
+
+Naming this branch matters because a credible strategic recommendation isn't "grow Shorts unconditionally" — it's "grow Shorts, defended by this evidence, with this specific fallback if the evidence turns."
+
+---
+
+### Guardrail (not part of the 3 graphs, but worth flagging in Q&A)
+
+**Ad revenue per total platform hour (Shorts + LFV blended)** — the aggregate check that total monetization efficiency isn't silently eroding even while watch-hour graphs look healthy.
+
+### Bias
+
+**Cohort selection bias in Graph 2**: Shorts-heavy users may simply be more engaged YouTube users generally (self-selection), not users who became more engaged *because of* Shorts. **Fix**: match cohorts on pre-existing engagement level (e.g., watch hours in the 90 days *before* Shorts adoption) rather than comparing raw current-state cohorts, to isolate Shorts' causal effect rather than picking up a correlation with generally heavy users.
+
+---
+
+### L6 Altitude Moves in This Answer
+
+- **Named the exec's real objection before presenting any data** — every graph is a direct rebuttal, not a generic growth showcase
+- **Reframed the competitive frame correctly**: the alternative to Shorts isn't "more LFV," it's "that attention goes to TikTok entirely" — this single reframe does more work than any metric
+- **Stated the honest counterfactual**: what the recommendation becomes if the data doesn't support the thesis, rather than only presenting the favorable case
+- **Distinguished mission argument for Shorts specifically** (lower creation barrier) rather than reusing generic YouTube mission language
+- **Bias section attacks the exact mechanism that would make Graph 2 misleading** — self-selection into Shorts usage, not just a generic caveat
