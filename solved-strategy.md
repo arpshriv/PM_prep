@@ -361,3 +361,109 @@ That's your reference for Q211. Three things to internalize from it:
 - Sizing table — the 3-row table at the end (CTV / Shorts / Vernacular, Y1 vs. Y3) is the format to use when you have multiple bets. Takes 60 seconds to say out loud, makes the whole answer feel rigorous.
 - "Squeezed from both ends" framing — TikTok owns commercial intent on mobile, Netflix owns premium brand budgets on TV. YouTube is the middle. That's the structural problem that motivates all three bets. One sentence, sets up everything.******
 ------
+Worth naming honestly: it felt easy partly because the underlying insight (labor cost = the crux) is fairly intuitive once you're through the setup — but you didn't get there unprompted, and the strongest moments (thesis defense, sizing) both came after I pushed, not before. That's not a knock on the question being "easy" so much as a reminder that the version of this you'd face live has no one pushing you at 12 and 22 minutes. Worth treating the score as "solid with scaffolding," not "solid cold."
+
+## Score entry (repo format)
+
+```
+## 2026-07-05 — Non-Google — Strategy — FedEx Post-Autonomous-Vehicle CEO Pivot
+Question: "Imagine we live in a post-autonomous-vehicle world. You are the CEO of FedEx and you missed the boat. What are your actions?"
+Score: Thesis Clarity: 4/4, Market Knowledge: 3/4, Trade-off Reasoning: 3.5/4, Sizing: 4/4
+Overall: Solid Pass (~3.6/4 avg) — best Strategy session logged
+Key feedback: Thesis ("automation is survival play, not competitive play") was sharp and held under pressure. Sizing reversed the 1/4 Meta 10-yr-plan gap — equation-first, internally consistent, self-corrected the $300M-is-small concern without abandoning thesis. Gaps: missed FedEx's air cargo fleet in SWOT/bets (asymmetric automation timeline across ground vs. air); thesis, sizing, and NSM-revision all arrived after a coach push, not spontaneously; guardrails/metrics compressed under 35-min time pressure. Full simulated 35-min timed run — real interview conditions, live interrupts.
+---
+```
+
+---
+
+# Model Answer: "Post-autonomous-vehicle world. You're CEO of FedEx and missed the boat. What are your actions?"
+
+**Company**: FedEx (hypothetical CEO seat)
+**Framework**: Canonical Strategy
+**Key framing**: This isn't a "catch up on technology" question — it's a cost-structure survival question. Labor is FedEx's largest cost line; autonomous competitors have structurally eliminated it. The thesis has to name that precisely, not gesture at "falling behind on innovation."
+
+---
+
+### Break the Prompt
+
+**"Post-autonomous-vehicle world"**: self-driving trucks/last-mile vehicles and drone delivery are mature and deployed at scale industry-wide. **"Missed the boat"**: FedEx has NOT automated — competitors have zero/near-zero dependency on human drivers, while FedEx still runs a fully human-driven ground fleet. This isn't a feature gap; it's a **cost-structure gap**.
+
+### Why This Matters
+
+FedEx is a logistics company moving parcels ground-to-ground (local, interstate) and air (international, overnight, via FedEx Express — one of the largest cargo airlines in the world). Labor — drivers, warehouse staff, pilots — is one of its largest cost lines. A fully-automated competitor has permanently removed that cost, removed labor-related uncertainty (strikes, union negotiation, benefits/sick-leave overhead), and can run operations near-continuously (no human shift limits). This is a **margin-structural threat**, not a marketing or service-quality gap — every automated competitor now has a durable cost advantage that compounds every year FedEx doesn't close it.
+
+### Competitive Landscape
+
+- **UPS**: Similar service model, comparable scale, competing on price with somewhat lower reliability/speed.
+- **USPS**: State-owned, price-competitive, weaker speed/reliability.
+- **DHL**: Private, strong international presence.
+- **Amazon**: Not a direct logistics competitor, but vertically integrated own last-mile fleet — the best reference case for how automation reshapes unit economics from the inside.
+- **Assume in this scenario**: leading competitors (UPS, DHL, and new automation-native entrants) have already deployed autonomous ground fleets and drone delivery at scale — FedEx is the structural laggard.
+
+### SWOT
+
+**Strengths**: Largest global ground logistics network; fastest point-to-point delivery reputation; strong international presence; **FedEx Express — one of the largest cargo airlines globally**, a defensible asset competitors can't easily replicate even in an automated-ground world (air-side automation, i.e., pilotless cargo aircraft, lags ground autonomy by years on regulatory and technical grounds — this is actually a relative strength, not a gap, in the near term).
+
+**Weaknesses**: High labor dependency across driving AND warehouse operations; margin compression from labor cost; no in-house autonomy/robotics technology stack.
+
+**Opportunities**: Automate ground fleet (leased/partnered, not built in-house); automate warehouse sorting/handling; drone-based last-mile delivery; leverage the air-cargo strength as a relative moat while automating ground.
+
+**Threats**: Costly, capital-intensive transition while already behind; union/labor backlash and potential strikes during transition; competitors already automated can undercut price to accelerate FedEx's customer attrition; drone deployment carries real safety/regulatory/environmental risk (airspace congestion, collision risk) not yet resolved industry-wide.
+
+### Thesis
+
+**"Automation is not a competitive differentiator here — it's a survival requirement. Every year FedEx doesn't close the labor-cost gap, competitors compound a structural cost advantage that eventually makes FedEx's pricing uncompetitive at any volume. The response has to be fast, partnership-led (not built in-house, since FedEx isn't a tech company), and sequenced to protect the one asset automation doesn't threaten in the near term — the air-cargo network."**
+
+### What I'm Explicitly NOT Doing
+
+1. **Not building autonomy technology in-house.** FedEx's core competency is logistics operations, not robotics/AI R&D. Competing with Amazon or Waymo on capability-building would be slow and likely inferior — partner or lease instead.
+2. **Not prioritizing air-side automation first.** Pilotless cargo aviation is both farther from regulatory approval and a smaller share of FedEx's cost structure relative to ground labor — ground automation is the higher-leverage, faster-payback bet.
+3. **Not treating this as a PR/innovation-messaging problem.** The fix has to show up in unit economics, not a press release about "FedEx embraces AI."
+
+### Bet 1: Autonomous Ground Fleet — Partner/Lease, Not Build (0-12 months)
+
+Lease or partner with autonomous vehicle providers (e.g., Waymo, or Amazon's autonomous fleet arm) for ground delivery trucks, rather than building proprietary technology. **Explicitly multi-source across ≥2 providers** to avoid the single-partner lock-in risk — a sole-source arrangement lets the partner dictate lease pricing over time, particularly with providers (like Amazon) with a track record of squeezing partners once dependency is established.
+
+**Interim step**: human-in-loop for the final truck-to-doorstep handoff while full drone/robotic last-mile isn't yet viable — a driver-turned-runner model, not full elimination on day one.
+
+**Sizing (illustrative back-of-envelope)**:
+- US population ~350M ÷ ~3.5 per household ≈ 100M households
+- Assume 30% of households receive a package on any given day ≈ 30M households/day
+- FedEx market share ~25% → ~7.5M FedEx packages/day
+- Assume 100 packages/driver/day → ~75,000 drivers
+- Driver cost: ~$30K salary + ~$12K benefits ≈ $42K/driver/year → 75,000 × $42K ≈ **~$3.15B/year in eliminated driver cost**
+- Lease cost: 75,000 trucks × $100/truck/day × 365 ≈ **~$2.7B/year**
+- **Net Year-1 savings: ~$300-450M** — modest relative to FedEx's overall scale, but this is the validation step, not the ceiling. Savings compound as (a) lease costs renegotiate downward with scale/multi-sourcing leverage, and (b) Bets 2 and 3 layer additional labor elimination on top of the same fixed base.
+
+### Bet 2: Warehouse Automation (1-3 years, parallel track)
+
+Automate sorting, package handling, and intra-warehouse logistics via robotics partnerships (not building robots in-house) — this closes the second-largest labor dependency (warehouse staff) and can actually **leapfrog** competitors who've automated ground but not warehouse operations, since fully automated warehouse-to-truck-to-door is the real end state.
+
+### Bet 3: Drone-Based Last-Mile Delivery (3-5 years)
+
+Two possible configurations: truck-to-doorstep drone handoff (drone launches from the parked delivery truck for the final short hop) or full warehouse-to-doorstep drone delivery. **Risk explicitly named**: at FedEx's delivery volume, warehouse-to-home drone delivery risks genuine airspace congestion, and collision/safety risk (drones striking power lines, telecom infrastructure, or each other) is a real operational and PR hazard — this bet should launch narrower (truck-to-doorstep hybrid first) before attempting full point-to-point drone delivery.
+
+### Metrics
+
+**NSM: % of total packages delivered autonomously per week** — tracks the actual mechanism being bet on (automation penetration), not a lagging financial output. This is the right north star *during* a transformation, where the goal is proving out the automation curve, not immediately maximizing profit.
+
+**Secondary**: Cost per autonomous package/week vs. cost per non-autonomous package/week — the direct proof point that automation is actually reducing unit economics, feeding the sizing thesis above.
+
+**Guardrails**:
+- **Support/incident cases attributable to automated delivery, per week** — quality signal; if automation is causing wrong deliveries or damage, this rises before it shows up anywhere else.
+- **Operational disruption incidents (strikes, warehouse/center closures) attributable to labor transition, per week** — directly tied to the union/labor backlash risk named in SWOT; catches the threat before it escalates to a full stoppage.
+
+### Trade-off Acknowledgment
+
+The Year-1 net savings ($300-450M) is modest relative to FedEx's scale — but the correct read isn't that the thesis is weak, it's that **Bet 1 alone is the validation step**, not the full value case. As Bets 2 and 3 compound onto the same eliminated labor base, and as multi-sourced lease costs renegotiate downward with scale, the cumulative savings trajectory is what actually closes the structural gap — this should be sized explicitly in a real answer (e.g., a rough Year-3/Year-5 cumulative projection) rather than asserted qualitatively.
+
+---
+
+### L6 Altitude Moves in This Answer
+
+- **Named the precise mechanism of "missed the boat"**: not a vague tech-lag, but a specific, quantifiable labor-cost structural disadvantage
+- **Air cargo fleet correctly reframed as a near-term relative strength**, not a second front to worry about — sequencing insight most candidates would miss
+- **Multi-sourcing as the explicit fix for partner lock-in risk**, not a vague "negotiate carefully" gesture
+- **Sizing equation stated before numbers, self-consistent, and honestly interpreted** (small Year-1 number reframed as validation-step, not thesis failure)
+- **Guardrails pulled directly from the risks named in SWOT** (union backlash → operational disruption metric; drone safety → incident tracking) rather than generic quality metrics
+- ------
