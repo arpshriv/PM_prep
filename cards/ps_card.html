@@ -1,0 +1,129 @@
+<!doctype html><html><head><meta charset="utf-8"><title>PS Index Card</title>
+<link rel="stylesheet" href="base.css"></head><body>
+
+<h1>Product Sense — Index Card</h1>
+<div class="sub">“Bring this technology to market.” · plan 20–25 min</div>
+<div class="flow">1 Clarify → 2 Understand the problem → 3 Why OpenAI + Mission → 4 Who (2×2) → 5 Build → 6 Close</div>
+
+<h2>1. CLARIFY <span>≈1 min</span></h2>
+<div class="q">What does it do, and how? · <b>Any tech limits?</b> · “Does it work for everyone?” · one assumption max, with a reason · state your plan.</div>
+<div class="q"><b>No limits given? Assume 3–4, slightly imperfect (never 100%):</b></div>
+<table>
+<tr><th style="width:26%">Limit</th><th>Comes back later as</th></tr>
+<tr><td>Accuracy — how often, how it fails</td><td>Correctness rule · never an “all-clear” · start where it’s most accurate · safest slice first</td></tr>
+<tr><td>Coverage — who / what it works on</td><td>Start box · “works for everyone?” · fairness</td></tr>
+<tr><td>Inputs / data it needs</td><td>The other end · privacy rule · cold start</td></tr>
+<tr><td>Speed &amp; cost</td><td>Real-time vs. later · paid tier · cost guardrail</td></tr>
+<tr><td>What it does NOT do</td><td>Scope · rules · the seeing-vs-acting gap</td></tr>
+<tr><td>Autonomy — suggests vs. acts</td><td>Guardrails · trust earned step by step</td></tr>
+</table>
+<div class="tip">Every limit you state must come back once. If it never does, don’t state it. · No tech given (e.g., “2035”)? Break the prompt word by word, then assume 3 capabilities + 1 thing it can’t do.</div>
+
+<h2>2. UNDERSTAND THE PROBLEM <span>≈6 min · out loud, curious, before OpenAI or segments</span></h2>
+<div class="q"><b>A. The tech — what’s new</b></div>
+<ol><li><b>In → out:</b> what does it take in, give back — <b>what was hidden before?</b></li>
+<li><b>Already out there?</b> Name 2 products that do something close → <b>what’s still broken with them?</b> That’s what’s new.</li>
+<li><b>Other end:</b> who is read, spoken for, recorded or copied? <b>Can they check it or object?</b></li></ol>
+<div class="q"><b>B. Purpose + breadth</b> <span style="color:#666">(before any pain · pause: “is this really it?”)</span></div>
+<ol start="4"><li><b>Purpose:</b> Why do people do this at all? → <b>Why does that matter?</b> (ask twice)</li>
+<li><b>Widen — one use per lens:</b> <b>feel</b> (mood) · <b>do</b> (tasks) · <b>connect</b> (who it brings closer) · <b>heal</b> (health, safety) · <b>play</b> (fun) · <b>grow</b> (better over time) · <b>replace</b> (what it makes unnecessary) · <b>others in the home</b> (kids, parents, pets). Skip only on purpose.</li>
+<li><b>Main reason vs side effect:</b> which use do people come for, and why? What happens <i>because of</i> it?</li>
+<li><b>Stretch each word</b> of the prompt: “what else could this mean?”</li></ol>
+<div class="tip">The two most different uses → your 2×2 benefit axis.</div>
+<div class="q"><b>C. Pain — about the main reason</b></div>
+<ol start="8"><li><b>How do people cope today</b> — even with ChatGPT?</li>
+<li><b>Where does coping go wrong?</b></li></ol>
+<div class="q"><b>D. Say it — two sentences</b></div>
+<ol start="10"><li><b>Crux</b> (an outcome, not a feature): <span class="say" style="display:inline">“It ___, so people can ___ that they can’t today, because today they ___. Without it: ‘I ___.’”</span></li>
+<li><b>Best + worst in ONE sentence:</b> <span class="say" style="display:inline">“It lets me ___; the same thing lets anyone ___.”</span> Danger from: <b>other end · user · at scale · bad actor</b> — use the one from the same place as the benefit; the rest go to the close.</li></ol>
+<div class="red">Remove-the-capability test on the crux: still true without this tech? → you’re at the category. · If the crux names a step or feature, it’s a solution.</div>
+
+<h2 class="pb">3. WHY OPENAI SHOULD BUILD THIS + MISSION <span>≈1–2 min · after the problem, before the 2×2</span></h2>
+<div class="q"><b>Ask: why is this OpenAI's problem to solve, not just any company's?</b> Walk these in order:</div>
+<table>
+<tr><th style="width:24%">Ask</th><th style="width:40%">Think about</th><th>Say</th></tr>
+<tr><td><b>1. What OpenAI wants</b> (assume it)</td><td>Breadth mission (AI for everyone) · trust and habit, since models are close and switching is cheap · subscriptions · safe AGI with people in control</td><td>“OpenAI likely wants ___.”</td></tr>
+<tr><td><b>2. Which strengths fit this problem</b></td><td>Daily habit + reach of ChatGPT · <b>memory / context</b> about the person · multimodal (voice, vision, video) · agents that act · safety and trust work</td><td>“This problem needs ___, which is what OpenAI already has.”</td></tr>
+<tr><td><b>3. Existing behavior</b></td><td>What do people <i>already</i> do in ChatGPT that this builds on?</td><td>“People already ___ in ChatGPT.”</td></tr>
+<tr><td><b>4. The gap it closes</b></td><td>What can't OpenAI do today? (no device, no social graph, solo tool, can't act in the physical world, “AI makes us lazy” story)</td><td>“OpenAI can't ___ today; this closes that.”</td></tr>
+<tr><td><b>5. Competitors</b> (always in a crowded market)</td><td>Who already owns this space, and what do they own? Where can OpenAI <i>not</i> win — and where can it?</td><td>“___ owns ___, so we win by ___ instead.”</td></tr>
+<tr><td><b>6. The price</b></td><td>Cost (compute, hardware) · trust risk · slower growth</td><td>“The price is ___ — worth it because ___.”</td></tr>
+</table>
+<div class="q" style="margin-top:6px"><b>Competitive assessment — do it whenever the space is crowded</b> (social media, search, messaging, productivity, devices, music/video, shopping). Four quick steps:</div>
+<table>
+<tr><th style="width:26%">Step</th><th style="width:44%">Ask</th><th>Example: AI-only social network</th></tr>
+<tr><td><b>1. Who owns it today</b></td><td>The 2–3 leaders, and the one thing each owns: the graph · distribution · content · device · habit</td><td>Meta and TikTok own the social graph and the feed (billions of daily users)</td></tr>
+<tr><td><b>2. Where OpenAI can't win</b></td><td>Head-on, what would it have to take from them?</td><td>Pulling people to one more feed to scroll</td></tr>
+<tr><td><b>3. Where OpenAI can win</b></td><td>What do leaders lack that OpenAI has (models + memory + daily making habit)? Or a moment they don't serve?</td><td>The moment of <i>making</i> something for your friends</td></tr>
+<tr><td><b>4. What it changes</b></td><td>How does this change what you build or who you start with?</td><td>Build the maker, not a destination — share to WhatsApp / Instagram</td></tr>
+</table>
+<div class="red">Competitors only count if they change what you build. A list of names with no decision after it is decoration.</div>
+<div class="say">“This fits OpenAI because it needs [strength], which OpenAI already has — and people already [behavior] in ChatGPT. It closes OpenAI's gap: [gap]. The price is [cost]. So I want a start that builds trust and habit, and that the other end would be glad exists.”</div>
+<div class="red">Mission fit alone is never enough · “trust and habit” or “frontier models” alone is a label — every AI company can say it. Name the strength this problem needs.</div>
+<div class="say">Mission: “Help [who] [do the new thing from the crux], so that [humanity-level outcome].”</div>
+<div class="tip">Other-end test: would the person on the other end be glad to read the mission?</div>
+
+<h2 class="pb">4. WHO — THE 2×2 <span>≈4 min · this is where you start making decisions</span></h2>
+<div class="say">“This can be very useful and also risky, so let me find where it’s most useful but still safe.”</div>
+<div class="q"><b>Step 1 — List 6–8 real uses</b> (incl. the scary ones). Blank? Run five people through it: you · partner/friend · coworker · parents · small business owner.</div>
+<div class="q"><b>Step 2 — Safety axis = WHEN it goes wrong:</b> <span class="say" style="display:inline">“This becomes dangerous when ___.”</span></div>
+<table>
+<tr><th style="width:28%">Axis</th><th style="width:36%">One side vs. other</th><th>Fits when…</th></tr>
+<tr><td>Whose face / data / voice</td><td>Only me vs. other people</td><td>It reads, copies or depicts people</td></tr>
+<tr><td>Who sees it</td><td>Private vs. shared / public</td><td>It creates or reveals something</td></tr>
+<tr><td>Who agreed</td><td>Everyone agreed vs. someone didn’t</td><td>A second person is involved</td></tr>
+<tr><td>How bad a mistake is</td><td>Easy to undo vs. hard to undo</td><td>Health, money, actions</td></tr>
+<tr><td>Can it be checked</td><td>Can verify vs. has to trust it</td><td>People act on its output</td></tr>
+<tr><td>Who’s affected</td><td>Adults vs. minors</td><td>Kids could use it or be in it</td></tr>
+<tr><td>Who acts</td><td>AI suggests vs. AI acts</td><td>Agents, bookings, robots</td></tr>
+</table>
+<div class="q"><b>Step 3 — Benefit axis = WHY they want it:</b> picture <b>two real people</b> who’d both use it for different reasons → <i>what’s different about why they came?</i> → test: <b>different product for each side?</b></div>
+<table>
+<tr><th style="width:22%">Axis</th><th style="width:36%">One side vs. other</th><th>What changes in the product</th></tr>
+<tr><td>Who it’s for</td><td>For myself vs. for someone else</td><td>Private, personal vs. shareable, gift-like</td></tr>
+<tr><td>The occasion</td><td>Everyday vs. a special moment</td><td>Quick, low-effort vs. polished, meaningful</td></tr>
+<tr><td>The relationship</td><td>Close circle vs. wider / public</td><td>Intimacy vs. reach, discovery</td></tr>
+<tr><td>Group size</td><td>One-to-one vs. a group</td><td>Personal vs. coordination</td></tr>
+<tr><td>What they bring</td><td>Make it myself vs. have it made</td><td>Tools, control vs. done for you</td></tr>
+<tr><td>Urgency</td><td>Exploring vs. need it now</td><td>Browse vs. one fast answer</td></tr>
+<tr><td>What they get</td><td>Practical vs. emotional</td><td>Speed, accuracy vs. warmth, meaning</td></tr>
+<tr><td>How often</td><td>One-off vs. ongoing</td><td>Magic first time vs. habit, memory</td></tr>
+<tr><td>The stage</td><td>Starting new vs. keeping it going</td><td>Onboarding vs. depth</td></tr>
+</table>
+<div class="tip">Say: “Some people want it for ___; others for ___. The first needs ___; the second needs ___ — so they’re different products.”</div>
+<div class="q"><b>Step 4 — Check the axes:</b> one safety + one benefit · situations, not demographics · not tech (accuracy/speed are limits) · independent.</div>
+<div class="q"><b>Step 5 — Fill every box with a real use</b> (not a risk label), same wording as your two sentences. Hard to fill? The axis is wrong.</div>
+<div class="q"><b>Step 6 — Decide out loud:</b> <b>Start</b> = safe side × most frequent/meaningful, with a strategic reason (compared to the other boxes, tied to OpenAI) · <b>what I give up</b> · <b>next</b> · <b>no-go</b> (with reason — consent only counts if people can freely say no) · <b>drift check</b> vs. mission (if it drifts: mission = long-term, start = near-term).</div>
+<div class="tip">Found a sharper crux later? Go back to the prompt and re-cut the segments.</div>
+
+<h2 class="pb">5. BUILD <span>≈11 min · everything stays inside the start box and uses the capability</span></h2>
+<div class="q"><b>Person:</b> name, one human detail, the moment they’re in.</div>
+<div class="say">“[Name] is one example of [a broader situation] — like [two everyday examples].”</div>
+<div class="tip">A situation, not a demographic · must live in the start box · their goal must match the mission.</div>
+<div class="q"><b>Sentence to prevent:</b> first person, two halves, the second half is the delta.</div>
+<div class="say">“___ — but ___.”</div>
+<div class="q"><b>Walk their day:</b> at each moment ask <i>what goes wrong, and what does it cost?</i></div>
+<div class="q"><b>Pains → pick 2:</b> pains differ by <b>type</b> (can’t read · can’t act · can’t be understood · costs the relationship · misses something serious), not by situation · “does one cause another?” → root · <b>pick 2 = the two halves of the sentence</b> · say what you’re NOT solving.</div>
+<div class="q"><b>Rules I’d hold no matter what (1–2):</b> from the danger, work within the tech limits.</div>
+<div class="q"><b>Three solutions → MVP:</b></div>
+<table>
+<tr><th style="width:28%">Option</th><th style="width:36%">What it is</th><th>Test against the sentence</th></tr>
+<tr><td><b>S1 — the tech alone</b></td><td>The capability in its simplest form</td><td>Usually fixes only one half</td></tr>
+<tr><td><b>S2 — tech + what OpenAI builds around it</b></td><td>+ ChatGPT, memory, voice, agents, or people; lives where the pain is felt</td><td>Usually fixes both → often the MVP</td></tr>
+<tr><td><b>S3 — bold / later</b></td><td>Further in the same direction as the mission (practice ground, shared, new surface)</td><td>Needs S1/S2 first → roadmap</td></tr>
+</table>
+<div class="say">“S1 helps with ___ but not ___; S2 does both. My MVP is S2, because ___. It only works because ChatGPT already ___.”</div>
+<div class="tip">Each solution: prevents both halves? · survives remove-the-tech? · fits the limits, rules and earlier choices? Stuck on S2/S3? Ask: when is the pain felt? what does OpenAI have (the agent, memory, people)? what’s the bold version?</div>
+<div class="q"><b>Key moment:</b> trigger → what they do → what they see / hear → how it feels.</div>
+<div class="q"><b>Design craft:</b> the first time (expectations, consent, show what it learned) · when it’s wrong (plain-word fix, confidence, safe fallback) · how it feels (the tone).</div>
+
+<h2>6. CLOSE <span>≈2 min · never cut</span></h2>
+<div class="q"><b>Risks traced:</b> <span class="say" style="display:inline">“Earlier I named [N] dangers — here’s where each is handled.”</span> One line each: <b>danger → rule or design that handles it → signal I’d watch.</b> Use the lenses you didn’t pick as the main danger, plus <b>minors</b>.</div>
+<div class="q"><b>Bet:</b> <span class="say" style="display:inline">“ChatGPT becomes where people go to ___ — because it finally ___.”</span></div>
+<div class="q"><b>One metric:</b> the magic moment, repeated.</div>
+<div class="q"><b>What would change my mind:</b> <span class="say" style="display:inline">“If [first use but no repeat], it’s [novelty] → I’d fix ___ first.”</span></div>
+<div class="q"><b>Imagine:</b> one person, one scene, the feeling.</div>
+
+<div class="check"><b>Clock check:</b> at 15 min you should be at the person · if late, cut the “what does that world look like?” discussion, never the close.<br>
+<b>Before you build:</b> remove-the-tech test on your sentence · <b>Before you stop:</b> risks traced · bet · metric · change my mind · Imagine.</div>
+</body></html>

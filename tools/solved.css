@@ -1,0 +1,19 @@
+@page { size: A4; margin: 14mm 14mm; }
+body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10pt; line-height: 1.42; color: #1a1a1a; }
+h1 { font-size: 15pt; border-bottom: 2px solid #2b5797; padding-bottom: 3px; margin-top: 0; }
+h1.doc-title { font-size: 20pt; border: none; }
+h2 { font-size: 12pt; color: #2b5797; margin: 14px 0 4px; }
+h3 { font-size: 10.5pt; margin: 10px 0 3px; }
+h2, h3 { page-break-after: avoid; break-after: avoid; }
+table { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: 9pt; page-break-inside: avoid; }
+th, td { border: 1px solid #bbb; padding: 3px 6px; vertical-align: top; text-align: left; }
+th { background: #eef2f7; }
+blockquote { border-left: 3px solid #888; background: #f6f8fa; margin: 5px 0 5px 6px; padding: 3px 9px; font-style: italic; }
+.q { page-break-before: always; }
+.q:first-of-type { page-break-before: auto; }
+nav#TOC { page-break-after: always; }
+nav#TOC ul { list-style: none; padding-left: 0; }
+nav#TOC > ul > li { margin: 6px 0; font-weight: 600; font-size: 11pt; }
+nav#TOC ul ul { display: none; }
+a { color: #1a1a1a; text-decoration: none; }
+hr { border: none; border-top: 1px solid #ccc; }
