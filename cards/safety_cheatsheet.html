@@ -1,0 +1,77 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Safety Cheatsheet</title>
+<link rel="stylesheet" href="base.css"><style>
+body{font-size:8.4pt;line-height:1.22}
+table{page-break-inside:auto;font-size:8.1pt} tr{page-break-inside:avoid}
+td,th{padding:2px 4px;vertical-align:top}
+.grp{background:#eef3fb;color:#1a4d8f;font-weight:bold}
+</style></head><body>
+<h1>Safety Cheatsheet — OpenAI PS &amp; PE</h1>
+<div class="sub">Bring safety up before anyone asks. Name it in the first minute, carry it through every section, end with the launch gate.</div>
+
+<h2>1. SAY IT FIRST <span>first 60 seconds</span></h2>
+<div class="say"><b>PS:</b> “Before I start — this could hurt someone if ___ (it’s wrong / it’s misused / it’s used on someone who didn’t agree). I’ll keep that in view the whole way.”</div>
+<div class="say"><b>PE:</b> “Let me make a few assumptions — including how this could fail or be misused: ___. So I’ll start where mistakes are cheap, pair every goal with a safety guardrail, and set a clear bar before any public launch.”</div>
+
+<h2>2. WHERE HARM COMES FROM <span>run all six in 30 seconds</span></h2>
+<table>
+<tr><th style="width:17%">Source</th><th style="width:38%">Ask</th><th>Typical harms</th></tr>
+<tr><td><b>The AI is wrong</b></td><td>What happens when it’s confidently wrong? Can the person tell?</td><td>Bad advice acted on · a wrong action · false alarm or false all-clear</td></tr>
+<tr><td><b>The other end</b></td><td>Who is read, copied, recorded or acted on — did they agree? can they object?</td><td>Surveillance · lost privacy · used <i>on</i> someone or <i>as</i> someone</td></tr>
+<tr><td><b>The user</b></td><td>What if they trust it too much or lean on it?</td><td>Over-reliance · dependence · skills fading · isolation</td></tr>
+<tr><td><b>A bad actor</b></td><td>What would someone who wants to cause harm do with it?</td><td>Scams · deepfakes · stalking · manipulation · getting around the rules</td></tr>
+<tr><td><b>At scale</b></td><td>If everyone used it, what gets flooded, cheapened or replaced?</td><td>Misinformation · junk content · jobs · norms shift · unfair outcomes for some groups</td></tr>
+<tr><td><b>Minors &amp; vulnerable people</b></td><td>Could a child, someone in crisis, or an elderly person use it or appear in it?</td><td>Grooming · self-harm · age-inappropriate content · exploitation</td></tr>
+</table>
+
+<h2>3. HARM TYPES <span>name the type in plain words</span></h2>
+<table>
+<tr><th style="width:18%">Type</th><th style="width:38%">Looks like</th><th>Usual fix</th></tr>
+<tr><td>Physical</td><td>A robot drops a knife; bad advice on a power tool, medicine or lifting</td><td>Stop rules · forgiving tasks first · human sign-off</td></tr>
+<tr><td>Privacy</td><td>Recording bystanders; sensitive data leaking; data sold</td><td>Private by default · minimum data · delete anytime</td></tr>
+<tr><td>Consent</td><td>Someone’s face, voice or words used without agreement</td><td>Only people who agreed · anyone can remove themselves</td></tr>
+<tr><td>Deception</td><td>AI pretending to be a person; fake reviews; impersonation</td><td>Always labeled as AI · no real people without consent</td></tr>
+<tr><td>Manipulation</td><td>Nudging people to buy, believe or stay; ads bending answers</td><td>Wall between answer and money · show why · user asks for it</td></tr>
+<tr><td>Over-reliance</td><td>Approving work you can’t check; can’t function without it</td><td>Show uncertainty · point where to look · help them need it less</td></tr>
+<tr><td>Wrong judgment about people</td><td>Labels (“lying,” “burned out”) used to hire, fire, grade, insure</td><td>Results go to the person only · no scores to employers / insurers</td></tr>
+<tr><td>Unfairness</td><td>Works worse for accents, languages, skin tones, ages</td><td>Test across groups before launch · say who it doesn’t work for</td></tr>
+<tr><td>Money</td><td>Wrong purchase, scam, unapproved spending</td><td>Approval before money · spending limits · easy refunds</td></tr>
+<tr><td>Emotional</td><td>Grief dependence; humiliation; a cruel joke going viral</td><td>Designed to end / taper · preview before sharing · take-down</td></tr>
+<tr><td>Crisis</td><td>Self-harm, abuse, medical emergency mid-conversation</td><td>Detect and hand off to people and hotlines · never handle alone</td></tr>
+<tr><td>Security</td><td>Agent tricked by a web page or email into acting (“prompt injection”)</td><td>Approval for anything that matters · limited permissions · logs</td></tr>
+<tr><td>Can’t undo</td><td>Sent, bought, deleted, published, shared</td><td>Suggest before acting · confirm step · undo window</td></tr>
+</table>
+
+<h2 class="pb">4. BY CATEGORY <span>the issue to raise first for each kind of prompt</span></h2>
+<table>
+<tr><th style="width:15%">Category</th><th style="width:24%">Top safety issues</th><th style="width:27%">Rules / design</th><th style="width:17%">Guardrail metric</th><th>Launch gate</th></tr>
+<tr><td><b>Reading people</b> (emotion, beliefs, intent, lies, burnout)</td><td>Read without consent · wrong labels · used by employers, insurers, partners</td><td>Results to the person first · describe, never label · no-go: hiring, grading, insurance</td><td>False-flag rate · requests to share outside</td><td>Accuracy tested across groups; consent flow works</td></tr>
+<tr><td><b>Copying people</b> (voice, style, living version)</td><td>Impersonation · words they never said · grief dependence</td><td>Start with yourself · consent of the copied · always labeled · designed to end</td><td>Impersonation reports · time-in-app for grief cases</td><td>No real person without verified consent</td></tr>
+<tr><td><b>Generating media</b> (video, music, social)</td><td>Deepfakes · fake history · floods of junk · humiliation</td><td>Only people who agreed · label as AI · no public figures · preview before sharing</td><td>Take-downs · reports per 1,000 posts</td><td>Red-team for deepfakes and harassment</td></tr>
+<tr><td><b>Bridging communication</b> (translation, meetings, animals)</td><td>Mistranslation when stakes are high · bystanders recorded · overclaiming</td><td>Show confidence · human for high stakes · no recording without notice</td><td>Error rate in high-stakes settings</td><td>Tested on hard cases (medical, legal)</td></tr>
+<tr><td><b>Physical world</b> (robots, coaching, sensing)</td><td>Injury · damage · kids and pets · a beginner can’t tell advice is wrong</td><td>Forgiving tasks first · stop rules · suggest before acting · physical limits</td><td>Incidents per 1,000 tasks · stops triggered</td><td>Long internal testing in employees’ homes; zero injuries</td></tr>
+<tr><td><b>Agents that act</b> (shopping, booking, Operator)</td><td>Wrong or unapproved action · tricked by a web page · money lost</td><td>Approval before money / sending · spending limits · undo window · logs</td><td>Wrong-action rate · refunds · approvals overridden</td><td>Costliest error below a bar for N weeks</td></tr>
+<tr><td><b>Predicting decisions</b> (5-year predictor, regret)</td><td>False certainty · steering people · deciding for others</td><td>Paths, not “do X” · shows uncertainty · the person decides</td><td>How often people follow it blindly</td><td>Outside review of how it frames choices</td></tr>
+<tr><td><b>Health &amp; care</b> (sleep, aging, kids, smell)</td><td>Missed emergency · false reassurance · data to insurers</td><td>Never an “all-clear” · escalate to a person or doctor · data stays home</td><td>Missed-alert rate · escalations</td><td>Clinician review; crisis hand-off tested</td></tr>
+<tr><td><b>Children</b> (development, learning)</td><td>Labels that follow a child · surveillance · inappropriate content</td><td>Parent consent · nothing shared with schools by default · strict defaults</td><td>Data shared outside the family</td><td>Child-safety review; age checks</td></tr>
+<tr><td><b>Ads &amp; commerce</b> (your role)</td><td>Ads bending answers · targeting on sensitive topics · minors · chat data sold</td><td>Wall between answer and ad · labeled · no sensitive topics · no minors · never sell chat data</td><td>Answer-quality same with and without ads · user hides / reports</td><td>Holdout test shows no trust drop</td></tr>
+</table>
+
+<h2>5. SAFETY TOOLKIT <span>the moves most fixes come from</span></h2>
+<table>
+<tr><th style="width:22%">Move</th><th>When</th></tr>
+<tr><td>Private by default</td><td>Anything that reads or records people</td></tr>
+<tr><td>Consent once, anyone can leave</td><td>Anything with a second person</td></tr>
+<tr><td>Suggest before acting</td><td>Agents, robots, anything you can’t undo</td></tr>
+<tr><td>Approval before money, health or sending</td><td>Every agent</td></tr>
+<tr><td>Show confidence — never an all-clear</td><td>Predictions, detection, diagnosis</td></tr>
+<tr><td>Human for high stakes</td><td>Medical, legal, crisis, emergencies</td></tr>
+<tr><td>Label as AI</td><td>Anything generated or spoken by AI</td></tr>
+<tr><td>Forgiving first slice</td><td>Every launch — start where mistakes are cheap</td></tr>
+<tr><td>Staged rollout</td><td>Internal → trusted testers → public</td></tr>
+<tr><td>Hard no-go list</td><td>Employers, insurers, schools ranking people; minors where unsafe</td></tr>
+</table>
+
+<h2>6. LAUNCH GATE <span>what must be true before a public launch</span></h2>
+<div class="say">“Before anyone outside uses it: the costliest mistake stays below ___ for ___ weeks of internal testing · zero dangerous incidents · red-team passed (misuse, deepfakes, tricking the agent) · tested across groups and hard cases · people can undo, stop or opt out · crisis hand-off works.”</div>
+<div class="check"><b>Weave it through:</b> Clarify (safety opener) → Section 2 (danger in best + worst) → 2×2 (safety axis) → Build (rules + launch gate) → Close (risks traced + one safety guardrail). In PE: assumptions → first slice → guardrails → launch gate → the call.</div>
+</body></html>
