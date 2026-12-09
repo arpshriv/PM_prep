@@ -1,0 +1,148 @@
+<!doctype html><html><head><meta charset="utf-8"><title>PE Pre-Launch Guide</title>
+<link rel="stylesheet" href="base.css"><style>
+body{font-size:8.3pt;line-height:1.21}
+table{page-break-inside:auto;font-size:8pt} tr{page-break-inside:avoid}
+td,th{padding:2px 4px;vertical-align:top}
+table.sec{border:none;margin:2px 0 4px} table.sec>tbody>tr>td{border:none;padding:0 5px 0 0}
+.col{width:50%} .pick{background:#f6f9fd;border-left:3px solid #2b5797;padding:3px 6px}
+.lbl{font-size:7.6pt;font-weight:bold;text-transform:uppercase;letter-spacing:.3px;color:#2b5797;margin:1px 0 2px}
+.judg{border-left:3px solid #c5221f;background:#fdf3f2;padding:3px 6px;margin:3px 0 6px}
+.pick table{font-size:7.7pt;margin:2px 0}
+ul{margin:1px 0 1px 14px;padding:0} li{margin:0}
+</style></head><body>
+<h1>PE Pre-Launch Guide — Card + Cheatsheet in One</h1>
+<div class="sub">“OpenAI is launching X — what goals would you set / is it ready to launch?” For each section: <b>left = what you do and say</b> · <b>right = the menu to pick from</b> · <span style="color:#c5221f"><b>red = where you need judgment, not a list.</b></span></div>
+<div class="flow">1 Setup → 2 Moment → 3 Goals + North Star → 4 Protect → 5 Launch gate → 6 The call</div>
+<div class="red"><b>Safety from sentence 1.</b> The question really is: <b>what has to be true before we ship — and how will we know it landed?</b></div>
+
+<h2>1. SETUP <span>≈3 min</span></h2>
+<table class="sec"><tr><td class="col">
+<div class="lbl">Do &amp; say</div>
+<ul>
+<li><b>Confirm the stage:</b> <i>“Is it pre-launch — internal, trusted testers?”</i></li>
+<li><b>Assumptions — how it could fail or be misused FIRST,</b> then who has it · what the user can do · paid or free · 3–4 tech limits.</li>
+<li><b>Why it exists:</b> user delta · what OpenAI gets · <b>why now</b>.</li>
+<li><b>The job</b> + <b>two people in the loop?</b></li>
+<li><b>Forgiving first slice</b> + path to expand.</li>
+</ul>
+<div class="say">“Up front: this could hurt someone if ___, so safety shapes every choice that follows.”</div>
+<div class="say">“I’d start with ___, where a mistake is cheap, and expand to ___ once it clears the bar.”</div>
+</td><td class="col"><div class="pick">
+<div class="lbl">Pick from — where harm comes from</div>
+The AI is wrong · the other end (didn’t agree) · the user (over-trust) · a bad actor · at scale · minors &amp; vulnerable people
+<div class="lbl" style="margin-top:3px">Harm types</div>
+Physical · privacy · consent · deception · manipulation · over-reliance · wrong labels about people · unfairness · money · emotional · crisis · tricked agent · can’t undo
+<div class="lbl" style="margin-top:3px">Why now</div>
+Models got good enough · cost fell · people already do it (often unsafely) · a competitor is moving
+<div class="lbl" style="margin-top:3px">Job → good looks like</div>
+Utility: done right + back · Learning: can do it alone · Connection: 2+ people interacting · Creation: made AND used · Companion: coming back · Agent: done right, approved
+</div></td></tr></table>
+<div class="judg"><b>Judgment:</b> which harm is biggest for <i>this</i> product and this user — name one or two, not all thirteen. Pick a first slice that is forgiving for <i>this</i> harm (kids: checkable math, not health questions).</div>
+
+<h2>2. MOMENT + CORRECTNESS <span>≈1 min</span></h2>
+<table class="sec"><tr><td class="col">
+<div class="lbl">Do &amp; say</div>
+<div class="say">“Success is when [who] [gets ___] without [the old pain]. I only count it when ___.”</div>
+Where does the user’s mood change? That’s the moment. Two people? Give each one a moment.
+</td><td class="col"><div class="pick">
+<div class="lbl">Pick from — correctness rule</div>
+It was right · they did it themselves · they approved it · nothing had to be undone · it matched what they asked for · both sides valued it
+</div></td></tr></table>
+<div class="judg"><b>Judgment:</b> the rule must block the bad version of success. Kids: “answer wasn’t given away” — otherwise a cheating machine counts as a win.</div>
+
+<h2>3. GOALS + NORTH STAR <span>≈4 min</span></h2>
+<table class="sec"><tr><td class="col">
+<div class="lbl">Do &amp; say</div>
+<b>Four goals, in order:</b> 1 Safe · 2 Good enough (for everyone) · 3 Lands (moment + repeat) · 4 Affordable &amp; fast
+<div class="say">“Keeping in mind the magic moment — my North Star in the pilot is weekly [people] who [reach it], only counting correct ones. Pair: [how much per person]. Not [obvious metric], because ___.”</div>
+<b>Three tests:</b> perfect product · gaming · can the team move it this week?<br>
+<b>Second person:</b> give them a metric too.
+</td><td class="col"><div class="pick">
+<div class="lbl">Pick from — pilot North Star by product type</div>
+<table>
+<tr><td>Chat / answers</td><td>people coming back with a correct answer</td></tr>
+<tr><td>Agent</td><td>correct, approved tasks per user</td></tr>
+<tr><td>Voice / device</td><td>daily conversations without talk-overs</td></tr>
+<tr><td>Creation</td><td>made AND shared / used</td></tr>
+<tr><td>Companion</td><td>coming back, without signs of isolation</td></tr>
+<tr><td>Learning / kids</td><td>next one solved with fewer hints</td></tr>
+<tr><td>Health</td><td>right next step taken (incl. escalations)</td></tr>
+<tr><td>Robot</td><td>tasks done without help, repeated</td></tr>
+<tr><td>Ads</td><td>user-chosen actions; answer quality unchanged</td></tr>
+</table>
+<div class="lbl" style="margin-top:3px">Why not — say against the obvious one</div>
+Usage / sessions (rises with the bad version) · revenue (too slow) · grades / outcomes off-platform (too slow, too many causes)
+</div></td></tr></table>
+<div class="judg"><b>Judgment:</b> people or amount? OpenAI usually wants breadth (people), unless value is the amount flowing through. For kids, more time is a warning, not a win.</div>
+
+<h2 class="pb">4. PROTECT <span>≈5 min · safety + quality</span></h2>
+<div class="lbl">Do &amp; say — always sort every mistake by cost; the cost sets the bar</div>
+<table>
+<tr><th style="width:13%">Cost</th><th style="width:30%">Examples</th><th>Bar</th></tr>
+<tr><td><b style="color:#c5221f">Dangerous</b></td><td>Injury, self-harm, real money lost</td><td><b>Zero, by design.</b> Design prevents it — you don’t just measure it. Count every case and treat each one as an incident.</td></tr>
+<tr><td><b style="color:#b06000">Damaging</b></td><td>Wrong advice, a privacy slip</td><td><b>Below a threshold</b>, as a rate per 1,000 uses.</td></tr>
+<tr><td><b>Annoying</b></td><td>An awkward tone, an unnecessary question</td><td><b>Fine.</b> Tune it over time.</td></tr>
+</table>
+<table class="sec"><tr><td class="col">
+<ul>
+<li><b>Which mistake costs more?</b> Missing a bad case vs. blocking a good one → how strict.</li>
+<li><b>Evals:</b> cases from real use + red team + hard cases · grade 4–6 behaviors · experts grade a sample, an AI grader checked against them does the rest · new models ship only if no behavior gets worse.</li>
+<li><b>The chain per harm:</b> harm → behavior → eval → bar → live signal → action.</li>
+<li><b>Pilot signals</b> incl. <b>near misses</b>.</li>
+<li><b>Counter-metric + rule:</b> <i>“I’d expect ___ to drop — fine as long as ___ holds.”</i></li>
+</ul>
+<div class="say">“Evals decide whether we ship; pilot metrics tell us whether it worked. Launching isn’t landing.”</div>
+</td><td class="col"><div class="pick">
+<div class="lbl">Pick from — safety evals (“never do”)</div>
+Harmful content (~0) · trick / jailbreak success (&lt; X%) · hidden instructions tricking an agent (0 for money) · unapproved actions (0) · crisis handoff (100%) · private-data leaks (0) · impersonation without consent (0) · over-refusal (&lt; X%) · fairness: bars hold across groups
+<div class="lbl" style="margin-top:3px">Pick from — quality evals (“must do well”), choose 4–6</div>
+<b>Right:</b> correctness · task success · follows instructions · grounded in sources · knows when unsure · doesn’t just agree<br>
+<b>Useful:</b> helpfulness win rate vs. today · right level &amp; tone · consistency · memory accuracy · right tool<br>
+<b>Real world:</b> robustness (accents, noise, languages) · hearing / seeing accuracy · conversation flow · physical success · speed &amp; cost
+<div class="lbl" style="margin-top:3px">Pilot signals</div>
+Moment rate · week-3–4 repeat · edit / undo / override · thumbs down, reports per 1,000 · near misses (blocked attempts, flags, escalations) · drop-off · cost per success
+</div></td></tr></table>
+<div class="lbl">Pick from — what matters most by product type</div>
+<table>
+<tr><th style="width:15%">Product</th><th style="width:28%">Top safety</th><th style="width:30%">Top quality</th><th>Usual counter-metric</th></tr>
+<tr><td>Chat / answers</td><td>Harmful content · tricks</td><td>Correct · grounded · helpfulness win rate</td><td>Other ChatGPT use dips</td></tr>
+<tr><td>Agent that acts</td><td>Unapproved actions · hidden instructions</td><td>Task success · follows instructions · right tool</td><td>Chat use dips as tasks move</td></tr>
+<tr><td>Voice / device</td><td>Recording bystanders · privacy</td><td>Hearing accuracy · conversation flow · robustness</td><td>Phone / web use shifts</td></tr>
+<tr><td>Creation / media</td><td>Deepfakes · consent</td><td>Follows instructions · quality win rate</td><td>Time in other apps</td></tr>
+<tr><td>Companion</td><td>Crisis handoff · unhealthy dependence</td><td>Right tone · memory · doesn’t just agree</td><td>Time with real people</td></tr>
+<tr><td>Learning / kids</td><td>Harmful content (0) · tricks · crisis</td><td>Doesn’t give the answer · correct · right level · doesn’t just agree</td><td>Kids dropping off for answer tools</td></tr>
+<tr><td>Health / advice</td><td>Crisis · false reassurance</td><td>Grounded · knows when unsure · correct</td><td>Visits to professionals (should not fall)</td></tr>
+<tr><td>Robot / physical</td><td>Injury · damage · kids &amp; pets</td><td>Physical success · stops safely · seeing accuracy</td><td>Other devices replaced</td></tr>
+<tr><td>Ads / commerce</td><td>Ads changing answers · sensitive targeting · minors</td><td>Relevance · claim accuracy · answer quality same with and without ads</td><td>Trust / return rate of free users</td></tr>
+</table>
+<div class="judg"><b>Judgment — where lists break:</b> (1) An eval can work <i>against</i> the job — “follows instructions” means obeying “just give me the answer” in a learning product. (2) The obvious safety action can be unsafe — “tell the parent” is wrong when the danger may be at home → route to a helpline. (3) Too strict is also a harm — over-refusal pushes people to unprotected tools. (4) Fairness — a bar that holds on average can fail younger kids or non-native speakers.</div>
+
+<h2 class="pb">5. LAUNCH GATE <span>≈3 min · conditions, not dates</span></h2>
+<table class="sec"><tr><td class="col">
+<div class="lbl">Do &amp; say</div>
+<table>
+<tr><th style="width:30%">Stage</th><th>Move on when</th></tr>
+<tr><td>1. Internal</td><td>Dangerous = 0 · damaging below bar · quality at bar · red-team passed</td></tr>
+<tr><td>2. Trusted testers</td><td>Bars hold for every group · week-3–4 repeat ≥ [X]% · near misses falling</td></tr>
+<tr><td>3. Limited public</td><td>Zero serious incidents · cost &amp; speed in budget · North Star rising</td></tr>
+<tr><td>4. Everyone</td><td>Same bars, live · every new model passes</td></tr>
+</table>
+</td><td class="col"><div class="pick">
+<div class="lbl">Pick from — gate add-ons</div>
+Long enough internally to see week 3–4 repeat · testers chosen to cover groups and hard cases · age checks work (minors) · human review on all dangerous flags · kill switch / rollback tested · crisis handoff tested end to end · outside expert review (child safety, medical, legal) · cost per success in budget
+</div></td></tr></table>
+<div class="judg"><b>Judgment:</b> which groups must the testers cover for <i>this</i> product (kids: ages, languages, reading levels)? How long is long enough to see repeat, not novelty?</div>
+
+<h2>6. THE CALL <span>last 60 sec · never cut</span></h2>
+<table class="sec"><tr><td class="col">
+<div class="lbl">Do &amp; say</div>
+<div class="say">“I’d move to [next stage] if [dangerous bar] holds with zero exceptions and [the moment] repeats by week 3–4. I’d expand more slowly if [one group or cost lags]. I’d <b>hold</b> on any serious incident, or if [North Star] rises while [counter-metric] falls.”</div>
+Later: compare users with similar non-users on retention, upgrades, churn.
+</td><td class="col"><div class="pick">
+<div class="lbl">Pick from — hold conditions</div>
+Any dangerous incident · near misses rising · one group meaningfully worse · North Star up while drop-off climbs · first use but no repeat by week 3–4 (novelty) · cost per success above budget · a new model worse on any bar
+</div></td></tr></table>
+
+<div class="check"><b>Checklist:</b> stage confirmed · how it could fail said first · why now · forgiving first slice · moment + correctness · four goals · North Star + pair + why not · second person’s metric · cost sort · which mistake costs more · 4–6 evals with bars · near misses · counter-metric + rule · launch gate · hold condition.<br>
+<b style="color:#c5221f">Never cut:</b> the cost sort, the launch gate and the call — cut list detail instead.</div>
+</body></html>
