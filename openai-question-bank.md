@@ -73,6 +73,14 @@
 
 ## 4. Product Execution
 
+> **Official round description (from recruiter, Dec 9, 2026):** "Product Execution is about how you set effective goals for the team. This will be a case study interview, and topics could include cases on hypothetical products from OpenAI or other large tech companies. We will be asking you about comparing goals, metrics and strategy. Come prepared to discuss advantages and drawbacks of goals and different ways of thinking about success."
+>
+> **What it means:** expect "Goal A vs. B vs. C — compare and pick," pros and cons of each goal, how the goal fits strategy, and that the product may not be OpenAI's. Use the "Comparing goals" section of `OpenAI_PE_Goals_Guide.pdf`.
+
+**Practice — comparing goals**
+- ★ "The ChatGPT Ads team is setting next year's goal. Options: (A) ad revenue, (B) advertisers' return on ad spend, (C) share of free users who say an ad was useful. Compare and recommend."
+- ★ "ChatGPT Ads test: revenue per user +12%, advertiser conversions +9%, free users' week-2 return −1.5%, thumbs-down on answers with ads +4%. Decide by Friday."
+
 **Insider Loops — reported**
 - ★ "You're the PM for a HomePod-like device for engaging with ChatGPT in public spaces. How would you measure success?"
 - "You're launching an AirPods-type product. Set a goal and success metrics for a product that hasn't launched yet."
