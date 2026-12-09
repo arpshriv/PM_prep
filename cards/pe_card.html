@@ -1,9 +1,10 @@
 <!doctype html><html><head><meta charset="utf-8"><title>PE Index Card</title>
-<link rel="stylesheet" href="base.css"><style>body{font-size:9pt;line-height:1.26} h2{margin:6px 0 3px}</style></head><body>
+<link rel="stylesheet" href="base.css"><style>body{font-size:8.5pt;line-height:1.2} h2{margin:6px 0 3px}</style></head><body>
 
 <h1>Product Execution — Index Card</h1>
 <div class="sub">“How would you measure success for X?” · “Set goals for X” · “Launch or not?” · ≈20 min</div>
 <div class="flow">1 Setup → 2 Moment → 3 Layers → 4 Pick → 5 Protect → 6 The call</div>
+<div class="red"><b>Safety from sentence 1</b> — say how it could fail or be misused in your assumptions, pick a forgiving first slice, pair the North Star with guardrails, and end with the launch gate. Don’t wait to be asked.</div>
 
 <h2>1. SETUP <span>≈4 min</span></h2>
 <div class="q"><b>Clarify:</b> what it does · tech limits · who it’s for · <b>stage</b> — <i>“ready to launch, did the launch work, or ongoing health?”</i></div>
@@ -13,10 +14,10 @@
 <tr><td>1. Stage</td><td>Decides the structure and the call you end on (see section 6)</td></tr>
 <tr><td>2. Who has it</td><td>Sets the base — a small audience for an advanced feature is not failure</td></tr>
 <tr><td>3. What the user can do</td><td>These actions become your layer 1–2 metrics. <b>Only use actions you stated.</b></td></tr>
-<tr><td>4. Cost / failure / data</td><td>Becomes your correctness rule and guardrails</td></tr>
+<tr><td><b>4. How it could fail or be misused</b> (+ cost, data)</td><td>Say it FIRST. Becomes the correctness rule, guardrails, the safe first slice and the launch gate</td></tr>
 <tr><td>5. Paid or free, and why</td><td>Shapes the wider-business layer</td></tr>
 </table>
-<div class="say">“Let me make a few assumptions — tell me if any are off: ___. Does that match what you have in mind?”</div>
+<div class="say">“Let me make a few assumptions — tell me if any are off: ___. And up front: this could hurt someone if ___, so safety shapes every choice that follows.”</div>
 <table>
 <tr><th style="width:26%">Default actions by job</th><th>Assume these for #3</th></tr>
 <tr><td>Push / feed</td><td>see → open → act (continue) → dismiss → turn off</td></tr>
@@ -28,7 +29,7 @@
 <div class="q"><b>Why it exists — user (the delta):</b></div>
 <div class="say">“Today people ___ (the workaround — often ChatGPT itself). This lets them ___ without ___.”</div>
 <div class="tip">Remove-the-tech test: would this sentence be true of a competitor or an older product? If yes, it’s borrowed.</div>
-<div class="q"><b>Why it exists — OpenAI</b> (say early, carry to layer 4):</div>
+<div class="q"><b>Why it exists — OpenAI, and why now</b> (say early, carry to layer 4) — what changed (models, cost, behavior) that makes it possible now?</div>
 <div class="say">“OpenAI gets ___ (habit · context, so harder to switch · Plus upgrades · seats · less churn · a capability it lacks). I’ll carry these through.”</div>
 <div class="q"><b>The job — “what do they walk away with?”</b> (sets the North Star type):</div>
 <table>
@@ -65,6 +66,8 @@
 <div class="q"><b>Rule: the EARLIEST metric that still proves the magic moment.</b> Say why not layer 1 (can it rise without the moment?) and why not layer 4 (too slow to steer).</div>
 <div class="q"><b>People or amount?</b> People (OpenAI = breadth mission, paid per user) — unless value is the amount flowing through. The other one is the pair.</div>
 <div class="say">“North Star: weekly people who [earliest proof of the moment], only counting when it was right. Pair: ___.”</div>
+<div class="q"><b>First slice:</b> a <b>forgiving</b> first market and use case — mistakes are cheap and easy to undo — with a path to expand. Keeps metrics concrete. (Home robot: folding laundry, not cooking or childcare.)</div>
+<div class="q"><b>Pair it at once:</b> North Star + 1 safety guardrail + 1 quality guardrail.</div>
 <div class="q"><b>Three tests:</b> <b>perfect product</b> — if it were perfect, would this go up? · <b>gaming</b> — can it rise while users are worse off? · <b>team</b> — can the team move it this week?</div>
 <div class="tip">Why not DAU: counts anyone who opened · looks the same on a copycat · gameable by notifications · doesn’t connect to the business goal. Argue only against options you actually named.</div>
 
@@ -84,11 +87,12 @@
 <tr><td><b>Just launched / preview</b></td><td>Is it landing, or novelty?</td><td>Magic moment · week 3–4 check · users vs. non-users · cost</td><td>People reaching the moment, repeatedly</td><td>Expand / expand lighter / hold</td></tr>
 <tr><td><b>Mature</b></td><td>Still creating value, efficiently?</td><td>Retention · depth · cannibalization · ecosystem</td><td>Lagging value</td><td>The trade-off</td></tr>
 </table>
+<div class="q"><b>Launch gate</b> (any new product): long internal testing → trusted testers → public. <span class="say" style="display:inline">“Before a public launch, these must be true: the costliest mistake stays below ___ for ___ weeks · zero dangerous incidents · red-team passed · people can undo or stop it.”</span></div>
 <div class="q"><b>Launch-or-not / trade-off answers = conditions, not a list:</b></div>
 <div class="say">“I’d [choose A] if ___; I’d [choose B] if ___; I’d hold if ___. The bar I’d agree up front: ___.”</div>
 <div class="q"><b>When a follow-up gives you a number</b> (e.g., “usage is down 3%”): <b>break it down before deciding</b> — which users? which part of the flow? growing or steady? — then make the call.</div>
 <div class="q"><b>Tech limits to assume if none given</b> (3–4, never 100%): accuracy · coverage · inputs / data · speed &amp; cost · what it does NOT do · autonomy. Each must come back once.</div>
 
-<div class="check"><b>Checklist before you stop:</b> OpenAI gets · job · other side · layers labeled · North Star passes 3 tests · what drops + rule · guardrails · ship / health bar · change my mind · the call.<br>
+<div class="check"><b>Checklist before you stop:</b> safety up front · forgiving first slice · launch gate · OpenAI gets · job · other side · layers labeled · North Star passes 3 tests · what drops + rule · guardrails · ship / health bar · change my mind · the call.<br>
 <b style="color:#c5221f">Never cut:</b> the ship bar, change my mind and the call (last 60 sec) — cut layer detail instead.</div>
 </body></html>
