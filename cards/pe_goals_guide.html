@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8"><title>PE Goals Guide</title>
 <link rel="stylesheet" href="base.css"><link rel="stylesheet" href="guide.css"></head><body>
-<h1>PE Goals &amp; Metrics Guide — Launched / Preview / Mature</h1>
+<h1>PE Goals &amp; Metrics Guide — Launched Product</h1>
 <div class="sub">“How would you measure success for X?” · “Set goals for X” · “Is it working?” For each section: <b>left = what you do and say</b> · <b>right = the menu to pick from</b> · <span style="color:#c5221f"><b>red = judgment, not a list.</b></span> Not launched yet → use the Pre-Launch Guide.</div>
 <div class="flow">1 Setup → 2 Moment → 3 Layers → 4 North Star → 5 Protect → 6 The call</div>
 <div class="red"><b>Safety from sentence 1.</b> Say how it could fail or be misused in your assumptions; pair the North Star with guardrails at once.</div>
@@ -9,8 +9,8 @@
 <table class="sec"><tr><td class="col">
 <div class="lbl">Do &amp; say</div>
 <ul>
-<li><b>Clarify:</b> what it does · tech limits · who it’s for · <b>stage</b>: “did the launch work, or ongoing health?”</li>
-<li><b>5 assumptions in one breath:</b> stage · who has it · what the user can do (these become your metrics) · <b>how it could fail or be misused — FIRST</b> · paid or free.</li>
+<li><b>Clarify:</b> what it does · tech limits · who it’s for · how long it’s been live</li>
+<li><b>5 assumptions in one breath:</b> how long it’s been live · who has it · what the user can do (these become your metrics) · <b>how it could fail or be misused — FIRST</b> · paid or free.</li>
 <li><b>Why it exists — user (the delta):</b> today people ___ (often ChatGPT itself); this lets them ___ without ___. Would the sentence be true of a competitor? Then it’s borrowed.</li>
 <li><b>Why it exists — OpenAI + why now.</b> Carry it to layer 4.</li>
 <li><b>The job</b> (sets the North Star type) + <b>who else is in the loop</b>.</li>
@@ -120,14 +120,28 @@ Wrong-action rate ≤ X% → pause · privacy / sensitive data · AI disclosure 
 High first use, low week 3–4 repeat (novelty) · one group much worse · North Star up while counter falls · cost per success rising
 </div></td></tr></table>
 
-<h2>6. THE CALL — BY STAGE <span>last 60 sec · never cut</span></h2>
-<table>
-<tr><th style="width:15%">Stage</th><th style="width:22%">The question really is</th><th style="width:30%">Focus shifts to</th><th>End with</th></tr>
-<tr><td>Just launched / preview</td><td>Is it landing, or novelty?</td><td>Moment · week 3–4 repeat · users vs. non-users · cost</td><td>Expand / expand slower / hold</td></tr>
-<tr><td>Mature</td><td>Still creating value, efficiently?</td><td>Retention · depth · cannibalization · ecosystem</td><td>The trade-off you’d make</td></tr>
-</table>
-<div class="say">“I’d [expand] if ___; I’d [expand slower] if ___; I’d hold if ___. The bar I’d agree up front: ___.”</div>
-Given a number in a follow-up (“usage down 3%”)? Break it down first — which users, which step, growing or steady — then decide. (→ Diagnose Guide)
+<h2>6. THE CALL <span>last 60 sec · never cut · the question really is: is it landing, or is it novelty?</span></h2>
+<table class="sec"><tr><td class="col">
+<div class="lbl">Do &amp; say</div>
+<ul>
+<li><b>Name the check-in point:</b> week 3–4, when novelty has worn off.</li>
+<li><b>Give three outcomes with conditions</b> — expand, fix first, or hold.</li>
+<li><b>Name the bar now</b>, so the team agrees before the data comes in.</li>
+<li><b>Later proof:</b> compare users with similar non-users on retention, upgrades, churn.</li>
+</ul>
+<div class="say">“At week 3–4 I’d look at [North Star] and repeat. I’d <b>expand</b> if [the moment repeats] and [guardrail] holds. I’d <b>fix [the weak step] first</b> if lots of people try it but few come back — that’s novelty, not value. I’d <b>hold</b> on any dangerous incident, or if [North Star] rises while [counter-metric] falls.”</div>
+Given a number in a follow-up (“usage down 3%”)? Break it down first — which users, which step, growing or steady — then decide (→ Diagnose Guide).
+</td><td class="col"><div class="pick">
+<div class="lbl">Pick from — signs it’s landing → expand</div>
+Week 3–4 repeat holding · success rate (correct) rising · new use cases per user rising · users beat similar non-users on retention · cost per success falling
+<div class="lbl" style="margin-top:3px">Signs it’s novelty → fix first</div>
+High first use, little repeat · usage from a few heavy users only · edit / redo rate high · drop-off at the same step
+<div class="lbl" style="margin-top:3px">Hold conditions</div>
+Any dangerous incident · near misses rising · one group much worse · North Star up while counter-metric falls · cost per success above budget · a new model worse on a bar
+<div class="lbl" style="margin-top:3px">What to fix first (pick the weakest step)</div>
+Getting people to try it · getting to the moment · getting it right · bringing them back · cost
+</div></td></tr></table>
+<div class="judg"><b>Judgment:</b> “expand” means more people, not more features — widen the slice that works before adding new ones. If it has been live a long time and is already landing, the call becomes a trade-off (more reach vs. depth, revenue vs. trust) → Trade-offs Guide.</div>
 <h2 class="pb">7. COMPARING GOALS <span>recruiter: “comparing goals, metrics and strategy · advantages and drawbacks · different ways of thinking about success”</span></h2>
 <table class="sec"><tr><td class="col">
 <div class="lbl">Do &amp; say</div>
