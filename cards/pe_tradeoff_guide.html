@@ -1,0 +1,80 @@
+<!doctype html><html><head><meta charset="utf-8"><title>PE Trade-off Guide</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="guide.css"></head><body>
+<h1>PE Trade-offs &amp; Launch Decisions Guide</h1>
+<div class="sub">“Test shows A up, B down — ship?” · “We’re making 1-day view-through the default — launch or not?” · “Should attribution drive optimization?” · “Why ship in 4 weeks, not 8?” <b>Left = do and say</b> · <b>right = pick from</b> · <span style="color:#c5221f"><b>red = judgment.</b></span></div>
+<div class="flow">1 Restate the decision → 2 The goal one level up → 3 Who wins, who loses → 4 Trust the data? → 5 Decide with conditions → 6 Soften the downside</div>
+<div class="red"><b>Safety from sentence 1.</b> Some things are not for trading: a dangerous mistake is never the price of growth. Say which side of that line this decision is on.</div>
+
+<h2>1. RESTATE THE DECISION <span>≈2 min</span></h2>
+<table class="sec"><tr><td class="col">
+<div class="lbl">Do &amp; say</div>
+<ul>
+<li>What exactly are the options? Is there a third one (both, partly, for some users only)?</li>
+<li>Is it easy to undo? A default, a price or a promise to partners is hard to undo.</li>
+<li>Why is this coming up now?</li>
+</ul>
+<div class="say">“So the choice is ___ vs. ___. Before I pick, the real question is ___.”</div>
+</td><td class="col"><div class="pick">
+<div class="lbl">Pick from — kinds of trade-off decisions</div>
+Mixed test result (one metric up, one down) · change a default · let metric X drive system Y · choose between two features · speed vs. quality (4 vs. 8 weeks) · cut a feature · cost vs. quality (bigger model) · free vs. paid
+</div></td></tr></table>
+<div class="judg"><b>Judgment:</b> a default is a decision for most users — most never change it. Hold it to a higher bar than an option.</div>
+
+<h2>2. THE GOAL ONE LEVEL UP <span>≈1 min</span></h2>
+<table class="sec"><tr><td class="col">
+<div class="say">“When two metrics fight, I go one level up: what are we really trying to grow? Here it’s ___.”</div>
+</td><td class="col"><div class="pick">
+<div class="lbl">Pick from — the usual “one level up”</div>
+Users coming back over months · paid retention · advertiser spend that keeps coming back · trust in answers · real added value (incrementality), not reported value
+</div></td></tr></table>
+
+<h2>3. WHO WINS, WHO LOSES <span>≈4 min</span></h2>
+<table class="sec"><tr><td class="col">
+<div class="lbl">Do &amp; say</div>
+For each option: what does each party gain and lose, <b>now and in 6–12 months</b>?
+<table>
+<tr><th></th><th>Option A</th><th>Option B</th></tr>
+<tr><td>Users</td><td></td><td></td></tr>
+<tr><td>Other side (advertisers, teams, devs)</td><td></td><td></td></tr>
+<tr><td>OpenAI (revenue, cost, trust)</td><td></td><td></td></tr>
+<tr><td>Safety</td><td></td><td></td></tr>
+</table>
+</td><td class="col"><div class="pick">
+<div class="lbl">Pick from — common OpenAI trade-offs</div>
+<table>
+<tr><td>More use vs. healthy use</td><td>time spent vs. coming back without dependence</td></tr>
+<tr><td>Revenue vs. trust</td><td>ad load, ad placement vs. trust in answers</td></tr>
+<tr><td>Helpful vs. safe</td><td>fewer refusals vs. harmful outputs</td></tr>
+<tr><td>Speed vs. safety</td><td>ship in 4 weeks vs. more red-teaming</td></tr>
+<tr><td>Quality vs. cost</td><td>bigger model vs. margin and speed</td></tr>
+<tr><td>Reported vs. real results</td><td>more credit to ads vs. what advertisers can verify</td></tr>
+<tr><td>Short vs. long term</td><td>this quarter’s revenue vs. advertisers coming back</td></tr>
+<tr><td>One group vs. another</td><td>power users vs. new users</td></tr>
+</table>
+</div></td></tr></table>
+
+<h2 class="pb">4. DO I TRUST THE DATA? <span>≈3 min</span></h2>
+<table class="sec"><tr><td class="col">
+<div class="lbl">Do &amp; say</div>
+<div class="say">“Before I act on the result, I’d check it’s real and it’ll last.”</div>
+</td><td class="col"><div class="pick">
+<div class="lbl">Pick from — test pitfalls</div>
+Too small / not significant · novelty (first-week spike) · one segment drives it all · ran too short to see week 3–4 · effects between users (marketplace, shared budgets) · the metric itself changed · we measured reported, not real value · trust effects take months → need a long-term holdout
+</div></td></tr></table>
+
+<h2>5. DECIDE WITH CONDITIONS <span>≈3 min · never cut</span></h2>
+<div class="say">“I’d [choose A] if ___; I’d [choose B] if ___; I’d hold if ___. The bar I’d agree up front: ___.”</div>
+<b>Ads example (1-day view-through as default):</b> “View-through credits sales to people who only <i>saw</i> an ad — it makes results look better but may count sales that would have happened anyway, and it won’t match advertisers’ own tools. I’d make it the default <b>only if</b> a holdout test shows those view-through conversions are mostly real added value. Otherwise keep click-based as default and offer view-through as an option, clearly labeled. I’d hold if advertisers’ gap with their own tools grows — that costs trust, which costs spend.”
+<div class="judg"><b>Judgment:</b> (1) If a metric will both report results AND steer delivery, the system will chase whatever it counts — make sure it counts real value first. (2) Losing trust is slow to show and slow to fix — when unsure, pick the option that’s easier to undo. (3) It’s fine to say “80% right, ship and watch” for annoying or damaging risks, never for dangerous ones.</div>
+
+<h2>6. SOFTEN THE DOWNSIDE <span>≈2 min</span></h2>
+<table class="sec"><tr><td class="col">
+<div class="say">“Whichever way I go, I’d limit the cost of being wrong: ___.”</div>
+Then answer the push-back: <i>“What are you losing by cutting this?”</i> → name it plainly + when you’d add it back.
+</td><td class="col"><div class="pick">
+<div class="lbl">Pick from — ways to soften</div>
+Ramp slowly (1% → 10% → 50%) · keep a long-term holdout · offer an opt-out or an option instead of a default · only for some users · set a date to look again · tell partners in advance · kill switch
+</div></td></tr></table>
+<div class="check"><b>Checklist:</b> safety line · options + a third one · easy to undo? · goal one level up · who wins and loses, now and later · is the data real · decision with conditions + bar · how to soften · what you lose.<br>
+<b style="color:#c5221f">Never cut:</b> the conditions and the bar — cut the win/lose table detail instead.</div>
+</body></html>

@@ -1,0 +1,102 @@
+<!doctype html><html><head><meta charset="utf-8"><title>PE Diagnose Guide</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="guide.css"></head><body>
+<h1>PE Diagnose Guide — Root Cause</h1>
+<div class="sub">“Metric X dropped 10% — why?” · “Usage growing, retention flat — diagnose” · “Two numbers disagree (errors up 3×, complaints 1.5×; advertisers see 3× worse conversion than we report).” <b>Left = do and say</b> · <b>right = pick from</b> · <span style="color:#c5221f"><b>red = judgment.</b></span></div>
+<div class="flow">1 Pin the number → 2 Is it real? → 3 Break it apart → 4 Split → 5 Causes, ranked → 6 The call</div>
+<div class="red"><b>Safety from sentence 1.</b> First ask: could anyone be getting hurt right now? If yes, stop the harm first, then diagnose. And: a drop can be good news.</div>
+
+<h2>1. PIN THE NUMBER <span>≈2 min</span></h2>
+<table class="sec"><tr><td class="col">
+<div class="lbl">Do &amp; say</div>
+<ul>
+<li><b>Exact definition</b> — how is it counted? Over what window?</li>
+<li><b>How big, how fast</b> — sudden (a step) or slow (a slope)? Since when?</li>
+<li><b>Compared to what</b> — last week, same week last year, forecast?</li>
+<li><b>Who noticed</b> — our dashboard, users, advertisers, press?</li>
+<li><b>Why it matters</b> — which goal does this metric serve?</li>
+</ul>
+<div class="say">“Before I guess, let me pin it down: how is ___ counted, and was the change sudden or gradual?”</div>
+</td><td class="col"><div class="pick">
+<div class="lbl">Pick from — what the shape tells you</div>
+<table>
+<tr><td><b>Sudden step</b></td><td>a release, model change, logging change, outage, policy or filter change, partner change</td></tr>
+<tr><td><b>Slow slope</b></td><td>novelty wearing off, competitor, quality drifting, mix of users changing, cost limits</td></tr>
+<tr><td><b>Weekly / yearly pattern</b></td><td>seasonality — school terms, holidays, weekends, end of quarter</td></tr>
+<tr><td><b>One place only</b></td><td>local cause — one platform, country, version, partner</td></tr>
+</table>
+</div></td></tr></table>
+
+<h2>2. IS IT REAL? <span>≈2 min · check this before any story</span></h2>
+<table class="sec"><tr><td class="col">
+<div class="lbl">Do &amp; say</div>
+<div class="say">“First I’d rule out that the number itself changed, not the behavior.”</div>
+Check: logging or tracking changed · definition changed · a data pipeline broke or lagged · bots or spam added or removed · the comparison period was odd.
+</td><td class="col"><div class="pick">
+<div class="lbl">Pick from — sanity checks</div>
+Do related metrics move together? (sessions down but revenue flat → likely logging) · does it show on every platform at the exact same hour? (pipeline) · did a release ship that day? · do raw logs match the dashboard?
+</div></td></tr></table>
+
+<h2>3. BREAK IT APART <span>≈2 min</span></h2>
+<table class="sec"><tr><td class="col">
+<div class="lbl">Do &amp; say</div>
+Write the metric as a formula or a flow, then find which part moved.
+<div class="say">“[Metric] = [part A] × [part B] × [part C]. Which one moved?”</div>
+</td><td class="col"><div class="pick">
+<div class="lbl">Pick from — common formulas</div>
+Active users = new + returning − churned<br>
+Usage = users × sessions per user × messages per session<br>
+Revenue (ads) = queries × % with an ad × clicks per ad × price per click<br>
+Conversion = clicks × landing works × checkout works × counted correctly<br>
+Retention = tried → got the moment → came back
+</div></td></tr></table>
+
+<h2>4. SPLIT <span>≈3 min</span></h2>
+<table class="sec"><tr><td class="col">
+<div class="lbl">Do &amp; say</div>
+Split one way at a time. Stop when one slice holds most of the change.
+<div class="say">“If the drop is all in [slice], that points to ___.”</div>
+</td><td class="col"><div class="pick">
+<div class="lbl">Pick from — slices</div>
+Platform (iOS / Android / web / API) · app version · country / language · new vs. existing users · free vs. paid · signup month · traffic source · use case / topic · model version · advertiser category · device type
+</div></td></tr></table>
+<div class="judg"><b>Judgment:</b> watch for <b>mix shift</b> — every group can be steady while the total falls because the mix changed (e.g. a wave of new free users with lower retention). Check group sizes, not just rates.</div>
+
+<h2 class="pb">5. CAUSES, RANKED <span>≈5 min</span></h2>
+<table class="sec"><tr><td class="col">
+<div class="lbl">Do &amp; say</div>
+List inside causes and outside causes. Rank by <b>fits the shape + fits the slice + likely</b>. For the top 2–3, say what data would confirm or rule each out.
+<div class="say">“My top suspect is ___ because it fits [the timing] and [the slice]. I’d confirm by checking ___. If that’s clean, next is ___.”</div>
+</td><td class="col"><div class="pick">
+<div class="lbl">Pick from — inside causes</div>
+A release or bug · a model update (quality, tone, refusals) · a safety filter change · speed got slower · rate limits / usage caps · price change · onboarding change · notification change · ranking or ad-load change
+<div class="lbl" style="margin-top:3px">Outside causes</div>
+Competitor launch · seasonality · news / press · OS or app-store change · partner outage · regulation · a change in how people use AI
+</div></td></tr></table>
+<div class="lbl">Pick from — when two numbers disagree</div>
+<table>
+<tr><th style="width:24%">Check</th><th>What to ask</th></tr>
+<tr><td>Same thing counted?</td><td>Errors per request vs. users who complain · clicks vs. people · conversions vs. orders</td></tr>
+<tr><td>Same window?</td><td>1-day vs. 7-day vs. 28-day · time zones · conversion delay</td></tr>
+<tr><td>Same credit rule?</td><td>View vs. click · last click vs. shared credit · who else claims the same sale</td></tr>
+<tr><td>Same people?</td><td>Cross-device · logged out · tracking consent · blocked cookies</td></tr>
+<tr><td>Same quality?</td><td>Bots · duplicates · refunds · test traffic</td></tr>
+<tr><td>Who sees it?</td><td>Silent failures (retries succeed, so users don’t complain) · only paying users complain · API users complain in other places</td></tr>
+</table>
+<div class="lbl">Pick from — AI and ads examples</div>
+<table>
+<tr><td style="width:30%">API errors 3×, complaints 1.5×</td><td>Errors on retries that later succeed · one big customer’s bad requests · rate-limit errors that are working as designed · errors on a model few people use</td></tr>
+<tr><td>Advertisers see 3× worse conversion</td><td>We count views, they count clicks · our window is longer · we take credit others also claim · their tag misses chat traffic · conversions happen later, on another device</td></tr>
+<tr><td>Usage up, retention flat</td><td>Growth from new users who don’t stick · power users using more · novelty · one use case grows, others decay</td></tr>
+</table>
+<div class="judg"><b>Judgment:</b> (1) A drop can be good — fewer messages because answers are right the first time; fewer ad clicks after removing misleading ads. (2) Never roll back a safety change just to restore a metric — find a better version instead. (3) In a reporting gap, neither number is “true” — the real question is which one reflects real added value (incrementality test / holdout).</div>
+
+<h2>6. THE CALL <span>last 60 sec · never cut</span></h2>
+<table class="sec"><tr><td class="col">
+<div class="say">“Most likely it’s ___, because it fits ___ and ___. I’d confirm with ___ today. If confirmed, I’d [fix / roll back / communicate] and add [alert / eval] so we catch it earlier. If not, my next suspect is ___.”</div>
+</td><td class="col"><div class="pick">
+<div class="lbl">Pick from — actions</div>
+Roll back · fix forward · hold the rollout · tell affected users / advertisers · align the definition with partners · add an alert · add an eval so new models catch it · run a holdout
+</div></td></tr></table>
+<div class="check"><b>Checklist:</b> safety check · definition + window · sudden or slow · is it real · formula · one split at a time · mix shift · inside + outside causes, ranked · data to confirm · could it be good · the call + how to prevent it.<br>
+<b style="color:#c5221f">Never cut:</b> “is it real?” and the call — cut the cause list instead.</div>
+</body></html>

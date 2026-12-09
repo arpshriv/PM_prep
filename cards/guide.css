@@ -1,0 +1,9 @@
+body{font-size:8.3pt;line-height:1.21}
+table{page-break-inside:auto;font-size:8pt} tr{page-break-inside:avoid}
+td,th{padding:2px 4px;vertical-align:top}
+table.sec{border:none;margin:2px 0 4px} table.sec>tbody>tr>td{border:none;padding:0 5px 0 0}
+.col{width:50%} .pick{background:#f6f9fd;border-left:3px solid #2b5797;padding:3px 6px}
+.lbl{font-size:7.6pt;font-weight:bold;text-transform:uppercase;letter-spacing:.3px;color:#2b5797;margin:1px 0 2px}
+.judg{border-left:3px solid #c5221f;background:#fdf3f2;padding:3px 6px;margin:3px 0 6px}
+.pick table{font-size:7.7pt;margin:2px 0}
+ul{margin:1px 0 1px 14px;padding:0} li{margin:0}
