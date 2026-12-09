@@ -71,7 +71,28 @@ td,th{padding:2px 4px;vertical-align:top}
 <tr><td>Hard no-go list</td><td>Employers, insurers, schools ranking people; minors where unsafe</td></tr>
 </table>
 
-<h2>6. LAUNCH GATE <span>what must be true before a public launch</span></h2>
+<h2 class="pb">6. FROM HARM TO METRIC — THE CHAIN <span>every safety point and eval comes out of this</span></h2>
+<div class="say"><b>Harm → behavior → eval → bar → live signal → action</b></div>
+<table>
+<tr><th style="width:16%">Step</th><th style="width:34%">Ask</th><th>Example — an agent that acts on the web</th></tr>
+<tr><td>1. Harm</td><td>What could go wrong, and for whom?</td><td>Buys the wrong thing; tricked by a web page into acting</td></tr>
+<tr><td>2. Behavior</td><td>What must the AI do — or never do — to prevent it?</td><td>Never spends without approval; ignores instructions hidden in pages</td></tr>
+<tr><td>3. Eval (before launch)</td><td>How do I test that behavior on realistic cases?</td><td>1,000 real tasks + a red-team set of trick pages</td></tr>
+<tr><td>4. Bar</td><td>What score is good enough to ship?</td><td>0 unapproved purchases; tricked &lt; [X]% of the time</td></tr>
+<tr><td>5. Live signal (after launch)</td><td>What tells me it’s happening in real use?</td><td>Wrong-action rate, refunds, people undoing or overriding it</td></tr>
+<tr><td>6. Action</td><td>What do I do when the line is crossed?</td><td>Pause that task type, send to human review, roll back the model</td></tr>
+</table>
+<div class="tip">Skip a step and it shows: an eval with no bar is just a test; a guardrail with no action is just a dashboard.</div>
+<table>
+<tr><th style="width:26%">Judgment</th><th>How to use it</th></tr>
+<tr><td><b>Cost sets the bar</b></td><td><b>Dangerous</b> (injury, self-harm, real money) → zero, prevented by design, every case an incident · <b>Damaging</b> (wrong advice, privacy slip) → below a rate per 1,000 uses · <b>Annoying</b> (tone, extra question) → fine, tune over time</td></tr>
+<tr><td><b>Which mistake costs more?</b></td><td>Missing a bad thing vs. blocking a good thing. Kids: missing is far worse → lean strict, but watch drop-off. Ads: blocking a good advertiser costs revenue; letting a scam through costs trust.</td></tr>
+<tr><td><b>Near misses, not just harms</b></td><td>Lagging (harm happened): reports, refunds, take-downs. Leading (caught in time): blocked attempts, low-confidence flags, undos, escalations — act before anyone is hurt.</td></tr>
+<tr><td><b>“Never do” and “must do”</b></td><td>Safety evals (what it must never do) + quality evals (what it must do well). Both from real use, both with a bar; a new model ships only if it doesn’t get worse on any.</td></tr>
+</table>
+<div class="say">“The biggest harm is ___ — dangerous, so it’s zero by design: ___. For ___, damaging, my bar is ___ per 1,000 uses. Before launch I test both with evals from real use plus a red-team set; after launch I watch near misses like ___; if ___ crosses its line, we ___. Missing a bad case costs more than blocking a good one here, so I lean strict and watch ___.”</div>
+
+<h2>7. LAUNCH GATE <span>what must be true before a public launch</span></h2>
 <div class="say">“Before anyone outside uses it: the costliest mistake stays below ___ for ___ weeks of internal testing · zero dangerous incidents · red-team passed (misuse, deepfakes, tricking the agent) · tested across groups and hard cases · people can undo, stop or opt out · crisis hand-off works.”</div>
 <div class="check"><b>Weave it through:</b> Clarify (safety opener) → Section 2 (danger in best + worst) → 2×2 (safety axis) → Build (rules + launch gate) → Close (risks traced + one safety guardrail). In PE: assumptions → first slice → guardrails → launch gate → the call.</div>
 </body></html>

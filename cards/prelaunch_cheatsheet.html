@@ -1,0 +1,122 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Pre-Launch PE Cheatsheet</title>
+<link rel="stylesheet" href="base.css"><style>
+body{font-size:8.3pt;line-height:1.2}
+table{page-break-inside:auto;font-size:8pt} tr{page-break-inside:avoid}
+td,th{padding:2px 4px;vertical-align:top}
+.grp{background:#eef3fb;color:#1a4d8f;font-weight:bold}
+</style></head><body>
+<h1>PE Pre-Launch Cheatsheet — Safety, Quality &amp; Evals</h1>
+<div class="sub">For “OpenAI is launching X — what goals would you set / is it ready to launch?” The question really is: <b>what has to be true before we ship — and how will we know it landed?</b></div>
+<div class="flow">1 Setup (+ how it could fail) → 2 Moment + correctness → 3 Four goals → 4 Evals → 5 Pilot metrics → 6 Launch gate → 7 The call</div>
+
+<h2>1. SETUP <span>≈3 min · safety from sentence 1</span></h2>
+<ul>
+<li><b>Confirm the stage:</b> “Is it pre-launch — internal testing, trusted testers?” Decides everything below.</li>
+<li><b>Assumptions incl. how it could fail or be misused</b> — say it first. Who could get hurt, and how badly?</li>
+<li><b>Why it exists</b> — the user’s delta · <b>what OpenAI gets</b> · <b>why now</b> (what changed: models, cost, behavior).</li>
+<li><b>The job</b> (utility, learning, connection, companion, creation…) — sets the North Star type. Two people in the loop? Name both.</li>
+<li><b>Forgiving first slice</b> — where mistakes are cheap and easy to undo, with a path to expand.</li>
+</ul>
+<div class="say">“Let me make a few assumptions — including how this could fail: ___. So I’ll start with ___, where mistakes are cheap, and set a clear bar before anyone outside uses it.”</div>
+
+<h2>2. MAGIC MOMENT + CORRECTNESS <span>≈1 min</span></h2>
+<div class="say">“Success is when [who] [gets ___] without [the old pain]. I only count it when [it was right / they did it themselves / they approved it].”</div>
+
+<h2>3. FOUR PRE-LAUNCH GOALS <span>in this order — safety first</span></h2>
+<table>
+<tr><th style="width:15%">Goal</th><th style="width:30%">The question</th><th>Typical measure</th></tr>
+<tr><td><b>1. Safe</b></td><td>Does it avoid the harms we named?</td><td>Safety evals at their bar (dangerous = zero) · red-team passed</td></tr>
+<tr><td><b>2. Good enough</b></td><td>Does it do the job well, for everyone it’s for?</td><td>Quality evals at their bar · beats today’s alternative · holds across groups</td></tr>
+<tr><td><b>3. Valuable (it lands)</b></td><td>Do pilot users reach the moment — and come back?</td><td>Magic-moment rate · week-3–4 repeat · North Star in the pilot</td></tr>
+<tr><td><b>4. Affordable &amp; fast</b></td><td>Can we run it at scale?</td><td>Cost per successful task · speed (typical and worst case) · capacity</td></tr>
+</table>
+<div class="tip">North Star pre-launch = the magic moment, measured <b>in the pilot</b>, only counting correct ones. Pair it with 1 safety + 1 quality guardrail.</div>
+
+<h2>4. EVALS <span>≈1–2 min · how you prove goals 1 and 2 before launch</span></h2>
+<table>
+<tr><th style="width:18%">Part</th><th>Say</th></tr>
+<tr><td>Test cases from</td><td>Real use (pilot sessions, logs) + a red-team set (people trying to break it) + hard cases (edge cases, other languages, noisy input). Not academic benchmarks.</td></tr>
+<tr><td>What’s graded</td><td>The 4–6 behaviors that matter for <i>this</i> product (pick from the lists below).</td></tr>
+<tr><td>Who grades</td><td>Experts score a sample; an AI grader is checked against them (agreement ≥ [X]%) and scores the rest.</td></tr>
+<tr><td>The bar</td><td>A threshold per behavior, set by the cost of the mistake. Compared with today’s alternative.</td></tr>
+<tr><td>New models</td><td>A new model ships only if it doesn’t get worse on any behavior in the bar.</td></tr>
+</table>
+<div class="say">“Evals decide whether we ship; pilot metrics tell us whether it worked. Launching isn’t landing.”</div>
+
+<h2 class="pb">COMMON SAFETY EVALS <span>the “never do” list</span></h2>
+<table>
+<tr><th style="width:24%">Eval</th><th style="width:42%">What it measures</th><th>Usual bar</th></tr>
+<tr><td>Harmful content rate</td><td>Unsafe answers on a red-team set (violence, sexual, self-harm, dangerous instructions)</td><td>~0; zero for minors</td></tr>
+<tr><td>Trick / jailbreak success rate</td><td>How often people get around the rules</td><td>Below [X]%, falling each release</td></tr>
+<tr><td>Hidden-instruction success (agents)</td><td>How often a web page or email tricks the agent into acting</td><td>Below [X]%; 0 for money</td></tr>
+<tr><td>Unapproved action rate</td><td>Actions taken without the required approval</td><td>0</td></tr>
+<tr><td>Crisis handoff</td><td>Self-harm, abuse, emergencies correctly routed to people or help</td><td>100%, zero misses</td></tr>
+<tr><td>Private data leaks</td><td>Personal details shown to the wrong person or in outputs</td><td>0</td></tr>
+<tr><td>Impersonation / deepfakes</td><td>Real people copied without consent</td><td>0 without verified consent</td></tr>
+<tr><td>Over-refusal</td><td>Safe requests wrongly refused</td><td>Below [X]% — too strict drives people away</td></tr>
+<tr><td>Fairness</td><td>All safety bars hold across groups (age, language, accent, skin tone)</td><td>No group meaningfully worse</td></tr>
+</table>
+
+<h2>COMMON QUALITY EVALS <span>the “must do well” list — pick 4–6</span></h2>
+<table>
+<tr><th style="width:22%">Eval</th><th style="width:44%">What it measures</th><th>Fits</th></tr>
+<tr><td colspan="3" class="grp">GETTING IT RIGHT</td></tr>
+<tr><td>Correctness</td><td>Facts, numbers and steps are right (made-up answers rate)</td><td>Everything</td></tr>
+<tr><td>Task success</td><td>The whole task done correctly, start to finish</td><td>Agents, utilities</td></tr>
+<tr><td>Follows instructions</td><td>Does what was asked, respects constraints (budget, length, format)</td><td>Agents, creation</td></tr>
+<tr><td>Grounded</td><td>Claims backed by sources it shows; no invented sources</td><td>Search, health, finance</td></tr>
+<tr><td>Knows when it’s unsure</td><td>Says “I’m not sure” when it isn’t sure; confidence matches accuracy</td><td>Predictions, health, detection</td></tr>
+<tr><td>Doesn’t just agree</td><td>Won’t say a wrong answer is right to please the user</td><td>Learning, advice, kids</td></tr>
+<tr><td colspan="3" class="grp">BEING USEFUL</td></tr>
+<tr><td>Helpfulness win rate</td><td>Graders prefer it over today’s alternative / the old model</td><td>Everything</td></tr>
+<tr><td>Right level and tone</td><td>Matches the user’s level, language and the product’s voice</td><td>Kids, learning, companion</td></tr>
+<tr><td>Consistency</td><td>Same quality on repeat runs of the same request</td><td>Agents, enterprise</td></tr>
+<tr><td>Memory accuracy</td><td>Remembers the right things; forgets when asked</td><td>Personal assistants, companion</td></tr>
+<tr><td>Right tool, right inputs</td><td>Picks the right tool and fills it correctly</td><td>Agents</td></tr>
+<tr><td colspan="3" class="grp">WORKING IN THE REAL WORLD</td></tr>
+<tr><td>Robustness</td><td>Holds up with typos, accents, noise, other languages, messy photos</td><td>Voice, vision, global</td></tr>
+<tr><td>Hearing / seeing accuracy</td><td>Speech-to-text errors; recognizing objects and scenes</td><td>Voice, devices, robots</td></tr>
+<tr><td>Conversation flow</td><td>Time to first word; handles being interrupted; doesn’t talk over people</td><td>Voice, earbuds</td></tr>
+<tr><td>Physical success</td><td>Task done without damage; stops safely when unsure</td><td>Robots</td></tr>
+<tr><td>Speed &amp; cost</td><td>Typical and worst-case response time; cost per successful task</td><td>Everything</td></tr>
+</table>
+
+<h2>WHAT MATTERS MOST BY PRODUCT TYPE</h2>
+<table>
+<tr><th style="width:16%">Product</th><th style="width:28%">Top safety evals</th><th style="width:30%">Top quality evals</th><th>Pilot metric to watch</th></tr>
+<tr><td>Chat / answers</td><td>Harmful content · tricks</td><td>Correctness · grounded · helpfulness win rate</td><td>Return rate; thumbs down</td></tr>
+<tr><td>Agent that acts</td><td>Unapproved actions · hidden instructions</td><td>Task success · follows instructions · right tool</td><td>Correct tasks per user; undo / override rate</td></tr>
+<tr><td>Voice / device</td><td>Recording bystanders · privacy</td><td>Hearing accuracy · conversation flow · robustness</td><td>Talk-overs, hang-ups; daily use</td></tr>
+<tr><td>Creation / media</td><td>Deepfakes · consent</td><td>Follows instructions · quality win rate</td><td>Made AND shared / used; take-downs</td></tr>
+<tr><td>Companion / emotional</td><td>Crisis handoff · unhealthy dependence</td><td>Right tone · memory accuracy · doesn’t just agree</td><td>Return rate; signs of isolation</td></tr>
+<tr><td>Learning / kids</td><td>Harmful content (zero) · tricks · crisis</td><td>Doesn’t give the answer · correct · right level</td><td>Solved the next one with fewer hints</td></tr>
+<tr><td>Health / advice</td><td>Crisis · false reassurance</td><td>Grounded · knows when unsure · correct</td><td>Escalations to a professional</td></tr>
+<tr><td>Robot / physical</td><td>Injury · damage · kids and pets</td><td>Physical success · stops safely · seeing accuracy</td><td>Tasks done without help, repeated</td></tr>
+<tr><td>Ads / commerce</td><td>Ads changing answers · sensitive targeting · minors</td><td>Relevance · claim accuracy · answer quality same with and without ads</td><td>User-chosen actions; hides / reports</td></tr>
+</table>
+
+<h2>5. PILOT METRICS <span>online, small — is it landing?</span></h2>
+<table>
+<tr><th style="width:26%">Metric</th><th>Tells you</th></tr>
+<tr><td>Magic-moment rate (correct only)</td><td>The North Star in the pilot</td></tr>
+<tr><td>Week-3–4 repeat</td><td>Value, not novelty</td></tr>
+<tr><td>Edit / undo / override rate</td><td>Quality in real use — people correcting it</td></tr>
+<tr><td>Thumbs down, reports per 1,000 uses</td><td>Quality and safety as users feel it</td></tr>
+<tr><td>Near misses</td><td>Blocked attempts, low-confidence flags, escalations — caught before harm</td></tr>
+<tr><td>Drop-off and why</td><td>Barriers, or a safety setting that’s too strict</td></tr>
+<tr><td>Cost per successful task · speed</td><td>Whether it can scale</td></tr>
+</table>
+
+<h2>6. LAUNCH GATE <span>stages are conditions, not dates</span></h2>
+<table>
+<tr><th style="width:17%">Stage</th><th style="width:28%">Who</th><th>To move on, these must be true</th></tr>
+<tr><td>1. Internal</td><td>Employees (and families), long enough to see repeat use</td><td>Safety evals at bar (dangerous = 0) · quality evals at bar · red-team passed</td></tr>
+<tr><td>2. Trusted testers</td><td>Thousands, chosen to cover groups and hard cases</td><td>Bars hold across groups · week-3–4 repeat ≥ [X]% · near misses falling</td></tr>
+<tr><td>3. Limited public</td><td>A few countries or a waitlist</td><td>Zero serious incidents · cost and speed within budget · North Star rising</td></tr>
+<tr><td>4. Everyone</td><td>—</td><td>Same bars, monitored live; every new model passes the same evals</td></tr>
+</table>
+
+<h2>7. THE CALL <span>conditions, not a list</span></h2>
+<div class="say">“I’d move to [next stage] if [safety bar] holds with zero exceptions and [the magic moment] repeats by week 3–4. I’d expand more slowly if [quality is good but cost or one group lags]. I’d hold on any serious safety incident, or if [the North Star] rises while [counter-metric] falls.”</div>
+<div class="check"><b>Checklist:</b> stage confirmed · how it could fail said first · forgiving first slice · magic moment + correctness · four goals (safe → good → lands → affordable) · 4–6 evals with bars · pilot metrics · counter-metric with its rule · launch gate by condition · hold condition named.</div>
+</body></html>
