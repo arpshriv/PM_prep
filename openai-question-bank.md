@@ -260,7 +260,10 @@
 | **PE — diagnose / root cause** | Advertisers see 3× worse conversion · API errors 3× vs complaints 1.5× · plugins retention flat | ✗ — **no root-cause method on the card** | ★★★ |
 | **Behavioral twist at end of each case** | "You did X; we're facing Y — what do you think?" | ✗ | ★★ |
 
-**Biggest gaps:** (1) Animals PS never run · (2) no diagnose/root-cause method · (3) launch-or-not decisions (Operator, view-through) · (4) ads-flavored PS · (5) behavioral twist.
+**Dec 9 update — done since Nov 30:** humanoid robot PE ✓ · Animals PS ✓ · AI-only social network ✓ · Learning 2035 ✓ · ChatGPT for Kids PE ✓ · diagnose method built (then archived).
+**Real reported questions still NOT done:** PE — ★ Operator (success + launch or not) · ★ ChatGPT Search success · ads: 1-day view-through default, attribution → optimization · Codex goals (adapted) · seat bundling for SMBs. PS — ★ grocery shopping with AI · hotel / public-space device MVP · improve ChatGPT / why you like ChatGPT · favorite product · notifications strategy · safeguards for an agent that acts · 10x capability, 10x cost.
+
+**Biggest gaps (Nov 30):** (1) Animals PS never run · (2) no diagnose/root-cause method · (3) launch-or-not decisions (Operator, view-through) · (4) ads-flavored PS · (5) behavioral twist.
 
 ## 14. Ridhima's questions (from her PDFs) — added Nov 30, 2026
 | Question | Type | Where asked | Practiced? |
