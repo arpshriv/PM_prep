@@ -130,15 +130,20 @@ DAU: counts anyone who opened · gameable by notifications. Sessions / time: ris
 <div class="say">“I’d expect [X] to drop a little — fine as long as [Y] holds or rises.”</div>
 Not a counter-metric: a barrier to adoption (→ reach) or a safety line (→ guardrail).</li>
 <li><b>Guardrails = your mistakes sorted by cost</b>, each with a bar and an action:
-<b style="color:#c5221f">Dangerous</b> (the setup harm) — zero, by design · <b style="color:#b06000">Damaging</b> — below [X] per 1,000 · cost / speed — under [Y]. Annoying mistakes aren’t guardrails — tune them.
+<b style="color:#c5221f">Dangerous</b> (the setup harm) — zero, by design · <b style="color:#b06000">Damaging</b> — below [X] per 1,000 · <b>Cost &amp; speed (compute)</b> — cost per success · latency · failed runs · uptime, under [Y]. Annoying mistakes aren’t guardrails — tune them. Check you have one from each of the four groups on the right.
 <div class="say">“[Dangerous harm] stays at zero, by design — [design choice]. [Damaging mistake] stays under [X] per 1,000; [cost] under [Y]. If one is crossed, I’d [pause / slow the rollout] even if the North Star is up.”</div></li>
 <li><b>New models, one line:</b> “Every new model runs on real tasks from live use plus red-team cases, and ships only if no bar gets worse.”</li>
 </ol>
 </td><td class="col"><div class="pick">
 <div class="lbl">Pick from — where the counter-metric comes from</div>
 What it replaces inside OpenAI (chat use, other features) · what the user gives up (control, time, privacy) · cost per success · the other side (advertisers, teammates)
-<div class="lbl" style="margin-top:3px">Pick from — guardrails</div>
-Wrong-action rate · privacy / sensitive data · AI disclosure · ads labeled and separate from answers · latency · cost per success · minors · over-refusal
+<div class="lbl" style="margin-top:3px">Pick from — guardrails (one from each group)</div>
+<table>
+<tr><td><b>Safety</b></td><td>harmful content · self-harm / crisis handoff · minors · tricked by hidden instructions · unapproved or destructive actions · over-refusal</td></tr>
+<tr><td><b>Integrity</b></td><td>wrong answers / actions · made-up facts · AI disclosure · ads labeled and separate from answers · answers unchanged by ads · spam / fake accounts · fairness across groups</td></tr>
+<tr><td><b>Privacy</b></td><td>private-data leaks · secrets / keys exposed · sensitive data used for ads or targeting · data used without consent · memory users can’t see or delete</td></tr>
+<tr><td><b>Cost &amp; speed</b></td><td>cost per success · compute per task · latency · timeouts / failed runs · uptime · capacity at peak</td></tr>
+</table>
 <div class="lbl" style="margin-top:3px">Only if asked — which mistake costs more?</div>
 Missing a bad case vs. blocking a good one → decides how strict.
 </div></td></tr></table>
