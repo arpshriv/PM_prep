@@ -2,14 +2,14 @@
 <link rel="stylesheet" href="base.css"><link rel="stylesheet" href="guide.css"></head><body>
 <h1>PE Trade-offs &amp; Launch Decisions Guide</h1>
 <div class="sub">“Test shows A up, B down — ship?” · “We’re making 1-day view-through the default — launch or not?” · “Should attribution drive optimization?” · “Why ship in 4 weeks, not 8?” <b>Left = do and say</b> · <b>right = pick from</b> · <span style="color:#c5221f"><b>red = judgment.</b></span></div>
-<div class="flow">1 Restate the decision → 2 The goal one level up → 3 Who wins, who loses → 4 Trust the data? → 5 Decide with conditions → 6 Soften the downside</div>
-<div class="red"><b>Safety from sentence 1.</b> Some things are not for trading: a dangerous mistake is never the price of growth. Say which side of that line this decision is on.</div>
+<div class="flow">1 Restate → 2 Safety line → 3 Goal one level up → 4 Who wins, who loses → 5 Trust the data (only if given) → 6 Decide, including the middle</div>
+<div class="red"><b>Safety from sentence 1.</b> A dangerous mistake is never the price of growth — say which side of that line this decision is on.</div>
 
-<h2>1. RESTATE THE DECISION <span>≈2 min</span></h2>
+<h2>1. RESTATE THE DECISION <span>≈1 min</span></h2>
 <table class="sec"><tr><td class="col">
 <div class="lbl">Do &amp; say</div>
 <ul>
-<li>What exactly are the options? Is there a third one (both, partly, for some users only)?</li>
+<li>What exactly are the options?</li>
 <li>Is it easy to undo? A default, a price or a promise to partners is hard to undo.</li>
 <li>Why is this coming up now?</li>
 </ul>
@@ -20,44 +20,41 @@ Mixed test result (one metric up, one down) · change a default · let metric X 
 </div></td></tr></table>
 <div class="judg"><b>Judgment:</b> a default is a decision for most users — most never change it. Hold it to a higher bar than an option.</div>
 
-<div class="pick" style="border-left-color:#c5221f;background:#fdf6f5;margin:3px 0 6px">
-<div class="lbl" style="color:#c5221f">Safety in setup — 15 sec, before any metric</div>
-<b>Ask:</b> 1 What can it <b>touch</b>? (data · money · code · body · other people) · 2 What can it <b>do on its own</b>? (read · suggest · act · move) · 3 <b>Who’s exposed</b>? (kids · people in crisis · people who didn’t agree)
-<div class="say">“Up front: it can [touch / do ___], so it could [harm] to [who]. That’s why I’d [design choice] — and safety shapes every goal that follows.”</div>
-<table>
-<tr><th style="width:24%">If it can…</th><th style="width:33%">It could…</th><th>So by design…</th></tr>
-<tr><td>Read private data</td><td>leak or overshare it</td><td>only uses what it’s given; no training / ads on it by default</td></tr>
-<tr><td>Take actions (buy, send, run)</td><td>do something wrong or unapproved it can’t undo</td><td>approval before risky or costly actions; undo</td></tr>
-<tr><td>Read outside content</td><td>be tricked by hidden instructions</td><td>treat outside text as data, not commands; sandbox</td></tr>
-<tr><td>Advise (health, money, feelings)</td><td>give wrong advice, miss a crisis, create over-reliance</td><td>say when unsure; crisis → person or helpline</td></tr>
-<tr><td>See or hear</td><td>record people who didn’t agree</td><td>visible indicator; nothing stored by default</td></tr>
-<tr><td>Move (robot)</td><td>injure or break things</td><td>safe stop; slow near people; no kids / pets in first slice</td></tr>
-<tr><td>Make media of people</td><td>deepfakes, impersonation</td><td>consent; label / watermark</td></tr>
-<tr><td>Reach kids / vulnerable people</td><td>harmful content, dependence</td><td>age checks; strict limits; parent controls</td></tr>
-<tr><td>Sit next to ads or money</td><td>ads bend answers; target sensitive moments</td><td>wall between answer and ad; no ads on health, crisis, minors</td></tr>
-</table>
-<b>Ready lines:</b> <b>Codex</b> — runs code, reads the codebase → security hole, leaked key, hidden instructions → sandbox, approval before risky commands · <b>Operator</b> — acts with your accounts → wrong purchase, tricked by a page → approval before money moves, undo · <b>Search</b> — live web → repeats false pages confidently → show sources, say when unsure · <b>Ads</b> — could bend answers, target vulnerable moments → wall + no ads on health, crisis, minors · <b>Device</b> — listens in shared spaces → records bystanders → indicator, nothing stored · <b>Companion</b> — emotional reliance → missed crisis, isolation → crisis handoff, watch isolation<br>
-<b style="color:#c5221f">Rule:</b> name 1–2 harms that fit <i>this</i> product, not all nine — then bring them back in the guardrails and the call.
-</div>
-<h2>2. THE GOAL ONE LEVEL UP <span>≈1 min</span></h2>
+<h2>2. SAFETY LINE — WHAT CAN BE TRADED? <span>≈1 min</span></h2>
 <table class="sec"><tr><td class="col">
-<div class="say">“When two metrics fight, I go one level up: what are we really trying to grow? Here it’s ___.”</div>
+<div class="lbl">Do &amp; say — sort what each option risks by cost</div>
+<table>
+<tr><th style="width:24%">Risk from either option</th><th>Can you trade it?</th></tr>
+<tr><td><b style="color:#c5221f">Dangerous</b></td><td><b>Never.</b> That option is off the table, whatever it gains.</td></tr>
+<tr><td><b style="color:#b06000">Damaging</b></td><td>Only within the bar, with a holdout watching it.</td></tr>
+<tr><td><b>Annoying</b></td><td>Yes — trade it freely for real gains.</td></tr>
+</table>
+<div class="say">“First, the safety line: does either option raise a dangerous risk? If yes, it’s out. Here the risk is [___], which is damaging — so I’d only accept it under [bar], with a holdout.”</div>
+</td><td class="col"><div class="pick">
+<div class="lbl">Pick from — where trade-offs touch safety</div>
+<table>
+<tr><td>Ads</td><td>ads changing answers · targeting someone vulnerable · minors = <b>dangerous</b>; more ad load = damaging (trust)</td></tr>
+<tr><td>Speed vs. safety</td><td>skipping red-team on an agent that acts = dangerous; skipping polish = annoying</td></tr>
+<tr><td>Helpful vs. safe</td><td>harmful output = dangerous; over-refusal = damaging (pushes people to unprotected tools)</td></tr>
+<tr><td>Quality vs. cost</td><td>smaller model that’s wrong on health / money = damaging or dangerous</td></tr>
+<tr><td>Defaults</td><td>a default that shares data or acts without approval = dangerous</td></tr>
+</table>
+</div></td></tr></table>
+
+<h2>3. THE GOAL ONE LEVEL UP <span>≈1 min · the tiebreaker</span></h2>
+<table class="sec"><tr><td class="col">
+<div class="say">“When two metrics fight, I go one level up: what are we really trying to grow? Here it’s ___ — that decides every condition below.”</div>
 </td><td class="col"><div class="pick">
 <div class="lbl">Pick from — the usual “one level up”</div>
 Users coming back over months · paid retention · advertiser spend that keeps coming back · trust in answers · real added value (incrementality), not reported value
 </div></td></tr></table>
 
-<h2>3. WHO WINS, WHO LOSES <span>≈4 min</span></h2>
+<h2>4. WHO WINS, WHO LOSES <span>≈2 min · only the groups that change the answer</span></h2>
 <table class="sec"><tr><td class="col">
 <div class="lbl">Do &amp; say</div>
-For each option: what does each party gain and lose, <b>now and in 6–12 months</b>?
-<table>
-<tr><th></th><th>Option A</th><th>Option B</th></tr>
-<tr><td>Users</td><td></td><td></td></tr>
-<tr><td>Other side (advertisers, teams, devs)</td><td></td><td></td></tr>
-<tr><td>OpenAI (revenue, cost, trust)</td><td></td><td></td></tr>
-<tr><td>Safety</td><td></td><td></td></tr>
-</table>
+Name the <b>2–3 groups</b> whose gain or loss changes the decision. Bring up <b>now vs. 6–12 months</b> only where it flips the answer.
+<div class="say">“Option A helps [group] now but costs [group] later because ___. Option B is the reverse.”</div>
+<span style="color:#555">Groups to scan: users · the other side (advertisers, teams, devs) · OpenAI (revenue, cost, trust).</span>
 </td><td class="col"><div class="pick">
 <div class="lbl">Pick from — common OpenAI trade-offs</div>
 <table>
@@ -72,28 +69,27 @@ For each option: what does each party gain and lose, <b>now and in 6–12 months
 </table>
 </div></td></tr></table>
 
-<h2>4. DO I TRUST THE DATA? <span>≈3 min</span></h2>
+<h2>5. TRUST THE DATA <span>≈2 min · only if they gave you a result</span></h2>
 <table class="sec"><tr><td class="col">
 <div class="lbl">Do &amp; say</div>
 <div class="say">“Before I act on the result, I’d check it’s real and it’ll last.”</div>
+No numbers given? Skip this — say what test you’d run instead (usually a holdout).
 </td><td class="col"><div class="pick">
 <div class="lbl">Pick from — test pitfalls</div>
 Too small / not significant · novelty (first-week spike) · one segment drives it all · ran too short to see week 3–4 · effects between users (marketplace, shared budgets) · the metric itself changed · we measured reported, not real value · trust effects take months → need a long-term holdout
 </div></td></tr></table>
 
-<h2>5. DECIDE WITH CONDITIONS <span>≈3 min · never cut</span></h2>
-<div class="say">“I’d [choose A] if ___; I’d [choose B] if ___; I’d hold if ___. The bar I’d agree up front: ___.”</div>
-<b>Ads example (1-day view-through as default):</b> “View-through credits sales to people who only <i>saw</i> an ad — it makes results look better but may count sales that would have happened anyway, and it won’t match advertisers’ own tools. I’d make it the default <b>only if</b> a holdout test shows those view-through conversions are mostly real added value. Otherwise keep click-based as default and offer view-through as an option, clearly labeled. I’d hold if advertisers’ gap with their own tools grows — that costs trust, which costs spend.”
-<div class="judg"><b>Judgment:</b> (1) If a metric will both report results AND steer delivery, the system will chase whatever it counts — make sure it counts real value first. (2) Losing trust is slow to show and slow to fix — when unsure, pick the option that’s easier to undo. (3) It’s fine to say “80% right, ship and watch” for annoying or damaging risks, never for dangerous ones.</div>
-
-<h2>6. SOFTEN THE DOWNSIDE <span>≈2 min</span></h2>
+<h2>6. DECIDE, INCLUDING THE MIDDLE <span>≈3 min · never cut</span></h2>
 <table class="sec"><tr><td class="col">
-<div class="say">“Whichever way I go, I’d limit the cost of being wrong: ___.”</div>
-Then answer the push-back: <i>“What are you losing by cutting this?”</i> → name it plainly + when you’d add it back.
+<div class="lbl">Do &amp; say</div>
+<div class="say">“I’d choose A if ___; B if ___. While it’s unclear, I’d [ramp to 10% / keep a holdout / offer it as an option, not the default]. I’d hold if ___. The bar we agree up front: ___.”</div>
+Push-back <i>“What are you losing?”</i> → name it plainly + when you’d add it back.
 </td><td class="col"><div class="pick">
-<div class="lbl">Pick from — ways to soften</div>
-Ramp slowly (1% → 10% → 50%) · keep a long-term holdout · offer an opt-out or an option instead of a default · only for some users · set a date to look again · tell partners in advance · kill switch
+<div class="lbl">Pick from — the middle (while it’s unclear)</div>
+Ramp slowly (1% → 10% → 50%) · keep a long-term holdout · an option instead of a default · only for some users · set a date to look again · tell partners in advance · kill switch
 </div></td></tr></table>
-<div class="check"><b>Checklist:</b> safety line · options + a third one · easy to undo? · goal one level up · who wins and loses, now and later · is the data real · decision with conditions + bar · how to soften · what you lose.<br>
-<b style="color:#c5221f">Never cut:</b> the conditions and the bar — cut the win/lose table detail instead.</div>
+<b>Ads example (1-day view-through as default):</b> “View-through credits sales to people who only <i>saw</i> an ad — it makes results look better but may count sales that would have happened anyway, and won’t match advertisers’ own tools. Safety line: it isn’t dangerous, but it’s damaging to trust. One level up: advertiser spend that keeps coming back. I’d make it the default <b>only if</b> a holdout shows those conversions are mostly real added value. Until then: click-based stays the default and view-through is a clearly labeled option. I’d hold if the gap with advertisers’ own tools grows — that costs trust, which costs spend.”
+<div class="judg"><b>Judgment:</b> (1) If a metric will both report results AND steer delivery, the system will chase whatever it counts — make sure it counts real value first. (2) Losing trust is slow to show and slow to fix — when unsure, pick the option that’s easier to undo. (3) “80% right, ship and watch” is fine for annoying or damaging risks, never for dangerous ones.</div>
+<div class="check"><b>Checklist:</b> options · easy to undo? · safety line (dangerous = off the table) · goal one level up · 2–3 groups that change the answer · data checked (only if given) · A if / B if / the middle / hold if + bar · what you lose.<br>
+<b style="color:#c5221f">Never cut:</b> the safety line and the decision with conditions — cut the win/lose detail instead.</div>
 </body></html>

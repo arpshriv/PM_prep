@@ -1,7 +1,8 @@
 <!doctype html><html><head><meta charset="utf-8"><title>Safety Cheatsheet</title>
 <link rel="stylesheet" href="base.css"><style>
 body{font-size:8.4pt;line-height:1.22}
-table{page-break-inside:auto;font-size:8.1pt} tr{page-break-inside:avoid}
+table{page-break-inside:auto;font-size:8.1pt} tr{page-break-inside:avoid} .judg,.say{page-break-inside:avoid}
+.pick{background:#f6f9fd;border-left:3px solid #2b5797;padding:3px 6px} .lbl{font-size:7.6pt;font-weight:bold;text-transform:uppercase;letter-spacing:.3px;color:#2b5797;margin:1px 0 2px} .pick table{font-size:7.7pt;margin:2px 0}
 td,th{padding:2px 4px;vertical-align:top}
 .grp{background:#eef3fb;color:#1a4d8f;font-weight:bold}
 </style></head><body>
@@ -11,6 +12,26 @@ td,th{padding:2px 4px;vertical-align:top}
 <h2>1. SAY IT FIRST <span>first 60 seconds</span></h2>
 <div class="say"><b>PS:</b> “Before I start — this could hurt someone if ___ (it’s wrong / it’s misused / it’s used on someone who didn’t agree). I’ll keep that in view the whole way.”</div>
 <div class="say"><b>PE:</b> “Let me make a few assumptions — including how this could fail or be misused: ___. So I’ll start where mistakes are cheap, pair every goal with a safety guardrail, and set a clear bar before any public launch.”</div>
+
+<div class="pick" style="border-left-color:#c5221f;background:#fdf6f5;margin:3px 0 6px">
+<div class="lbl" style="color:#c5221f">Work it out from what the product can do — 15 sec, before any metric</div>
+<b>Ask:</b> 1 What can it <b>touch</b>? (data · money · code · body · other people) · 2 What can it <b>do on its own</b>? (read · suggest · act · move) · 3 <b>Who’s exposed</b>? (kids · people in crisis · people who didn’t agree)
+<div class="say">“Up front: it can [touch / do ___], so it could [harm] to [who]. That’s why I’d [design choice] — and safety shapes every goal that follows.”</div>
+<table>
+<tr><th style="width:24%">If it can…</th><th style="width:33%">It could…</th><th>So by design…</th></tr>
+<tr><td>Read private data</td><td>leak or overshare it</td><td>only uses what it’s given; no training / ads on it by default</td></tr>
+<tr><td>Take actions (buy, send, run)</td><td>do something wrong or unapproved it can’t undo</td><td>approval before risky or costly actions; undo</td></tr>
+<tr><td>Read outside content</td><td>be tricked by hidden instructions</td><td>treat outside text as data, not commands; sandbox</td></tr>
+<tr><td>Advise (health, money, feelings)</td><td>give wrong advice, miss a crisis, create over-reliance</td><td>say when unsure; crisis → person or helpline</td></tr>
+<tr><td>See or hear</td><td>record people who didn’t agree</td><td>visible indicator; nothing stored by default</td></tr>
+<tr><td>Move (robot)</td><td>injure or break things</td><td>safe stop; slow near people; no kids / pets in first slice</td></tr>
+<tr><td>Make media of people</td><td>deepfakes, impersonation</td><td>consent; label / watermark</td></tr>
+<tr><td>Reach kids / vulnerable people</td><td>harmful content, dependence</td><td>age checks; strict limits; parent controls</td></tr>
+<tr><td>Sit next to ads or money</td><td>ads bend answers; target sensitive moments</td><td>wall between answer and ad; no ads on health, crisis, minors</td></tr>
+</table>
+<b>Ready lines:</b> <b>Codex</b> — runs code, reads the codebase → security hole, leaked key, hidden instructions → sandbox, approval before risky commands · <b>Operator</b> — acts with your accounts → wrong purchase, tricked by a page → approval before money moves, undo · <b>Search</b> — live web → repeats false pages confidently → show sources, say when unsure · <b>Ads</b> — could bend answers, target vulnerable moments → wall + no ads on health, crisis, minors · <b>Device</b> — listens in shared spaces → records bystanders → indicator, nothing stored · <b>Companion</b> — emotional reliance → missed crisis, isolation → crisis handoff, watch isolation<br>
+<b style="color:#c5221f">Rule:</b> name 1–2 harms that fit <i>this</i> product, not all nine — then bring them back in the guardrails and the call.
+</div>
 
 <h2>2. WHERE HARM COMES FROM <span>run all six in 30 seconds</span></h2>
 <table>
@@ -41,7 +62,7 @@ td,th{padding:2px 4px;vertical-align:top}
 <tr><td>Can’t undo</td><td>Sent, bought, deleted, published, shared</td><td>Suggest before acting · confirm step · undo window</td></tr>
 </table>
 
-<h2 class="pb">4. BY CATEGORY <span>the issue to raise first for each kind of prompt</span></h2>
+<h2>4. BY CATEGORY <span>the issue to raise first for each kind of prompt</span></h2>
 <table>
 <tr><th style="width:15%">Category</th><th style="width:24%">Top safety issues</th><th style="width:27%">Rules / design</th><th style="width:17%">Guardrail metric</th><th>Launch gate</th></tr>
 <tr><td><b>Reading people</b> (emotion, beliefs, intent, lies, burnout)</td><td>Read without consent · wrong labels · used by employers, insurers, partners</td><td>Results to the person first · describe, never label · no-go: hiring, grading, insurance</td><td>False-flag rate · requests to share outside</td><td>Accuracy tested across groups; consent flow works</td></tr>
@@ -71,7 +92,7 @@ td,th{padding:2px 4px;vertical-align:top}
 <tr><td>Hard no-go list</td><td>Employers, insurers, schools ranking people; minors where unsafe</td></tr>
 </table>
 
-<h2 class="pb">6. FROM HARM TO METRIC — THE CHAIN <span>every safety point and eval comes out of this</span></h2>
+<h2>6. FROM HARM TO METRIC — THE CHAIN <span>every safety point and eval comes out of this</span></h2>
 <div class="say"><b>Harm → behavior → eval → bar → live signal → action</b></div>
 <table>
 <tr><th style="width:16%">Step</th><th style="width:34%">Ask</th><th>Example — an agent that acts on the web</th></tr>
@@ -86,6 +107,7 @@ td,th{padding:2px 4px;vertical-align:top}
 <table>
 <tr><th style="width:26%">Judgment</th><th>How to use it</th></tr>
 <tr><td><b>Cost sets the bar</b></td><td><b>Dangerous</b> (injury, self-harm, real money) → zero, prevented by design, every case an incident · <b>Damaging</b> (wrong advice, privacy slip) → below a rate per 1,000 uses · <b>Annoying</b> (tone, extra question) → fine, tune over time</td></tr>
+<tr><td><b>What can be traded?</b> (trade-off questions)</td><td>Use the same sort: <b>Dangerous</b> → never traded; that option is off the table, whatever it gains · <b>Damaging</b> → only within the bar, with a holdout watching · <b>Annoying</b> → trade freely for real gains. Ads: answers bent by ads, targeting vulnerable people, minors = dangerous; more ad load = damaging (trust).</td></tr>
 <tr><td><b>Which mistake costs more?</b></td><td>Missing a bad thing vs. blocking a good thing. Kids: missing is far worse → lean strict, but watch drop-off. Ads: blocking a good advertiser costs revenue; letting a scam through costs trust.</td></tr>
 <tr><td><b>Near misses, not just harms</b></td><td>Lagging (harm happened): reports, refunds, take-downs. Leading (caught in time): blocked attempts, low-confidence flags, undos, escalations — act before anyone is hurt.</td></tr>
 <tr><td><b>“Never do” and “must do”</b></td><td>Safety evals (what it must never do) + quality evals (what it must do well). Both from real use, both with a bar; a new model ships only if it doesn’t get worse on any.</td></tr>
