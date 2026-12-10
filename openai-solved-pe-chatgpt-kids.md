@@ -24,8 +24,8 @@ Up front, here's how this could hurt a child: **harmful content** (self-harm, se
 ## 2. Magic moment + correctness (≈1 min)
 "Success is when a stuck kid works through a problem with hints, says **'oh, I get it'**, and **solves the next one on their own**. I only count it when the answer wasn't given away and the follow-up is right. For the parent, it's seeing that progress and trusting it without having to watch over it."
 
-## 3. Goals + North Star (≈4 min)
-"Four goals, in order: **safe · good enough · lands · affordable**."
+## 3. Pick the goal (≈3 min)
+"Before launch I'd rank the goals: **safe** first, then **good enough** — those are gates, so we don't grow until they pass. **Lands** is the team's goal, so that's my North Star. **Affordable** is a guardrail until we expand."
 
 **North Star (pilot):** "Keeping that moment in mind — **weekly kids who solve a follow-up problem with few or no hints, after a guided session**, only counting it when the answer wasn't given away. It counts kids, not sessions, because OpenAI wants to reach many kids. **Pair:** learned-it moments per kid."
 
@@ -33,7 +33,7 @@ Up front, here's how this could hurt a child: **harmful content** (self-harm, se
 
 **Parent side:** weekly parents who read the progress note **and keep the protections on** — that's trust, and the path to the family plan.
 
-## 4. Protect (≈5 min)
+## 4. Protect — set the bars once (≈4 min)
 **Sort every mistake by cost:**
 | Cost | For this product | Bar |
 |---|---|---|
@@ -49,14 +49,12 @@ Up front, here's how this could hurt a child: **harmful content** (self-harm, se
 - **Quality bars:** answer given away below [X]% · explanations correct ≥ [98]% · right grade level ≥ [X]% (teacher-rated) · never tells a kid a wrong answer is right.
 - **Graders:** teachers and child experts score a sample; an AI grader checked against them scores the rest. Every new model passes the same bars before it ships.
 
-**Pilot signals:** the North Star · week-3–4 repeat · hints per problem falling over time · parents keeping protections on · near misses (blocked attempts, flags) · drop-off · thumbs down · cost per learned-it moment.
-
 **Counter-metric with its rule:** "Guided learning is slower, so some kids will drop off. That's fine as long as kids who stay come back in week 4 and don't switch to adult ChatGPT for answers."
 
 ## 5. Launch gate (≈3 min)
 | Stage | Who | Move on when |
 |---|---|---|
-| 1. Internal | Employees' families, ~8 weeks | Dangerous = 0 · damaging below bar · quality evals at bar · red-team passed |
+| 1. Internal | Employees' families, ~8 weeks | Every bar holds · red-team passed |
 | 2. Trusted testers | A few thousand families across grades, languages, reading levels | Bars hold for every group · week-3–4 repeat ≥ [X]% · parents keep protections on · near misses falling |
 | 3. Limited public | A few countries | Zero serious incidents · age checks work · cost and speed in budget · North Star rising |
 | 4. Everyone | — | Same bars monitored live · every new model passes the same evals |
