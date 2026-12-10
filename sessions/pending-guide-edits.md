@@ -6,10 +6,10 @@
 
 ## B. Goals guide
 3. "What OpenAI gets" + "Tech limits" menus repeat assumptions → keep OpenAI gets; tech limits = one line in assumptions bullet.
-4. "Why not" said 3 ways in Pick the goal → cut Why-not box; cut 2nd say-line ("A goal is an instruction…").
-5. Lens rows Quality / Efficiency / Other side repeat guardrails → cut; keep 4 layer lenses + stage fit.
+4. "Why not" box still overlaps "ways to compare" → cut Why-not box. (2nd say-line already cut Dec 10.)
+5. DONE (Dec 10, in the merge): Quality / Efficiency / Other side now one "Also watch (→ guardrails)" line.
 6. The Call right side repeats Protect → keep one short "signs it's novelty" list.
-7. "Fully define only…" in Layers repeats Pick the goal → cut from Layers.
+7. DONE (Dec 10): cut when Layers + Pick the goal were merged.
 
 ## C. Pre-Launch guide
 8. Cut "Where harm comes from", "Harm types", "Why now" menus (safety box + Safety cheatsheet cover them).
