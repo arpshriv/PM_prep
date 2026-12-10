@@ -54,7 +54,6 @@
 "I'd pick trusted work."
 
 **North Star:** "Weekly developers who merge work Codex did, counting only work not reverted within two weeks. **Pair:** merged tasks per developer. People, not tasks, because OpenAI wants breadth and charges per seat."
-**Three tests:** a perfect product raises it ✓ · reverts make it hard to game ✓ · the team moves it by improving quality and review ✓
 
 **The year goal:** "Grow weekly developers merging Codex's work from **[X] to [Y]** by year end, with the revert rate under **[Z]%**. A second, smaller goal: weekly non-developers who build something they use again, from **[A] to [B]**. The options I rejected become guardrails: revenue and cost per merged task."
 

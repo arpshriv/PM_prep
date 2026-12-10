@@ -2,18 +2,18 @@
 <link rel="stylesheet" href="base.css"><link rel="stylesheet" href="guide.css"></head><body>
 <h1>PE Goals &amp; Metrics Guide — Launched Product</h1>
 <div class="sub">“How would you measure success for X?” · “Set goals for X” · “Is it working?” For each section: <b>left = what you do and say</b> · <b>right = the menu to pick from</b> · <span style="color:#c5221f"><b>red = judgment, not a list.</b></span> Not launched yet → use the Pre-Launch Guide.</div>
-<div class="flow">1 Setup → 2 Moment → 3 Layers → 4 North Star → 5 Protect → 6 The call</div>
+<div class="flow">1 Setup → 2 Moment → 3 Layers → 4 Pick the goal → 5 Protect → 6 The call</div>
 <div class="red"><b>Safety from sentence 1.</b> Say how it could fail or be misused in your assumptions; pair the North Star with guardrails at once.</div>
 
-<h2>1. SETUP <span>≈4 min</span></h2>
+<h2>1. SETUP <span>≈3 min</span></h2>
 <table class="sec"><tr><td class="col">
 <div class="lbl">Do &amp; say</div>
 <ul>
-<li><b>Clarify:</b> what it does · tech limits · who it’s for · how long it’s been live</li>
-<li><b>5 assumptions in one breath:</b> how long it’s been live · who has it · what the user can do (these become your metrics) · <b>how it could fail or be misused — FIRST</b> · paid or free.</li>
-<li><b>Why it exists — user (the delta):</b> today people ___ (often ChatGPT itself); this lets them ___ without ___. Would the sentence be true of a competitor? Then it’s borrowed.</li>
-<li><b>Why it exists — OpenAI + why now.</b> Carry it to layer 4.</li>
-<li><b>The job</b> (sets the North Star type) + <b>who else is in the loop</b>.</li>
+<li><b>Clarify:</b> what it does · who it’s for · how long it’s been live → “grow it, or keep it healthy?”</li>
+<li><b>3–4 assumptions — only ones you’ll use later:</b> who has it · what the user can do (these become your metrics) · paid or free · what it can’t do.</li>
+<li><b>Safety, 15 sec</b> (red box below) — the 1–2 harms that fit this product.</li>
+<li><b>Why it exists — user (the delta):</b> today people ___ (often ChatGPT itself); this lets them ___ without ___. Second group? One line. Would the sentence be true of a competitor? Then it’s borrowed.</li>
+<li><b>What OpenAI gets + why now.</b> Say you’ll come back to it — close it in layer 4.</li>
 </ul>
 <div class="say">“Let me make a few assumptions — tell me if any are off: ___. And up front: this could hurt someone if ___, so safety shapes every choice that follows.”</div>
 </td><td class="col"><div class="pick">
@@ -66,7 +66,7 @@ Accuracy · coverage · inputs / data · speed &amp; cost · what it does NOT do
 <b>Ready lines:</b> <b>Codex</b> — runs code, reads the codebase → security hole, leaked key, hidden instructions → sandbox, approval before risky commands · <b>Operator</b> — acts with your accounts → wrong purchase, tricked by a page → approval before money moves, undo · <b>Search</b> — live web → repeats false pages confidently → show sources, say when unsure · <b>Ads</b> — could bend answers, target vulnerable moments → wall + no ads on health, crisis, minors · <b>Device</b> — listens in shared spaces → records bystanders → indicator, nothing stored · <b>Companion</b> — emotional reliance → missed crisis, isolation → crisis handoff, watch isolation<br>
 <b style="color:#c5221f">Rule:</b> name 1–2 harms that fit <i>this</i> product, not all nine — then bring them back in the guardrails and the call.
 </div>
-<h2>2. MOMENT + CORRECTNESS <span>≈2 min</span></h2>
+<h2>2. MOMENT + CORRECTNESS <span>≈1 min</span></h2>
 <table class="sec"><tr><td class="col">
 <div class="say">“Success is when [who] [gets ___] without [the old pain]. I only count it when ___.”</div>
 Where does the user’s mood change? That’s the moment. Read the prompt’s words for where and how it’s used.
@@ -75,7 +75,7 @@ Where does the user’s mood change? That’s the moment. Read the prompt’s wo
 It was right · they approved it · nothing had to be undone · matched what they asked for · they did it themselves · both sides valued it · the answer didn’t change because of an ad
 </div></td></tr></table>
 
-<h2>3. LAYERS <span>≈6 min · people + amount at layers 1–2</span></h2>
+<h2>3. LAYERS <span>≈5 min · people + amount at layers 1–2</span></h2>
 <table class="sec"><tr><td class="col">
 <div class="lbl">Do &amp; say</div>
 <div class="say">“Layer 1 is my leading inputs, layer 2 is where the moment shows up, and 3–4 come later.”</div>
@@ -85,7 +85,7 @@ It was right · they approved it · nothing had to be undone · matched what the
 <li><b>Feeds itself:</b> good result → repeat → new uses → more context.</li>
 <li><b>Wider business:</b> step by step (more use → hits limits → upgrades → less churn) + users vs. similar non-users.</li>
 </ol>
-Behavior → metric: add “% of ___ per week.” Fully define only the North Star, its pair, the counter-metric and 1–2 guardrails; name the rest.
+Behavior → metric: add “% of ___ per week.” Fully define only the North Star, its pair, the counter-metric and the guardrails; name the rest.
 </td><td class="col"><div class="pick">
 <div class="lbl">Pick from — layer menus</div>
 <b>1 Happening:</b> % who try it · started vs. finished · where they drop · time to first success<br>
@@ -96,19 +96,39 @@ Behavior → metric: add “% of ___ per week.” Fully define only the North St
 1 ads shown, relevant-ad rate · 2 user-chosen actions, hide / report rate · 3 advertisers coming back, spend repeat · 4 revenue, answer trust unchanged (holdout)
 </div></td></tr></table>
 
-<h2>4. NORTH STAR <span>≈3 min · say both choices out loud</span></h2>
+<h2>4. PICK THE GOAL <span>≈4 min · recruiter: “comparing goals, metrics and strategy · advantages and drawbacks · different ways of thinking about success”</span></h2>
 <table class="sec"><tr><td class="col">
 <div class="lbl">Do &amp; say</div>
-<b>Rule:</b> the EARLIEST metric that still proves the moment. Why not layer 1 (can rise without the moment)? Why not layer 4 (too slow to steer)?<br>
-<b>People or amount?</b> People (OpenAI = breadth) unless value is the amount flowing through. The other one is the pair.
-<div class="say">“North Star: weekly people who [earliest proof of the moment], only counting when it was right. Pair: ___. Not [obvious one], because ___.”</div>
-<b>Pair it at once:</b> + 1 safety guardrail + 1 quality guardrail.<br>
-<b>Three tests:</b> perfect product · gaming · can the team move it this week?
+<ol>
+<li><b>The options come from your layers</b> — each layer is a different bet: reach (1), value (2), habit (3), business (4). Name 2–3, each with its drawback. Given options? Add the one they missed.</li>
+<li><b>Pick the EARLIEST layer that still proves the moment</b> (usually layer 2). Layer 1 can rise without the moment; layer 4 is too slow to steer and driven by sales, pricing, other teams.</li>
+<li><b>That’s your North Star.</b> People (OpenAI = breadth, paid per seat) unless value is the amount flowing through. The other one is the pair.</li>
+<li><b>Make it a real goal:</b> from [X] to [Y] by [date]. The options you rejected become guardrails. Second group? A smaller second goal.</li>
+<li><b>When you’d switch</b> — one line: goals change with stage.</li>
+</ol>
+<div class="say">“Which layer should be the team’s goal? Layer 1, [___], rises even when [the work is bad]. Layer 4, [___], is too slow to steer by. Layer 2, [___], only rises when users are better off. So my North Star is weekly people who [reach the moment], only counting when it was right — pair: [amount per person]. The goal: from [X] to [Y] by [date]. The ones I didn’t pick become guardrails.”</div>
+<div class="say">“A goal is an instruction to the team — so I judge each one by what the team would build to hit it.”</div>
 </td><td class="col"><div class="pick">
+<div class="lbl">Pick from — ways of thinking about success</div>
+<table>
+<tr><th>Lens</th><th>Goal looks like</th><th>Drawback</th></tr>
+<tr><td>Reach (layer 1)</td><td>weekly people using it</td><td>counts shallow use</td></tr>
+<tr><td>Value (layer 2)</td><td>people reaching the moment, done right</td><td>harder to measure</td></tr>
+<tr><td>Habit (layer 3)</td><td>week-4 repeat, uses per person</td><td>can reward dependence</td></tr>
+<tr><td>Business (layer 4)</td><td>revenue, upgrades, seats</td><td>slow; can be bought by hurting users</td></tr>
+<tr><td>Quality / trust</td><td>accuracy, thumbs-down, safety</td><td>can stall growth</td></tr>
+<tr><td>Efficiency</td><td>cost per success, speed</td><td>can cut quality</td></tr>
+<tr><td>Other side</td><td>advertiser / developer results</td><td>can trade off users</td></tr>
+</table>
+<div class="lbl" style="margin-top:3px">Which lens fits which stage</div>
+New: value + quality · Growing: reach + habit · Mature: business + efficiency · Two-sided: value on the weaker side first
+</div></td></tr></table>
+<table class="sec"><tr><td class="col"><div class="pick">
 <div class="lbl">Pick from — North Star by product type</div>
 <table>
 <tr><td>Chat / search</td><td>weekly people who get a correct answer and come back</td></tr>
 <tr><td>Agent</td><td>correct, approved tasks per user</td></tr>
+<tr><td>Coding agent</td><td>people merging its work that isn’t reverted</td></tr>
 <tr><td>Voice / device</td><td>daily conversations without talk-overs</td></tr>
 <tr><td>Creation</td><td>made AND shared / used</td></tr>
 <tr><td>Team workspace</td><td>teams where 2+ people build on the same work weekly</td></tr>
@@ -116,29 +136,33 @@ Behavior → metric: add “% of ___ per week.” Fully define only the North St
 <tr><td>Developer / API</td><td>apps with real end-users, still live at day 30</td></tr>
 <tr><td>Ads</td><td>user-chosen actions on ads; answer quality unchanged</td></tr>
 </table>
+</div></td><td class="col"><div class="pick">
+<div class="lbl">Pick from — ways to compare options</div>
+Can it rise while users are worse off? · What would the team build to hit it? · Can the team move it, or do marketing / pricing / other teams? · Days, weeks or quarters to see a change? · Does it fit what the company is trying to win now? · Can we count it cleanly — will partners believe it? · Does chasing it push toward harm?
 <div class="lbl" style="margin-top:3px">Why not — only against options you named</div>
-DAU: counts anyone who opened · same on a copycat · gameable by notifications · doesn’t tie to the business. Sessions / time: rise with the bad version. Revenue: too slow, too many causes.
+DAU: counts anyone who opened · gameable by notifications. Sessions / time: rise with the bad version. Revenue: too slow, too many causes.
 </div></td></tr></table>
-<div class="judg"><b>Judgment:</b> “earliest proof” differs per product — for search it’s not the click, it’s not needing to ask again. For ads, clicks can rise while trust falls — the North Star needs the correctness rule.</div>
+<div class="judg"><b>Judgment:</b> (1) “Earliest proof” differs per product — for search it’s not the click, it’s not needing to ask again. (2) Often the best answer is a goal + guardrails, not winner-take-all. (3) Revenue is rarely the right team goal early — it’s the result of the others; say so, but respect that leadership needs it. (4) For ads, a goal only one side feels (revenue, or advertiser ROI) gets won at the other side’s expense — pick one that needs both, or pair them. (5) Not OpenAI? Same method — name that company’s strategy in setup.</div>
 
-<h2>5. PROTECT <span>≈4 min</span></h2>
+<h2>5. PROTECT <span>≈3 min · three lines</span></h2>
 <table class="sec"><tr><td class="col">
 <div class="lbl">Do &amp; say</div>
-<b>Counter-metric:</b> Q1 “If my North Star goes UP, what goes DOWN?” Q2 “Which number one level up says that’s OK?”
+<ol>
+<li><b>Counter-metric + rule:</b> “If my North Star goes UP, what goes DOWN — and which number one level up says that’s OK?”
 <div class="say">“I’d expect [X] to drop a little — fine as long as [Y] holds or rises.”</div>
-Not a counter-metric: a barrier to adoption (→ layer 1) or a safety line (→ guardrail).<br>
-<b>Guardrails — 2–3, each with a bar and an action:</b> 1 safety (from your setup harm) · 1 quality · 1 cost / speed. Each comes from a mistake you sorted by cost.
-<div class="say">“My guardrails: [safety harm] stays at zero; [quality mistake] stays under [X] per 1,000; [cost / latency] stays under [Y]. If one is crossed, I’d [pause / roll back / slow the rollout] even if the North Star is up.”</div>
-<b>Sort mistakes by cost:</b> <b style="color:#c5221f">Dangerous</b> — zero, by design · <b style="color:#b06000">Damaging</b> — below a rate per 1,000 uses · <b>Annoying</b> — fine, tune it.<br>
-<b>Health bar (AI):</b> evals from real use · a bar on the costliest mistake · every new model passes.
-<div class="say">“If [lots of first use, little repeat by week 3–4], it’s novelty, not value → I’d fix ___ first.”</div>
+Not a counter-metric: a barrier to adoption (→ layer 1) or a safety line (→ guardrail).</li>
+<li><b>Guardrails = your mistakes sorted by cost</b>, each with a bar and an action:
+<b style="color:#c5221f">Dangerous</b> (the setup harm) — zero, by design · <b style="color:#b06000">Damaging</b> — below [X] per 1,000 · cost / speed — under [Y]. Annoying mistakes aren’t guardrails — tune them.
+<div class="say">“[Dangerous harm] stays at zero, by design — [design choice]. [Damaging mistake] stays under [X] per 1,000; [cost] under [Y]. If one is crossed, I’d [pause / slow the rollout] even if the North Star is up.”</div></li>
+<li><b>New models, one line:</b> “Every new model runs on real tasks from live use plus red-team cases, and ships only if no bar gets worse.”</li>
+</ol>
 </td><td class="col"><div class="pick">
 <div class="lbl">Pick from — where the counter-metric comes from</div>
 What it replaces inside OpenAI (chat use, other features) · what the user gives up (control, time, privacy) · cost per success · the other side (advertisers, teammates)
 <div class="lbl" style="margin-top:3px">Pick from — guardrails</div>
-Wrong-action rate ≤ X% → pause · privacy / sensitive data · AI disclosure · ads labeled and separate from answers · latency · cost · minors · over-refusal
-<div class="lbl" style="margin-top:3px">What would change my mind</div>
-High first use, low week 3–4 repeat (novelty) · one group much worse · North Star up while counter falls · cost per success rising
+Wrong-action rate · privacy / sensitive data · AI disclosure · ads labeled and separate from answers · latency · cost per success · minors · over-refusal
+<div class="lbl" style="margin-top:3px">Only if asked — which mistake costs more?</div>
+Missing a bad case vs. blocking a good one → decides how strict.
 </div></td></tr></table>
 
 <h2>6. THE CALL <span>last 60 sec · never cut · the question really is: is it landing, or is it novelty?</span></h2>
@@ -146,7 +170,7 @@ High first use, low week 3–4 repeat (novelty) · one group much worse · North
 <div class="lbl">Do &amp; say</div>
 <ul>
 <li><b>Name the check-in point:</b> week 3–4, when novelty has worn off.</li>
-<li><b>Give three outcomes with conditions</b> — expand, fix first, or hold.</li>
+<li><b>Give three outcomes with conditions</b> — expand, fix first, or hold. (“Fix first” is your “what would change my mind.”)</li>
 <li><b>Name the bar now</b>, so the team agrees before the data comes in.</li>
 <li><b>Later proof:</b> compare users with similar non-users on retention, upgrades, churn.</li>
 </ul>
@@ -163,47 +187,6 @@ Any dangerous incident · near misses rising · one group much worse · North St
 Getting people to try it · getting to the moment · getting it right · bringing them back · cost
 </div></td></tr></table>
 <div class="judg"><b>Judgment:</b> “expand” means more people, not more features — widen the slice that works before adding new ones. If it has been live a long time and is already landing, the call becomes a trade-off (more reach vs. depth, revenue vs. trust) → Trade-offs Guide.</div>
-<h2>7. COMPARING GOALS <span>recruiter: “comparing goals, metrics and strategy · advantages and drawbacks · different ways of thinking about success”</span></h2>
-<table class="sec"><tr><td class="col">
-<div class="lbl">Do &amp; say</div>
-<ol>
-<li><b>Ground it:</b> product · stage · what the team controls · what the company is trying to win.</li>
-<li><b>Lay out 3–4 candidate goals</b>, each a different way of thinking about success (right). If given options, add the one they missed.</li>
-<li><b>Run every option through the same tests</b> (table below) — out loud, side by side.</li>
-<li><b>Pick one; say what you give up.</b> The ones you reject become guardrails.</li>
-<li><b>Say when you’d switch</b> — goals change with stage.</li>
-<li><b>Make it a real goal:</b> from X to Y by [date], owned by [team].</li>
-</ol>
-<div class="say">“A goal is an instruction to the team — so I judge each one by what the team would build to hit it.”</div>
-<div class="say">“I’d pick ___ because at this stage ___. The cost is ___, so I’d keep ___ as a guardrail. Once ___, I’d switch to ___.”</div>
-</td><td class="col"><div class="pick">
-<div class="lbl">Pick from — ways of thinking about success</div>
-<table>
-<tr><th>Lens</th><th>Goal looks like</th><th>Drawback</th></tr>
-<tr><td>Reach</td><td>weekly people using it</td><td>counts shallow use</td></tr>
-<tr><td>Value</td><td>people reaching the moment, done right</td><td>harder to measure</td></tr>
-<tr><td>Depth / habit</td><td>week-4 repeat, uses per person</td><td>can reward dependence</td></tr>
-<tr><td>Business</td><td>revenue, upgrades, seats</td><td>slow; can be bought by hurting users</td></tr>
-<tr><td>Quality / trust</td><td>accuracy, thumbs-down, safety</td><td>can stall growth; hard to tie to $</td></tr>
-<tr><td>Efficiency</td><td>cost per success, speed</td><td>can cut quality</td></tr>
-<tr><td>Other side</td><td>advertiser / developer results</td><td>can trade off users</td></tr>
-<tr><td>Strategic</td><td>new use case, data, platform position</td><td>vague, hard to hold a team to</td></tr>
-</table>
-<div class="lbl" style="margin-top:3px">Which lens fits which stage</div>
-New: value + quality · Growing: reach + habit · Mature: business + efficiency · Two-sided: value on the weaker side first
-</div></td></tr></table>
-<div class="lbl">Pick from — tests to compare goals side by side</div>
-<table>
-<tr><th style="width:26%">Test</th><th>Ask</th></tr>
-<tr><td>Rises only when users are better off?</td><td>Perfect-product test — and can it rise while users are worse off?</td></tr>
-<tr><td>Behavior it drives</td><td>What would the team build to hit it? (notifications? more ads? better answers?)</td></tr>
-<tr><td>Team can move it</td><td>Inside their control this quarter, or driven by marketing, pricing, other teams?</td></tr>
-<tr><td>Speed of signal</td><td>Days, weeks or quarters to see a change?</td></tr>
-<tr><td>Fits strategy + stage</td><td>Does it serve what the company is trying to win now?</td></tr>
-<tr><td>Measurable + trusted</td><td>Can we count it cleanly? Will partners believe it? (ads: reported vs. real)</td></tr>
-<tr><td>Safety</td><td>Does chasing it push toward harm?</td></tr>
-</table>
-<div class="judg"><b>Judgment:</b> (1) Often the best answer is a goal + guardrails, not a winner-take-all. (2) Revenue is rarely the right team goal early — it’s the result of the others; say so, but respect that leadership needs it. (3) For ads, a goal that only one side feels (revenue, or advertiser ROI) will be won at the other side’s expense — pick one that needs both, or pair them. (4) Not OpenAI? Same method — just name that company’s strategy in step 1.</div>
-<div class="check"><b>Checklist:</b> safety up front · why it exists + OpenAI gets · job · other side · moment + correctness · layers labeled · North Star + pair + why not · 3 tests · what drops + rule · guardrails · health bar · change my mind · the call · <b>comparing: 3–4 lenses, same tests, pick + give up + when to switch</b>.<br>
-<b style="color:#c5221f">Never cut:</b> the health bar, change my mind and the call — cut layer detail instead.</div>
+<div class="check"><b>Checklist:</b> clarify (grow or keep healthy?) · 3–4 assumptions you’ll use · safety up front · why it exists + OpenAI gets · moment + correctness · layers · options from layers → pick → North Star + pair · goal from X to Y by date · counter-metric + rule · guardrails sorted by cost · new models · the call.<br>
+<b style="color:#c5221f">Never cut:</b> picking the goal, the guardrails and the call — cut layer detail instead.</div>
 </body></html>
