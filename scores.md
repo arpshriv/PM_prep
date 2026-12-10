@@ -126,3 +126,9 @@ Score: Thesis Clarity: 4/4, Market Knowledge: 3/4, Trade-off Reasoning: 3.5/4, S
 Overall: Solid Pass (~3.6/4 avg) — best Strategy session logged
 Key feedback: Thesis ("automation is survival play, not competitive play") was sharp and held under pressure. Sizing reversed the 1/4 Meta 10-yr-plan gap — equation-first, internally consistent, self-corrected the $300M-is-small concern without abandoning thesis. Gaps: missed FedEx's air cargo fleet in SWOT/bets (asymmetric automation timeline across ground vs. air); thesis, sizing, and NSM-revision all arrived after a coach push, not spontaneously; guardrails/metrics compressed under 35-min time pressure. Full simulated 35-min timed run — real interview conditions, live interrupts.
 ---
+## 2026-12-10 — OpenAI — Product Execution — Codex Year Goals: Interviewer Follow-ups
+Question: Follow-ups on "You're the PM for Codex — what goals would you set for the next year?" (1) VP: make revenue the team goal. (2) More features vs. more users. (3) Merges +40% but reverts 3% → 6%; team wants to keep growing.
+Score: Metric Framework: 2/4, Analytical Rigor: 2/4, Root Cause Thinking: 3/4, Decision Quality: 2/4, AI-Specific: 2/4
+Overall: Borderline (~2.2/4)
+Key feedback: Right instincts (value before revenue; user-mix and task-type hypotheses) but no answer made the call or went back to the bars set earlier. Fix: decide first using your own North Star/guardrail, split the metric (same people vs. new mix), tie each finding to an action, say when you'd pick the other side. Follow-up 2 not attempted (model answer given).
+---
