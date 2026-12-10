@@ -98,15 +98,20 @@ Usage / sessions (rises with the bad version) · revenue (too slow) · grades / 
 </table>
 <table class="sec"><tr><td class="col">
 <ol>
-<li><b>The bars:</b> the cost sort above + 3–4 eval bars (1–2 safety, 2 quality). These are your guardrails — if one is crossed, we stop moving to the next stage, even if the North Star is up.</li>
+<li><b>The bars:</b> the cost sort above + 3–4 eval bars (1–2 safety, 2 quality) + one <b>cost &amp; speed</b> bar (cost per success, latency, failed runs). Check you have one from each of the four groups on the right. These are your guardrails — if one is crossed, we stop moving to the next stage, even if the North Star is up.</li>
 <li><b>How we check them (one breath):</b> cases from real use + red team + hard cases · experts grade a sample, an AI grader checked against them does the rest · new models ship only if no bar gets worse.</li>
 <li><b>Counter-metric + rule:</b> <i>“I’d expect ___ to drop — fine as long as ___ holds.”</i></li>
 </ol>
 <i>Only if asked:</i> which mistake costs more (missing a bad case vs. blocking a good one) · the chain per harm: harm → behavior → eval → bar → live signal → action.
 <div class="say">“Evals decide whether we ship; pilot metrics tell us whether it worked. Launching isn’t landing.”</div>
 </td><td class="col"><div class="pick">
-<div class="lbl">Pick from — safety evals (“never do”)</div>
-Harmful content (~0) · trick / jailbreak success (&lt; X%) · hidden instructions tricking an agent (0 for money) · unapproved actions (0) · crisis handoff (100%) · private-data leaks (0) · impersonation without consent (0) · over-refusal (&lt; X%) · fairness: bars hold across groups
+<div class="lbl">Pick from — guardrails (one from each group, with the usual bar)</div>
+<table>
+<tr><td><b>Safety</b></td><td>harmful content (~0) · tricks / jailbreaks (&lt; X%) · hidden instructions tricking an agent (0 for money) · unapproved or destructive actions (0) · crisis handoff (100%) · minors (age checks work) · over-refusal (&lt; X%)</td></tr>
+<tr><td><b>Integrity</b></td><td>AI disclosure (100%) · impersonation without consent (0) · ads labeled and separate, answers unchanged by ads · fairness: bars hold across groups</td></tr>
+<tr><td><b>Privacy</b></td><td>private-data leaks (0) · secrets / keys exposed (0) · sensitive data used for ads or targeting (0) · consent before recording or sharing (100%) · memory users can see and delete</td></tr>
+<tr><td><b>Cost &amp; speed</b></td><td>cost per success (&lt; $X) · latency (&lt; X sec) · timeouts / failed runs (&lt; X%) · capacity for the next stage</td></tr>
+</table>
 <div class="lbl" style="margin-top:3px">Pick from — quality evals (“must do well”), choose 4–6</div>
 <b>Right:</b> correctness · task success · follows instructions · grounded in sources · knows when unsure · doesn’t just agree<br>
 <b>Useful:</b> helpfulness win rate vs. today · right level &amp; tone · consistency · memory accuracy · right tool<br>
