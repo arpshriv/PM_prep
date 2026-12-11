@@ -132,3 +132,10 @@ Score: Metric Framework: 2/4, Analytical Rigor: 2/4, Root Cause Thinking: 3/4, D
 Overall: Borderline (~2.2/4)
 Key feedback: Right instincts (value before revenue; user-mix and task-type hypotheses) but no answer made the call or went back to the bars set earlier. Fix: decide first using your own North Star/guardrail, split the metric (same people vs. new mix), tie each finding to an action, say when you'd pick the other side. Follow-up 2 not attempted (model answer given).
 ---
+
+## 2026-12-11 — OpenAI — Product Execution — ChatGPT Search Success Metrics (+3 follow-ups)
+Question: How would you measure the success of ChatGPT Search? Follow-ups: publishers blocking crawler; ads in shopping answers; "search users retain 25% longer" causal claim.
+Score: Metric Framework: 2/4, Analytical Rigor: 2/4, Root Cause: 2/4, Decision Quality: 2/4, AI-Specific: 2/4
+Overall: Borderline
+Key feedback: Say success sentence first so North Star follows from it (pair it); put correctness inside "trusted"; on follow-ups always finish with check → call for both outcomes → deciding number (+ new guardrail).
+---
