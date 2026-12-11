@@ -27,7 +27,9 @@
 ## 2. Moment + correctness (≈1 min)
 "Success is when someone needs current information, comes to ChatGPT first, gets an answer they can act on, and **doesn't open five tabs or go back to Google to check it.** Their mood changes when they read it and think 'that's it, I'm done.'
 
-I count it only when the answer was right: **the facts match the sources it cites, the information is current, and they didn't re-ask or leave to check.** Thumbs up is too rare a signal to rely on. A follow-up that goes deeper counts as success. A follow-up that restates the same question counts as a miss."
+I count it only when the answer was right: **the facts match the sources it cites, the information is current, and they didn't re-ask or need to look elsewhere.** Thumbs up is too rare a signal to rely on. A follow-up that goes deeper counts as success. A follow-up that restates the same question counts as a miss."
+
+**How I'd measure "didn't need to look elsewhere":** "I can't see where people go after ChatGPT, and I shouldn't track them without consent. So my everyday signal is re-asks and leaving without using the answer (no follow-up, copy or source click). I'd check those against a one-question survey on a small sample (\"Did you need to look anywhere else?\") and an opt-in panel of users who agree to share their browsing, so I know the signals really mean 'had to look elsewhere.'"
 
 ## 3. Ways to see success → North Star (≈6 min)
 "There are four ways to see success: reach, value, habit and business. I'll go through each, then pick."
@@ -35,13 +37,13 @@ I count it only when the answer was right: **the facts match the sources it cite
 | Way | What it asks | Search metrics | Drawback as the goal |
 |---|---|---|---|
 | **Reach** | Are people using it? | Weekly people who search at least once · queries per person · drop-off after the first answer | Goes up even when the answers are bad |
-| **Value** | Does the moment happen, done right? | % of queries answered with no re-ask and no bounce to Google · deeper follow-ups vs. restated questions · source clicks that confirm the answer | Harder to measure, because correctness needs evals |
+| **Value** | Does the moment happen, done right? | % of queries answered with no re-ask and no need to look elsewhere · deeper follow-ups vs. restated questions · source clicks that confirm the answer | Harder to measure, because correctness needs evals |
 | **Habit** | Do they come back? | Week-3–4 return (past the novelty) · searches moving from easy topics to ones that matter (health, money, plans) · *warning:* time spent, because long sessions mean people are hunting | Lags by weeks |
 | **Business** | Does it pay off for OpenAI? | Free → Go/Pro upgrades from search users · churn · cost per successful answer vs. revenue per user · search users vs. similar non-users on retention | Too slow and driven by pricing, so the team can't steer by it |
 
 "Reach can rise even when answers are bad. Habit and business come too late to steer by. Value is the one the team controls, and it leads to the other two."
 
-**North Star:** "**Weekly people who get a correct, sourced answer without searching again.** **Pair:** successful answers per person. I count people, not queries, because OpenAI wants breadth and charges per user."
+**North Star:** "**Weekly people who get a correct, sourced answer without needing to look elsewhere.** **Pair:** successful answers per person. I count people, not queries, because OpenAI wants breadth and charges per user."
 
 ## 4. Protect (≈4 min)
 **Counter-metric:** "Some regular chat will move into search, and that's expected. It's fine as long as **total weekly queries per person across ChatGPT** holds or rises. If that total drops, search is replacing chat, not adding to it."
@@ -94,7 +96,7 @@ I count it only when the answer was right: **the facts match the sources it cite
 > **Who sees them:** a small random share of shopping queries, with a group that sees no ads. I wouldn't start with loyal users, because they have the most trust to lose.
 >
 > **Measure each side:**
-> - **Users:** the North Star on shopping queries, ads vs. no ads. Also how often people re-search or leave to check Google, plus a survey question: 'Did this answer feel sponsored?' The bar is no worse than the no-ad group, within [X]%.
+> - **Users:** the North Star on shopping queries, ads vs. no ads. Also how often people re-ask or need to look elsewhere, plus a survey question: 'Did this answer feel sponsored?' The bar is no worse than the no-ad group, within [X]%.
 > - **Advertisers:** sales that happened *because* of the ad, measured against the no-ad group. Not clicks.
 > - **Business:** revenue per 1,000 shopping queries.
 >
