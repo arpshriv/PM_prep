@@ -139,3 +139,10 @@ Score: Metric Framework: 2/4, Analytical Rigor: 2/4, Root Cause: 2/4, Decision Q
 Overall: Borderline
 Key feedback: Say success sentence first so North Star follows from it (pair it); put correctness inside "trusted"; on follow-ups always finish with check → call for both outcomes → deciding number (+ new guardrail).
 ---
+
+## 2026-12-11 — OpenAI — Product Execution — Follow-up Rapid-Fire Drill (10 types, ChatGPT Search)
+Question: 10 follow-ups: why-not-queries · gaming · set target · NS dropped 12% · compute halved · source-click correlation · A/B NS+4% vs latency · knowing correctness at scale · VP: search default for all · one number for CEO
+Score: Metric Framework: 3/4, Analytical Rigor: 2/4, Root Cause: 3/4, Decision Quality: 2/4, AI-Specific: 2/4
+Overall: Borderline (trending up — 7/10 answered unaided; needed help on target-setting, situation change, CEO number)
+Key feedback: Strong diagnosis, weak close — end every follow-up with "If ___ I'd ___ / if ___ I'd ___ · the deciding number is ___"; satisfied ≠ correct; randomize the nudge, not the behavior.
+---
