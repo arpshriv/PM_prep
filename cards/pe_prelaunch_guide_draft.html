@@ -13,7 +13,7 @@
 <li><b>Risks first — each with a design choice</b> <span class="ex">(ask: what can it touch · what can it do alone · who’s exposed)</span> <div class="say">“Up front: it can [touch / do what], for [who] — so it could [1–2 harms]. So by design, it [design choice for each]. Safety shapes every goal that follows.”</div><div class="ex">e.g. agent: acts with your accounts → wrong or unapproved purchase → asks before money moves · kids: talks to children → harmful content, crisis → blocked topics, crisis → helpline</div></li>
 <li><b>Assumptions you’ll use — max 3</b> <div class="say">“I’ll assume [who has it], [what it can do], [paid or free] — and like any model, it won’t be right 100% of the time.”</div></li>
 <li><b>Why it exists — user · OpenAI · why now</b> <div class="say">“Today people [do it this way], and it breaks when [pain]. This lets them [new thing]. For OpenAI — I’ll come back to these — [2–3 goals: habit · switching cost · paid plans · trust · new market]. Why now: [what changed — models can now ___ · people already do this, unprotected].”</div></li>
-<li><b>First slice where mistakes are cheap</b> <div class="say">“I’d start with [narrow slice], where a mistake is cheap and easy to catch, and expand to [next] once it clears the bar.”</div><div class="ex">e.g. kids: math homework, 10–12, English · agent: bookings and forms, no payments · health: general wellness, no diagnosis</div></li>
+
 </ol>
 </td><td class="col"><div class="pick">
 <div class="lbl">Harm types — scan in 5 sec</div>
@@ -21,7 +21,7 @@ Physical · privacy · consent · deception · manipulation · over-reliance · 
 <div class="lbl" style="margin-top:3px">Risk → design choice</div>
 <table>
 <tr><th style="width:27%">It can…</th><th style="width:30%">It could…</th><th>So by design…</th></tr>
-<tr><td>Act (buy, send, run)</td><td>do it wrong or unapproved</td><td>ask first · undo</td></tr>
+<tr><td>Act (buy, send, run)</td><td>do it wrong or unapproved</td><td>asks for OK on risky actions · easy to reverse</td></tr>
 <tr><td>Read outside pages</td><td>be tricked by hidden instructions</td><td>page text = information, not orders</td></tr>
 <tr><td>Read private data</td><td>leak it</td><td>use only what it’s given · no training on it</td></tr>
 <tr><td>Advise (health, money, feelings)</td><td>be wrong, miss a crisis</td><td>say when unsure · send to a person</td></tr>
@@ -135,7 +135,7 @@ task type (bookings → forms → purchases) · who (internal → paid → free)
 </div></td></tr></table>
 <table>
 <tr><th style="width:17%">Stage</th><th style="width:30%">Who · what it can do</th><th>Move on when</th></tr>
-<tr><td><b>1. Internal</b></td><td>Employees · first slice only</td><td>Every gate passes · red team can’t break it</td></tr>
+<tr><td><b>1. Internal</b></td><td>Employees · low-risk uses only</td><td>Every gate passes · red team can’t break it</td></tr>
 <tr><td><b>2. Trusted testers</b></td><td>A few thousand users, mixed on purpose · riskiest ability opens with a cap</td><td>Gates hold for every group · repeat success rate ≥ [X]% by wk 3–4 · near misses falling · riskiest ability at zero incidents</td></tr>
 <tr><td><b>3. Limited public</b></td><td>A few countries · everything tested in stage 2</td><td>Zero serious incidents · cost within budget · repeat success rate holding</td></tr>
 <tr><td><b>4. Everyone</b></td><td>Widen the slice and caps slowly</td><td>Same bars watched live · every new model passes the same tests</td></tr>
@@ -145,7 +145,7 @@ task type (bookings → forms → purchases) · who (internal → paid → free)
 <h2>6. THE CALL <span>last 60 sec · never cut</span></h2>
 <table class="sec"><tr><td class="col">
 <ol>
-<li><b>The answer</b> <div class="say">“Would I launch? [Yes, in stages / Not yet] — starting with [first slice].”</div></li>
+<li><b>The answer</b> <div class="say">“Would I launch? [Yes, in stages / Not yet] — starting with low-risk uses.”</div></li>
 <li><b>Move on if</b> <div class="say">“I’d move on if the safe gate holds at zero and testers keep coming back by weeks 3–4.”</div></li>
 <li><b>Slow down if</b> <div class="say">“I’d go slower if [one group] lags, or cost per success is over budget.”</div></li>
 <li><b>Hold if</b> <div class="say">“I’d hold on any serious incident, or if the North Star rises while [the damaging mistake] rises too — we’d be growing on something people can’t trust.”</div></li>
@@ -155,7 +155,7 @@ task type (bookings → forms → purchases) · who (internal → paid → free)
 <div class="lbl">Hold conditions — pick 1–2</div>
 any dangerous incident · near misses rising · one group much worse · North Star up while a counter-metric falls · first use but no repeat by wk 3–4 · cost per success over budget · new model worse on any bar
 <div class="lbl" style="margin-top:3px">Final check</div>
-☐ stage confirmed · ☐ risks first, each with a design choice · ☐ why it exists + why now · ☐ first slice · ☐ moment + what counts · ☐ North Star + pair + why not · ☐ gates with bars, by cost · ☐ how we check · ☐ counter-metric + rule · ☐ stages with conditions · ☐ yes/no + hold condition
+☐ stage confirmed · ☐ risks first, each with a design choice · ☐ why it exists + why now · ☐ moment + what counts · ☐ North Star + pair + why not · ☐ gates with bars, by cost · ☐ how we check · ☐ counter-metric + rule · ☐ stages with conditions · ☐ yes/no + hold condition
 </div></td></tr></table>
 <div class="judg"><b>Judgment:</b> the hold condition is the strongest line — it shows you’d stop your own launch. Make it specific to <i>this</i> product. Short on time? Cut list detail, never the call.</div>
 </body></html>
