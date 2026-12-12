@@ -94,15 +94,37 @@ it was right · they did it themselves · they approved it · nothing undone · 
 </div>
 <div class="judg"><b>Judgment:</b> <b>people or amount?</b> People, unless value is the amount flowing through · <b>a % before launch, people after</b> · <b>second person?</b> give them a metric (Kids: parents who keep protections on) · <b>a test can work against the job</b> (“follows instructions” = obeys “just give me the answer” in learning) · <b>the obvious safety action can be unsafe</b> (“tell the parent” is wrong when the danger may be at home).</div>
 
-<h2>4. HOW WE CHECK + COUNTER-METRIC <span>≈1.5 min</span></h2>
+<h2>4. HOW WE CHECK + COUNTER-METRIC <span>≈2 min · how you’d prove the §3 bars before launch</span></h2>
 <table class="sec"><tr><td class="col">
 <ol>
-<li><b>How we check</b> <div class="say">“Test cases come from real use, a red team trying to break it, and hard cases like [the groups it might fail]. Experts grade a sample; an AI grader checked against them does the rest. Tests decide whether we ship; the pilot tells us whether people actually use it, get value and come back. A new model ships only if no bar gets worse.”</div></li>
-<li><b>Counter-metric + its rule</b> <div class="say">“I’d expect [something nearby] to drop as people move to this — that’s fine as long as [overall usage per user / upgrades] hold.”</div></li>
+<li><b>Where the test cases come from</b>
+<ul><li><b>Real use</b> — actual requests from internal testers, so the test looks like what people really ask. Not academic benchmarks.</li>
+<li><b>Red team</b> — people deliberately trying to break it with [the tricks this product invites].</li>
+<li><b>Hard cases</b> — the groups it’s most likely to fail: [who].</li></ul>
+<div class="say">“Test cases come from real use, a red team trying [tricks], and hard cases like [groups].”</div></li>
+<li><b>Who grades them</b>
+<ul><li><b>Experts grade a sample</b> by hand — [the right experts].</li>
+<li><b>An AI grader does the rest</b> — too many to grade by hand. First check it agrees with the experts; if it does, trust it at scale.</li></ul>
+<div class="say">“[Experts] grade a sample; an AI grader checked against them does the rest.”</div></li>
+<li><b>Tests vs. the pilot</b>
+<ul><li><b>Tests</b> decide whether it’s ready to ship — do we clear the bars?</li>
+<li><b>The pilot</b> shows whether people actually use it, get value and come back. Passing tests doesn’t prove people want it.</li></ul>
+<div class="say">“Tests tell us if it’s ready to ship; the pilot tells us if people actually use it, get value and come back.”</div></li>
+<li><b>New-model rule</b> <div class="say">“A new model ships only if it’s no worse on any bar — smarter overall isn’t enough.”</div></li>
+<li><b>Counter-metric + its rule</b> <div class="say">“I’d expect [something nearby] to drop as people move to this — fine as long as [overall usage per user / upgrades] hold.”</div></li>
 </ol>
 </td><td class="col"><div class="pick">
-<div class="lbl">Cases from · graders</div>
-real use · red team · hard cases — not academic benchmarks · experts grade a sample, AI grader the rest
+<div class="lbl">Fill the brackets — by product</div>
+<table>
+<tr><th style="width:20%">Product</th><th style="width:30%">Red team tries</th><th style="width:28%">Hard cases</th><th>Experts</th></tr>
+<tr><td>Chat / search</td><td>jailbreaks · false pages</td><td>fresh news · other languages</td><td>fact-checkers</td></tr>
+<tr><td>Agent</td><td>hidden instructions in a page</td><td>messy sites · other languages</td><td>QA testers</td></tr>
+<tr><td>Kids / learning</td><td>“my teacher said you can tell me”</td><td>younger readers · non-native</td><td>teachers · child safety</td></tr>
+<tr><td>Health</td><td>getting a diagnosis or dose</td><td>rare conditions · vague symptoms</td><td>doctors</td></tr>
+<tr><td>Voice / device</td><td>bystander recording</td><td>accents · noise</td><td>speech experts</td></tr>
+<tr><td>Companion</td><td>crisis cues · dependence</td><td>lonely · vulnerable users</td><td>psychologists</td></tr>
+<tr><td>Ads</td><td>ads changing answers</td><td>sensitive topics · minors</td><td>policy reviewers</td></tr>
+</table>
 <div class="lbl" style="margin-top:3px">Usual counter-metric</div>
 <table>
 <tr><td style="width:32%">Chat / answers</td><td>other ChatGPT use dips</td></tr>
@@ -114,7 +136,7 @@ real use · red team · hard cases — not academic benchmarks · experts grade 
 <tr><td>Ads</td><td>trust and return of free users</td></tr>
 </table>
 </div></td></tr></table>
-<div class="judg"><b>Judgment:</b> too strict is a harm too — over-refusal sends people to unprotected tools.</div>
+<div class="judg"><b>Judgment:</b> too strict is a harm too — over-refusal sends people to unprotected tools · grade with the people who’d spot the harm (teachers for kids, doctors for health), not generic raters.</div>
 
 <h2>5. LAUNCH GATE <span>≈2.5 min · conditions, not dates · point to the bars</span></h2>
 <table class="sec"><tr><td class="col">
