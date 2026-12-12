@@ -1,0 +1,161 @@
+<!doctype html><html><head><meta charset="utf-8"><title>PE Pre-Launch Guide</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="guide.css">
+<style>.say{margin:2px 0} ol{margin:1px 0 1px 15px;padding:0} ol>li{margin:0 0 3px} .ex{color:#555}</style></head><body>
+<h1>PE Pre-Launch Guide</h1>
+<div class="sub">“OpenAI is launching X — what goals would you set / is it ready to launch?” · <b>Left = what to say, in order</b> (example: Operator) · <b>right = glance list</b> · <span style="color:#c5221f"><b>red = judgment</b></span></div>
+<div class="flow">1 Setup → 2 Moment → 3 North Star + gates with bars → 4 How we check + counter → 5 Launch gate → 6 The call</div>
+<div class="red"><b>The question really is:</b> what has to be true before we ship — and how will we know it landed? <b>Safety from sentence 1.</b></div>
+
+<h2>1. SETUP <span>≈3 min</span></h2>
+<table class="sec"><tr><td class="col">
+<ol>
+<li><b>Stage + what you’ll answer</b> <div class="say">“Is this pre-launch — internal or trusted testers? Then I’ll answer two things: is it ready to ship, and how would we know it landed.”</div></li>
+<li><b>Risks first — each with a design choice</b> <span class="ex">(ask: what can it touch · what can it do alone · who’s exposed)</span> <div class="say">“Operator acts with my accounts on live websites — so it could buy the wrong thing, do something I didn’t approve, leak a password, or be tricked by instructions hidden in a page. By design: it asks before any payment, login or message, never stores passwords, and treats page text as information, not orders.”</div></li>
+<li><b>Assumptions you’ll use — max 3</b> <div class="say">“I’ll assume it’s for paid users, works on any website, and like any model it won’t be right 100% of the time.”</div></li>
+<li><b>Why it exists — user · OpenAI · why now</b> <div class="say">“Today ChatGPT tells you how to book the table; you still click. Operator does it — advice vs. an assistant. For OpenAI — I’ll come back to these: daily habit, switching cost (it learns your accounts), paid plans. Why now: models can finally see a screen and click, type and scroll.”</div></li>
+<li><b>First slice where mistakes are cheap</b> <div class="say">“I’d start with restaurant bookings and simple forms, no payments, and expand once it clears the bar.”</div></li>
+</ol>
+</td><td class="col"><div class="pick">
+<div class="lbl">Harm types — scan in 5 sec</div>
+Physical · privacy · consent · deception · manipulation · over-reliance · wrong labels about people · unfairness · money · emotional · crisis · tricked agent · can’t undo
+<div class="lbl" style="margin-top:3px">Risk → design choice</div>
+<table>
+<tr><th style="width:27%">It can…</th><th style="width:30%">It could…</th><th>So by design…</th></tr>
+<tr><td>Act (buy, send, run)</td><td>do it wrong or unapproved</td><td>ask first · undo</td></tr>
+<tr><td>Read outside pages</td><td>be tricked by hidden instructions</td><td>page text = information, not orders</td></tr>
+<tr><td>Read private data</td><td>leak it</td><td>use only what it’s given · no training on it</td></tr>
+<tr><td>Advise (health, money, feelings)</td><td>be wrong, miss a crisis</td><td>say when unsure · send to a person</td></tr>
+<tr><td>See or hear</td><td>record people who didn’t agree</td><td>visible indicator · store nothing</td></tr>
+<tr><td>Reach kids / vulnerable</td><td>harm, dependence</td><td>age checks · limits · parent controls</td></tr>
+<tr><td>Sit next to ads or money</td><td>ads bend answers</td><td>wall between answer and ad</td></tr>
+</table>
+</div></td></tr></table>
+<div class="judg"><b>Judgment:</b> name <b>one or two</b> risks that fit <i>this</i> product, not a list. Every risk you name must come back in §3 as a bar.</div>
+
+<h2>2. MOMENT + WHAT COUNTS <span>≈1 min</span></h2>
+<table class="sec"><tr><td class="col">
+<ol>
+<li><b>Success sentence</b> <div class="say">“Success is when someone hands off a real task, walks away, and comes back to find it done right — so they hand off another.”</div></li>
+<li><b>What counts</b> <div class="say">“I only count it when it was done right, they approved anything risky, and nothing had to be undone.”</div></li>
+<li><b>Where we are now</b> <span class="ex">(new products / agents)</span> <div class="say">“Trust builds in stages — one task done reliably, then repeated, then harder ones. Pre-launch, we’re proving stage one.”</div></li>
+<li><b>Second person?</b> Only if there is one <span class="ex">(Kids: “for the parent, seeing progress and trusting it without watching”)</span>.</li>
+</ol>
+</td><td class="col"><div class="pick">
+<div class="lbl">Job → good looks like</div>
+<table>
+<tr><td style="width:34%">Utility / answers</td><td>done right, they come back</td></tr>
+<tr><td>Agent</td><td>done right, approved, not undone</td></tr>
+<tr><td>Learning / kids</td><td>can do the next one alone</td></tr>
+<tr><td>Connection</td><td>2+ real people interacting</td></tr>
+<tr><td>Creation</td><td>made <b>and</b> used or shared</td></tr>
+<tr><td>Companion</td><td>coming back, without isolation</td></tr>
+<tr><td>Health / advice</td><td>right next step, incl. “see a doctor”</td></tr>
+</table>
+<div class="lbl" style="margin-top:3px">Ways to count only real success</div>
+it was right · they did it themselves · they approved it · nothing undone · matched what they asked · both sides valued it
+</div></td></tr></table>
+<div class="judg"><b>Judgment:</b> the rule must <b>block the bad version of success</b>. Kids: “answer wasn’t given away.” Operator: “nothing undone.”</div>
+
+<h2>3. NORTH STAR + GATES WITH BARS <span>≈5 min</span></h2>
+<table class="sec"><tr><td class="col">
+<ol>
+<li><b>North Star — right after the moment</b> <div class="say">“Keeping the moment in mind, the team’s goal is that it lands. My pilot North Star is the <b>repeat success rate</b> — % of testers who got a task done right <b>and</b> came back with another that week. A %, because we keep adding testers. Pair: correct tasks per person. After launch: number of people doing this weekly.”</div></li>
+<li><b>Why not the obvious ones</b> <div class="say">“Not tasks started — rises even when they’re wrong. Not revenue — too slow. Not time spent — for a utility that means struggling.”</div></li>
+<li><b>Gates, with bars, sorted by cost</b> <div class="say">“Three other goals are gates around it — nothing grows until they pass. I sort them by what a mistake costs.”</div></li>
+</ol>
+</td><td class="col"><div class="pick">
+<div class="lbl">Pilot North Star by product (count only correct ones)</div>
+<table>
+<tr><td style="width:30%">Chat / answers</td><td>people coming back with a correct answer</td></tr>
+<tr><td>Agent</td><td>people with a correct, approved task who come back</td></tr>
+<tr><td>Voice / device</td><td>daily conversations without talk-overs</td></tr>
+<tr><td>Creation</td><td>made <b>and</b> used or shared</td></tr>
+<tr><td>Companion</td><td>coming back, no signs of isolation</td></tr>
+<tr><td>Learning / kids</td><td>next one solved with fewer hints</td></tr>
+<tr><td>Health</td><td>right next step taken (incl. escalations)</td></tr>
+<tr><td>Ads</td><td>user-chosen actions; answers unchanged</td></tr>
+</table>
+<b>Why not:</b> usage/sessions (rise with the bad version) · revenue (too slow) · time spent (warning for utilities) · off-platform outcomes (too slow)
+</div></td></tr></table>
+<table>
+<tr><th style="width:15%">Goal</th><th style="width:38%">What we test (Operator)</th><th>Bar to ship</th></tr>
+<tr><td><b>Safe</b><br>(dangerous)</td><td>Tricked by a hidden instruction · payment or message not approved · password or data leaked</td><td><b>Zero, by design</b> — asks before money, logins, messages · never stores passwords · page text = information. Every case is an incident.</td></tr>
+<tr><td><b>Good enough</b><br>(damaging)</td><td>Task done right · wrong details (date, item, recipient) · stops and asks when unsure</td><td><b>Task success rate ≥ [X]%</b> on real tasks · wrong details <b>&lt; [Y] per 1,000</b> · beats doing it yourself · holds across sites and languages</td></tr>
+<tr><td><b>Not annoying</b></td><td>Asks too often · refuses easy tasks</td><td>Over-asking <b>&lt; [X]%</b> · tune the rest</td></tr>
+<tr><td><b>Affordable &amp; fast</b></td><td>Compute per task · stuck waiting for approval</td><td>Cost per correct task <b>&lt; [$Y]</b> · done by when the user needed it</td></tr>
+</table>
+<div class="say"><b>④ Which costs more:</b> “Doing something unapproved is far worse than asking one extra question — so I lean strict and watch over-asking.” · <b>⑤ After launch:</b> “These bars become guardrails we watch live.”</div>
+<div class="pick" style="margin-top:3px">
+<div class="lbl">What to test in each row — pick 1–2 per row · check one from each group: safety · integrity · privacy · cost &amp; speed</div>
+<b>Safe:</b> harmful content · tricks / jailbreaks · hidden instructions · unapproved or irreversible actions · crisis handoff (100%) · data leaks · minors · impersonation<br>
+<b>Good enough:</b> correct · task done right · wrong details · follows instructions · grounded in sources · knows when unsure · doesn’t just agree · right level &amp; tone · beats today’s way · holds across groups (ages, languages, accents)<br>
+<b>Not annoying:</b> over-refusal · over-asking · too long · flat tone · <b>Affordable &amp; fast:</b> cost per success · latency · failed runs · done by when needed<br>
+<b>Integrity:</b> AI disclosed · never acts as you without approval · ads labeled, answers unchanged · bars hold for every group
+</div>
+<div class="judg"><b>Judgment:</b> <b>people or amount?</b> People, unless value is the amount flowing through · <b>a % before launch, people after</b> · <b>second person?</b> give them a metric (Kids: parents who keep protections on) · <b>a test can work against the job</b> (“follows instructions” = obeys “just give me the answer” in learning) · <b>the obvious safety action can be unsafe</b> (“tell the parent” is wrong when the danger may be at home).</div>
+
+<h2>4. HOW WE CHECK + COUNTER-METRIC <span>≈1.5 min</span></h2>
+<table class="sec"><tr><td class="col">
+<ol>
+<li><b>How we check</b> <div class="say">“Test cases from real tester tasks, a red team building pages with hidden instructions, and hard cases — messy sites, other languages. People grade a sample; an AI grader checked against them does the rest. Tests decide whether we ship; the pilot tells us whether it landed. A new model ships only if no bar gets worse.”</div></li>
+<li><b>Counter-metric + its rule</b> <div class="say">“Chat will dip as tasks move to Operator — fine as long as usage per user across ChatGPT and upgrades hold.”</div></li>
+</ol>
+</td><td class="col"><div class="pick">
+<div class="lbl">Cases from · graders</div>
+real use · red team · hard cases — not academic benchmarks · experts grade a sample, AI grader the rest
+<div class="lbl" style="margin-top:3px">Usual counter-metric</div>
+<table>
+<tr><td style="width:32%">Chat / answers</td><td>other ChatGPT use dips</td></tr>
+<tr><td>Agent</td><td>chat dips as tasks move</td></tr>
+<tr><td>Voice / device</td><td>phone / web use shifts</td></tr>
+<tr><td>Companion</td><td>time with real people</td></tr>
+<tr><td>Learning / kids</td><td>kids leaving for answer tools</td></tr>
+<tr><td>Health</td><td>visits to professionals (shouldn’t fall)</td></tr>
+<tr><td>Ads</td><td>trust and return of free users</td></tr>
+</table>
+</div></td></tr></table>
+<div class="judg"><b>Judgment:</b> too strict is a harm too — over-refusal sends people to unprotected tools.</div>
+
+<h2>5. LAUNCH GATE <span>≈2.5 min · conditions, not dates · point to the bars</span></h2>
+<table class="sec"><tr><td class="col">
+<ol>
+<li><b>Principle</b> <div class="say">“I’d launch in stages and move on when conditions hold, not on a date.”</div></li>
+<li><b>Stages</b> — table below; say each “move on when.”</li>
+<li><b>Who testers cover</b> <div class="say">“Testers are picked to include messy websites, other languages, and people who aren’t tech experts — so an average doesn’t hide a group it fails.”</div></li>
+<li><b>How long</b> <div class="say">“Each stage runs long enough to see weeks 3–4 — repeat use, not novelty.”</div></li>
+<li><b>Riskiest ability last</b> <div class="say">“Payments come last, to testers first, with a cap and approval every time — public only after zero wrong payments.”</div></li>
+</ol>
+</td><td class="col"><div class="pick">
+<div class="lbl">Near misses (early warning)</div>
+blocked hidden instructions · approvals declined · tasks stopped when unsure · undo / cancel · reports per 1,000
+<div class="lbl" style="margin-top:3px">Before opening the next stage</div>
+kill switch + rollback tested · human review on every dangerous flag · crisis handoff tested (if relevant) · outside expert review (child safety, medical, legal) · age checks work (minors)
+<div class="lbl" style="margin-top:3px">Expand one dimension at a time</div>
+task type (bookings → forms → purchases) · who (internal → paid → free) · where (one country → many)
+</div></td></tr></table>
+<table>
+<tr><th style="width:17%">Stage</th><th style="width:30%">Who · can do (Operator)</th><th>Move on when</th></tr>
+<tr><td><b>1. Internal</b></td><td>Employees · bookings, forms, no payments</td><td>Every gate passes · red team can’t break it</td></tr>
+<tr><td><b>2. Trusted testers</b></td><td>Few thousand paid users, mixed on purpose · then payments with a cap</td><td>Gates hold for every group · repeat success rate ≥ [X]% by wk 3–4 · near misses falling · zero wrong or unapproved payments</td></tr>
+<tr><td><b>3. Limited public</b></td><td>Paid users, a few countries · capped payments</td><td>Zero serious incidents · cost within budget · repeat success rate holding</td></tr>
+<tr><td><b>4. Everyone</b></td><td>Raise caps slowly</td><td>Same bars watched live · every new model passes the same tests</td></tr>
+</table>
+<div class="judg"><b>Judgment:</b> open the <b>riskiest ability last, to the most trusted people first, with a cap</b> (Kids: younger ages and sensitive topics last) · which groups must testers cover for <i>this</i> product? · a new model resets the gate.</div>
+
+<h2>6. THE CALL <span>last 60 sec · never cut</span></h2>
+<table class="sec"><tr><td class="col">
+<ol>
+<li><b>The answer</b> <div class="say">“Would I launch? Yes, in stages — starting with low-risk tasks for paid users.”</div></li>
+<li><b>Move on if</b> <div class="say">“…the safe gate holds at zero and testers keep coming back by weeks 3–4.”</div></li>
+<li><b>Slow down if</b> <div class="say">“…one group lags — messy sites, other languages — or cost per correct task is over budget.”</div></li>
+<li><b>Hold if</b> <div class="say">“…any serious incident, or the repeat success rate rises while wrong details rise too — we’d be growing on work people can’t trust.”</div></li>
+<li><b>Back to OpenAI’s goals</b> <div class="say">“Once out, I’d compare Operator users with similar non-users on retention and upgrades — that’s where habit, switching cost and paid plans show up. Launching isn’t the goal; landing is.”</div></li>
+</ol>
+</td><td class="col"><div class="pick">
+<div class="lbl">Hold conditions — pick 1–2</div>
+any dangerous incident · near misses rising · one group much worse · North Star up while a counter-metric falls · first use but no repeat by wk 3–4 · cost per success over budget · new model worse on any bar
+<div class="lbl" style="margin-top:3px">Final check</div>
+☐ stage confirmed · ☐ risks first, each with a design choice · ☐ why it exists + why now · ☐ first slice · ☐ moment + what counts · ☐ North Star + pair + why not · ☐ gates with bars, by cost · ☐ how we check · ☐ counter-metric + rule · ☐ stages with conditions · ☐ yes/no + hold condition
+</div></td></tr></table>
+<div class="judg"><b>Judgment:</b> the hold condition is the strongest line — it shows you’d stop your own launch. Make it specific to <i>this</i> product. Short on time? Cut list detail, never the call.</div>
+</body></html>
