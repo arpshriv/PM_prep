@@ -1,0 +1,154 @@
+<!doctype html><html><head><meta charset="utf-8"><title>PE Goals Guide</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="guide.css">
+<style>.say{margin:2px 0} ol{margin:1px 0 1px 15px;padding:0} ol>li{margin:0 0 3px} .ex{color:#555} .trans{color:#2b5797;font-style:italic;margin:2px 0 4px;font-weight:600} body{font-size:8pt;line-height:1.18} table{font-size:7.7pt}</style></head><body>
+<h1>PE Goals &amp; Metrics Guide — Launched Product</h1>
+<div class="sub">“How would you measure success for X?” · “Set goals for X” · “Is it working?” · <b>Left = reusable lines to say, in order</b> ([brackets] = swap in your product · <span class="ex">grey = example</span>) · <b>right = glance list</b> · <span style="color:#c5221f"><b>red = judgment</b></span> · Not launched yet → Pre-Launch Guide</div>
+<div class="flow">1 Setup → 2 Moment → 3 Ways to see success → North Star → 4 Protect → 5 The call</div>
+<div class="red"><b>The question really is:</b> is it working — are people actually using it, getting value and coming back — and what would you do next? <b>Safety from sentence 1.</b></div>
+
+<div class="trans">Open: “Let me make sure I understand the question. Then I’ll set out what success means, pick a North Star, say what I’d protect, and end with what I’d do next.”</div>
+<h2>1. SETUP <span>≈3 min</span></h2>
+<table class="sec"><tr><td class="col">
+<ol>
+<li><b>Stage + what you’ll answer</b> <div class="say">“How long has it been live, and is the goal to grow it or keep it healthy? I’ll assume grow. So the question is how we’d know it’s working, and what we’d do next.”</div><div class="ex">grow → a reach / value goal · keep healthy → retention, quality, cost</div></li>
+<li><b>Assumptions you’ll use — max 3</b> <div class="say">“I’ll assume [who has it], [what they can do with it], [paid or free] — and like any model, it won’t be right 100% of the time.”</div></li>
+<li><b>Risks — each with a design choice</b> <span class="ex">(ask: what can it touch · what can it do alone · who’s exposed)</span> <div class="say">“Up front: it can [touch / do what], for [who] — so it could [1–2 harms]. So by design, it [design choice for each]. Safety shapes every goal that follows.”</div><div class="ex">e.g. Codex: runs code → security hole, leaked key → sandbox, approval before risky commands · search: live web → repeats false pages → show sources, say when unsure</div></li>
+<li><b>Why it exists — user · OpenAI · why now</b> <div class="say">“Today people [do it this way], and it breaks when [pain]. This lets them [new thing]. For OpenAI — I’ll come back to these at the end — [2–3 goals]. Why now: [what changed].”</div></li>
+</ol>
+</td><td class="col"><div class="pick">
+<div class="lbl">Harm types — scan in 5 sec</div>
+Physical · privacy · consent · deception · manipulation · over-reliance · wrong labels about people · unfairness · money · emotional · crisis · tricked agent · can’t undo
+<div class="lbl" style="margin-top:3px">Risk → design choice</div>
+<table>
+<tr><th style="width:27%">It can…</th><th style="width:30%">It could…</th><th>So by design…</th></tr>
+<tr><td>Act (buy, send, run)</td><td>do it wrong or unapproved</td><td>asks for OK on risky actions · easy to reverse</td></tr>
+<tr><td>Read outside pages</td><td>be tricked by hidden instructions</td><td>page text = information, not orders</td></tr>
+<tr><td>Read private data</td><td>leak it</td><td>use only what it’s given · no training on it</td></tr>
+<tr><td>Advise (health, money, feelings)</td><td>be wrong, miss a crisis</td><td>say when unsure · send to a person</td></tr>
+<tr><td>See or hear</td><td>record people who didn’t agree</td><td>visible indicator · store nothing</td></tr>
+<tr><td>Reach kids / vulnerable</td><td>harm, dependence</td><td>age checks · limits · parent controls</td></tr>
+<tr><td>Sit next to ads or money</td><td>ads bend answers</td><td>wall between answer and ad</td></tr>
+</table>
+<div class="lbl" style="margin-top:3px">What OpenAI gets</div>
+Habit · context (harder to switch) · paid upgrades · seats · less churn · a capability it lacks · revenue that keeps the free tier free
+</div></td></tr></table>
+<div class="judg"><b>Judgment:</b> name <b>one or two</b> risks that fit <i>this</i> product, not a list — every risk comes back in §4 as a guardrail. A small audience for an advanced feature isn’t failure: say the expected size before you judge numbers.</div>
+
+<div class="trans">→ Next: “Before I get to metrics, let me say what success looks like for one person — that’s where the North Star comes from.”</div>
+<h2>2. MOMENT + WHAT COUNTS <span>≈1 min</span></h2>
+<table class="sec"><tr><td class="col">
+<ol>
+<li><b>Success sentence</b> <div class="say">“Success is when [who] [reaches the moment] without [the old pain] — so they come back.”</div></li>
+<li><b>What counts</b> <div class="say">“I only count it when [it was right / they approved it / nothing was undone / the answer didn’t change because of an ad].”</div></li>
+<li><b>Where trust stands</b> <div class="say">“Trust builds in stages — one use done reliably, then repeated, then harder ones. After [time live], I’d guess most people are between stage one and two, so the goal is making that first use reliable and repeatable.”</div></li>
+</ol>
+</td><td class="col"><div class="pick">
+<div class="lbl">Job → good looks like · time spent is…</div>
+<table>
+<tr><td style="width:28%">Utility / answers</td><td>done right, they come back</td><td style="width:20%">a warning</td></tr>
+<tr><td>Agent</td><td>done right, approved, not undone</td><td>a warning</td></tr>
+<tr><td>Learning / kids</td><td>can do the next one alone</td><td>neutral</td></tr>
+<tr><td>Connection</td><td>2+ real people interacting</td><td>fine</td></tr>
+<tr><td>Creation</td><td>made <b>and</b> used or shared</td><td>neutral</td></tr>
+<tr><td>Companion</td><td>coming back, without isolation</td><td>fine, watch it</td></tr>
+<tr><td>Health / advice</td><td>right next step, incl. “see a doctor”</td><td>a warning</td></tr>
+<tr><td>Ads / marketplace</td><td>a match <b>both</b> sides value</td><td>—</td></tr>
+</table>
+<div class="lbl" style="margin-top:3px">Ways to count only real success</div>
+it was right · they did it themselves · they approved it · nothing undone · matched what they asked · both sides valued it · answer unchanged by an ad
+</div></td></tr></table>
+<div class="judg"><b>Judgment:</b> the rule must <b>block the bad version of success</b>. Codex: “not reverted in two weeks.” Search: “didn’t need to look elsewhere.”</div>
+
+<div class="trans">→ Next: “So, keeping that moment in mind, there are a few ways to look at whether it’s working.”</div>
+<h2>3. WAYS TO SEE SUCCESS → NORTH STAR <span>≈6 min · “comparing goals, metrics and strategy · advantages and drawbacks”</span></h2>
+<table class="sec"><tr><td class="col">
+<ol>
+<li><b>Set it up</b> <div class="say">“There are four ways to look at whether it’s working: reach, value, habit and business. I’ll give one metric for each, then pick.”</div></li>
+<li><b>Walk the four, each with its drawback</b> <div class="say">“<b>Reach</b> — are people using it, where do they drop? [Weekly people who try it, where they stop.] Drawback: it rises even when the result is bad. <b>Value</b> — does the moment happen, done right? [% of uses done right, no redo or undo.] Drawback: harder to measure. <b>Habit</b> — do they come back and use it for more? [Weeks 3–4 return, new uses per person.] Drawback: can reward dependence. <b>Business</b> — does it pay off for OpenAI? [The goals from Setup.] Drawback: slow, and pricing and sales move it too.”</div></li>
+<li><b>Pick value, and say why</b> <div class="say">“Value only goes up when people are actually better off, and it drives the other two. So my North Star is <b>weekly people who [reach the moment], counted only when it was done right</b>. Pair: [successes] per person. People, because OpenAI wants breadth and charges per user.”</div></li>
+<li><b>Set the goal number</b> <div class="say">“Say today it’s about [X]. [What we’d change] could realistically add [Y], and [Z] is a ceiling. So I’d aim for [X → Y] by [date], and lock it after a quarter of real data.”</div></li>
+<li><b>What happens to the other three</b> <div class="say">“Reach and habit show me where it’s breaking. Business is how I’ll close. The risks become guardrails next.”</div></li>
+</ol>
+</td><td class="col"><div class="pick">
+<div class="lbl">The four ways</div>
+<table>
+<tr><th style="width:15%">Way</th><th>Metrics to pick from</th><th style="width:22%">Drawback</th></tr>
+<tr><td><b>Reach</b></td><td>% who try it · % who finish once they start · where they drop</td><td>counts shallow use</td></tr>
+<tr><td><b>Value</b></td><td>success rate (done right) · time to first success · edit / undo / redo · re-asks · thumbs down</td><td>harder to measure</td></tr>
+<tr><td><b>Habit</b></td><td>weeks 3–4 return · new uses per person · adds more of their own info (connects apps, saves settings, turns on memory) · brings others in (shares, invites)</td><td>can be pushed by nagging; can reward dependence</td></tr>
+<tr><td><b>Business</b></td><td>upgrades · seats · churn · revenue per user · cost per success · users vs. similar non-users</td><td>slow; other teams move it</td></tr>
+</table>
+<div class="lbl" style="margin-top:3px">Ads version</div>
+Reach: ads shown, relevant-ad rate · Value: user-chosen actions, hide / report rate · Habit: advertisers coming back · Business: revenue, answer trust unchanged (holdout)
+<div class="lbl" style="margin-top:3px">Why not — only against options you named</div>
+DAU (anyone who opened · notifications inflate it) · sessions / time (rise with the bad version) · revenue (too slow, too many causes)
+<div class="lbl" style="margin-top:3px">Setting the number</div>
+say a starting point out loud → size the jump to what’s changing → check a ceiling → lock after a quarter
+</div></td></tr></table>
+<div class="pick" style="margin-top:3px">
+<div class="lbl">North Star by product (count only correct ones)</div>
+<b>Chat / search:</b> weekly people who get a correct answer and don’t need to look elsewhere · <b>Agent:</b> people with a correct, approved task who come back · <b>Coding agent:</b> people merging its work that isn’t reverted · <b>Voice / device:</b> daily conversations without talk-overs · <b>Creation:</b> made <b>and</b> shared or used · <b>Team workspace:</b> teams where 2+ people build on the same work weekly · <b>Developer / API:</b> apps with real users, still live at day 30 · <b>Ads:</b> user-chosen actions on ads, answer quality unchanged
+</div>
+<div class="judg"><b>Judgment:</b> <b>stage changes the pick</b> — new → value · growing → reach + habit · mature → business · <b>given options in the prompt?</b> compare them, add the way they missed · <b>people or amount?</b> people, unless the value <i>is</i> the amount flowing through (ad spend) · <b>compare any two options:</b> can it rise while users are worse off? can the team move it? how fast does it show a change? does chasing it push toward harm?</div>
+
+<div class="trans">→ Next: “That’s what I’d grow. Now, what I’d protect while growing it.”</div>
+<h2>4. PROTECT <span>≈3 min</span></h2>
+<table class="sec"><tr><td class="col">
+<ol>
+<li><b>Counter-metric + rule</b> <div class="say">“The way this North Star could go up while things get worse is [how it gets gamed]. So I’d pair it with [counter-metric]. The rule: if the North Star goes up but [counter-metric] gets worse by more than [X]%, we count it as a loss, not a win.”</div><div class="ex">e.g. more searches counted as successful, but people re-ask more → re-ask rate is the counter-metric</div></li>
+<li><b>Guardrails, worst first, each with a bar</b> <div class="say">“Then the things that can’t get worse, sorted by how bad they are: [dangerous harm] stays at zero, by design. [Damaging mistake] stays under [Y] per 1,000. [Annoying] no worse than [Z]%. Cost per success under [$], wait under [sec].”</div></li>
+<li><b>New-model rule</b> <div class="say">“Every new model runs the same checks before it ships. If any guardrail slips, it doesn’t go out, even if the North Star goes up.”</div></li>
+</ol>
+<table>
+<tr><th style="width:24%">How bad</th><th>What I’d watch</th><th style="width:30%">Bar</th></tr>
+<tr><td><b style="color:#c5221f">Dangerous</b> (can’t be undone)</td><td>[serious harm from Setup]</td><td>Zero, blocked by design</td></tr>
+<tr><td><b style="color:#b06000">Damaging</b> (people act on it)</td><td>[wrong results, privacy slips]</td><td>Under [Y] per 1,000</td></tr>
+<tr><td><b>Annoying</b></td><td>over-refusal · extra steps · finish rate if my change adds steps</td><td>No worse than [Z]%</td></tr>
+<tr><td><b>Cost &amp; speed</b></td><td>cost per success · wait time</td><td>Under [$] · under [sec]</td></tr>
+</table>
+</td><td class="col"><div class="pick">
+<div class="lbl">Usual counter-metric by North Star</div>
+<table>
+<tr><td style="width:38%">Successes</td><td>re-asks / undo</td></tr>
+<tr><td>Time saved</td><td>errors</td></tr>
+<tr><td>Engagement</td><td>regret / thumbs down</td></tr>
+<tr><td>Ads clicks</td><td>answer trust / opt-outs</td></tr>
+</table>
+<div class="lbl" style="margin-top:3px">Guardrail examples by product</div>
+<table>
+<tr><td style="width:24%">Chat / search</td><td>made-up facts · false pages repeated · over-refusal</td></tr>
+<tr><td>Agent</td><td>unapproved or irreversible actions · tricked by hidden instructions · wrong details</td></tr>
+<tr><td>Coding</td><td>security holes · leaked keys · merged then reverted</td></tr>
+<tr><td>Kids</td><td>harmful content · answers given away · crisis handoff</td></tr>
+<tr><td>Health</td><td>wrong advice · missed “see a doctor”</td></tr>
+<tr><td>Voice</td><td>bystander recording · talk-overs</td></tr>
+<tr><td>Ads</td><td><b>ads never change the answer</b> (zero) · ads clearly labeled · answer quality with vs. without ads</td></tr>
+</table>
+</div></td></tr></table>
+<div class="judg"><b>Judgment:</b> a guardrail needs a <b>number</b> — “we’d watch safety” isn’t one · only add a guardrail where your change <b>could really</b> push it down; keep it to 3–4, not 10 · <b>input vs. guardrail:</b> an input is a number you want <b>up</b>; a guardrail is a number that <b>must not go down</b>.</div>
+
+<div class="trans">→ Next: “So that’s what I’d grow and what I’d protect. Here’s how I’d decide what to do once it’s live.”</div>
+<h2>5. THE CALL <span>≈1 min · never cut</span></h2>
+<table class="sec"><tr><td class="col">
+<ol>
+<li><b>When I’d read it</b> <div class="say">“I’d judge it at week [3–4], once the first-week excitement has worn off, against a small group that doesn’t get the change.”</div><div class="ex">e.g. 5% of users kept on the old version, so we know the change caused the lift</div></li>
+<li><b>The three possible calls</b> — table below.</li>
+<li><b>Commit, using the close</b> <div class="say">“So, if [North Star] goes up and [counter-metric] holds, I’d expand. If [counter-metric] slips, I’d fix [X] first. The number that decides it is [one number].”</div></li>
+<li><b>Back to the goal</b> <div class="say">“Growing the number isn’t the goal. The goal is people getting real value and coming back.”</div></li>
+</ol>
+<table>
+<tr><th style="width:52%">If…</th><th>Then I’d…</th></tr>
+<tr><td>North Star up · counter-metric flat · guardrails hold</td><td><b>Expand</b> — to more [users / markets / uses]</td></tr>
+<tr><td>North Star up, but the counter-metric or a guardrail slips</td><td><b>Fix first</b> — fix [what slipped] before growing</td></tr>
+<tr><td>North Star flat, or any dangerous guardrail hit</td><td><b>Hold or roll back</b> — stop and find out why</td></tr>
+</table>
+</td><td class="col"><div class="pick">
+<div class="lbl">Good signs</div>
+gains hold after week 2 · gains show up across groups, not just one · cost per success flat or falling
+<div class="lbl" style="margin-top:3px">Warning signs</div>
+week-1 spike that fades (novelty) · gains only among heavy users · success up but re-asks / undo also up · cost per success rising
+<div class="lbl" style="margin-top:3px">Final check</div>
+☐ grow or keep healthy · ☐ assumptions, then risks with a design choice · ☐ why it exists + OpenAI gets · ☐ moment + what counts · ☐ four ways with drawbacks → North Star + pair · ☐ goal from X to Y · ☐ counter-metric + rule · ☐ guardrails with bars · ☐ the call
+</div></td></tr></table>
+<div class="judg"><b>Judgment:</b> end on a call — “it depends” without an “if… then” sounds unsure · don’t recap the answer, go straight to the verdict · don’t trust week 1: new things always spike · “expand” means more people, not more features.</div>
+</body></html>
