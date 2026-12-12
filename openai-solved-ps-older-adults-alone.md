@@ -1,82 +1,90 @@
 # Solved PS — "Design an AI product that helps older adults who live alone."
-*Arpit's Dec 12 run, rewritten with coaching to follow the PS card. Each point is said once. Uses his own material: why they live alone, loneliness + dignity, the stakes axis, Steph, the shared family agent, kids' calendar privacy. Numbers in [brackets] are assumptions. Spoken, ≈17 min.*
+*Arpit's Dec 12 runs (two attempts), rebuilt with coaching to follow the PS card. Each point is said once, and nothing before the solutions assumes the solution. Uses his own material: the cycle of life, "that one call," loneliness + dignity, the parties map, the stakes axis, Steph, the spouse-voice idea, the family agent, kids' calendar privacy, the birthday Imagine. Numbers in [brackets] are assumptions. Spoken, ≈17 min.*
+
+> **Check before solutions:** would this line still be true if you picked a different solution? If not, it belongs in solutions.
 
 ---
 
 ## 1. Clarify (≈1 min)
-"A few quick things. I'm the PM at OpenAI. It could be hardware or software, and I'll keep that open for now. I'm assuming many of these users aren't comfortable with apps, so whatever we build has to work with no learning curve.
+"It could be hardware or software, so I'll keep it open. By 'live alone' I mean on their own: widowed, divorced, or never married. I'm the PM at OpenAI.
 
-Up front, two risks shape everything. People who are lonely are easy targets for scams. And an AI that keeps someone company could end up replacing the people in their life instead of bringing them closer. I'll keep both in view. Let me know if any of that is off."
+Two risks shape everything. Lonely people are easy targets for scams. And an AI that keeps someone company could end up replacing the people in their life instead of bringing them closer."
 
 ## 2. The problem (≈2 min)
-"**Today**, kids grow up and move to other cities for work. Parents see them at Thanksgiving, maybe once a year. Help for an older adult today means a person: a visit, a call, paid help. All of it is scarce, and it breaks when everyone is busy. **What's new:** AI can be there all day, remember what matters to them, and connect them with the people they love.
+"**Today**, it's a cycle of life. Kids leave for college and work, settle in other cities, and then a partner passes. The family is still there, but far away: Thanksgiving, maybe once every few years. They scroll Facebook to see the grandkids' recital, so they're watching their family's life from outside.
 
-**Underneath** 'help them with daily life,' the real problem is that they feel alone, and their dignity stops them from asking for help. In their words: *'My kids are busy. I don't want to be a burden, so I just wait for them to call.'*
+**What's new:** AI can now hold a natural spoken conversation, remember a person over time, and act for them. So help no longer has to wait for someone to be free.
 
-**It's worst when** they've drifted away from family **and** nothing urgent is happening, so there's no reason for anyone to call.
+**Underneath** loneliness is dignity: *'My kids are busy. I don't want to be a burden, so I just wait for that one call.'* For many of them, that call is what they wait for all day.
 
-**So:** at its best, this makes them feel part of their family's life again. At its worst, the AI becomes their only company, and the family calls even less because 'Dad has the AI.'"
+**It's worst when** the family is far away and busy, **and** nothing urgent is happening, so there's no reason to call.
+
+**So:** at its best, this brings the family back into their day. At its worst, it gives them an AI instead of people. And if millions of families use it, kids may feel 'Dad's covered' and call less."
 
 ## 3. Why OpenAI + mission (≈1 min)
-"Why OpenAI? This needs voice and memory, which OpenAI already has. And the people who'd set it up, their adult kids, already use ChatGPT every day, so the kids are the way in. It also closes a gap: ChatGPT works for one person at a time today, and this is a low-risk place to learn how one agent works across a family. The price is trust: if this fails a lonely person, it's a bad headline, so we start where the stakes are low.
+"OpenAI wants ChatGPT in every part of people's lives, not just work. Today ChatGPT is a tool one person uses for tasks. It isn't part of people's relationships yet, and that's where Meta and Apple are strong: Steph watches his grandkids on Facebook.
 
-**Mission:** help older adults living alone feel part of their family's everyday life, without having to ask, so no one ages alone."
+It's buildable now: natural voice and memory already exist, and voice removes the screen barrier for older adults. And their adult kids already use ChatGPT every day, so trust can travel through them.
+
+The price is trust: failing a lonely person is a bad headline, so we start where the stakes are low. The assumption I'm least sure of is whether families want AI involved in something this personal. If they don't, this isn't the right place for OpenAI to start.
+
+**Mission:** help older adults living alone feel part of their family's everyday life, without having to ask."
 
 ## 4. Who — the 2×2 (≈3 min)
-"One rule first, no matter what: **this AI's job is to bring people back to them, not to stand in for people.** We count success in time with real people, not time talking to the AI.
+"One rule first, no matter what: **it brings people to them, it never stands in for people.** Success is counted in time with family, not time with the AI.
 
-My axes come straight from 'worst when': **how connected they still are to family** × **what's at stake.**"
+Three parties matter: the older adult, their kids, and the care system. I'm building for the older adult, but the kids matter too: anything that adds work for them won't last. Mobility and illness are about physical care, which I'd add later because the risks are higher. Tech skills I'll design around: nobody has to open an app.
 
-| | Low stakes (everyday life) | High stakes (falls, illness, emergencies) |
+My axes come from 'worst when': **how close they are to family** × **what's at stake**."
+
+| | Low stakes (everyday) | High stakes (falls, illness) |
 |---|---|---|
-| **Still close to family** | Regular calls, just wants more of it | Family already watching out, needs alerts |
-| **Drifted apart** | **Lonely, healthy, nothing pulling family in ← start** | Alone in a crisis, needs real people fast |
+| **In regular touch** | Calls already happen, wants more | Family watching out, needs alerts |
+| **Far away and busy** | **Watching family from outside ← start** | Alone in a crisis, needs real people fast |
 
-"I'd start bottom-left: drifted apart, low stakes. If we do nothing, loneliness spreads into everything else: eating, health, going out. It's the root, not one symptom.
+"I'd start bottom-left. If we do nothing, loneliness spreads into eating, health and going out. The top-left needs us least: they already talk. By 'far away' I mean distance and busy lives, not a falling-out. An estranged family is a different problem, and not one this should try to fix. I'd skip high stakes for now: when a life is at risk, I don't want a model to be the one responding."
 
-I'd **skip high stakes for now.** When a life is at risk, I don't trust a model to be the one who responds. That needs people and emergency services, and we can add it once reliability is proven."
-
-## 5. Pains (≈3 min)
-"Steph is 72. His wife passed last year. His kids live in other cities with kids of their own. He stays in the house they grew up in because it holds the memories, and he won't move to a senior center.
+## 5. Pains (≈2.5 min)
+"Steph is 72. His wife passed last year. His kids live in other cities. He stays in the house they grew up in, because it holds the memories.
 
 **His sentence:** 'I want to be part of my family's life, but I don't want to bother them, so I just wait.'
 
-His pains:
-1. **He's left out of everyday family moments.** He hears about the recital a week later.
+1. **He misses the moments.** He sees Sarah's recital on Instagram a week later.
 2. **He won't ask to be included,** because he doesn't want to be a burden.
-3. **When they do call, it's two minutes,** with nothing specific to talk about.
+3. **Even when he's there, he's not seen.** On a group call he's a face nobody talks to.
+4. Heavy groceries and broken appliances are real, but they're about tasks, not loneliness, so I'll set them aside.
 
-I'll solve the first two, the two halves of his sentence. The third gets better on its own once he's part of the moments. I'm leaving out making new friends nearby for now: it matters, but it needs him to go out, which he finds hard."
+I'll solve 1 and 2, the two halves of his sentence, and keep 3 in mind."
 
 ## 6. Solutions → MVP (≈5 min)
-"**S1, small:** a daily voice check-in that asks how he's doing and plans his day. It fills the day, but doesn't bring family any closer.
+"**S1: recreate his wife's voice from old recordings so he can talk to her.** It fails my rule. It stands in for a person, it can get in the way of grieving, and she can't consent. I wouldn't build it.
 
-**S2, medium:** a matcher for neighbors and activities, like coffee with someone four houses down. It adds people, but it needs him to go out. Strangers also bring scam risk, so it would need verified identities, public places first, and never anything about money.
-
-**S3, ambitious: a family agent.** Today every AI works for one person. This one sits across a family. His daughter's ChatGPT already knows Sarah's recital is tonight. It asks her, 'Want to share this with your dad?' She taps yes, and Steph's phone rings like a normal call: 'Sarah's recital is at 7. Want to watch live?' He just says yes.
-- **No app for Steph.** It rings him, or he talks to it.
-- **The kids choose what's shared.** Nothing is shared by default.
+**S2: a family agent.** Today every AI works for one person; this one works across a family. His daughter's ChatGPT knows Sarah's recital is tonight and asks, 'Share this with Dad?' She taps yes. At 6:50 Steph's phone rings like a normal call: 'Sarah's on in ten minutes. Want to watch?' And it's two-way: Sarah's family sees him too, so he's not just watching, he's there.
+- **No app for Steph.** It rings him, and he talks.
+- **Kids approve each moment in one tap.** Calendars only, nothing shared by default.
 - **It never pretends to be family,** and it never asks him for money or passwords.
 
-**My MVP is S3.** S1 fills his day but doesn't bring family closer. S2 adds people, but needs him to go out. S3 brings his family into his day without him leaving home or asking. For Steph, it means being included. For OpenAI, it means learning how one agent works across a family, sold through people who already pay. If it's unsure whether something should be shared, it asks the kid first. S2 comes next, for the weeks when family moments are thin."
+**S3: S2 plus a family space.** Grandkids leave voice notes for Grandpa anytime, and he replies by talking.
+
+**My MVP is S2.** S1 replaces a person. S3 only works once S2 does. S2 brings real people into his day without him leaving home or asking. For Steph, it means being in the moment and being seen. For OpenAI, it's a first step into family life, where Meta is strong today. If it's unsure whether to share something, it asks the kid first."
 
 ## 7. Close (≈1.5 min)
 "**My bet** is that older adults feel less alone when family comes to them, not when an AI keeps them company.
 
-**Metric + guardrail:** weekly real moments shared between him and family: a live event watched, a call that came from a shared moment. Guardrail: time talking to the AI shouldn't keep growing while time with family stays flat. If it does, we're replacing people, and I'd change the design.
+**Metric:** weekly live moments where Steph and his family see each other. **Guardrail:** his time with the AI shouldn't grow while his time with family stays flat. If it does, we're replacing people.
 
-**What would change my mind:** if kids stop sharing after the first month, the work on their side is too much, and I'd start with S2 instead.
+**What would change my mind:** if kids stop approving moments after the first month, sharing is too much work for them, and I'd test letting Steph ask the agent himself.
 
-**Imagine** Steph's phone ringing on a Tuesday morning. 'Sarah's recital is tonight. Want to watch live?' At 7pm he's in his armchair watching her dance. Afterwards she waves at the camera: 'Did you see me, Grandpa?' He never had to ask."
+**Imagine** Steph on a Saturday. His phone rings: 'Sarah's about to cut her cake. Want to see?' There she is, four years old, frosting on her face. She leans into the camera: 'Grandpa, did you see?' He says yes, out loud, and she hears him. He didn't have to ask to be there."
 
 ---
 
 ## What you did on your own vs. what needed coaching
 | On your own | Needed coaching |
 |---|---|
-| Why they live alone (kids move for work, visits once a year) | Safety specific to this prompt: scams, AI replacing people |
-| Crux: loneliness + dignity stops them asking | Crux in his own words + best/worst from the same idea |
-| Stakes axis; skip high stakes because models aren't reliable enough | Axis from the crux (connected to family), not healthy/disability |
-| Steph: wife passed, family home | Why OpenAI = kids are the way in + family-agent gap; mission about family, not "smooth" |
-| Shared family agent, solo AI → family AI | Pains re-picked to match the MVP (left out + won't ask) |
-| Kids won't share their whole calendar | No app for Steph · Imagine shows only the MVP · bet + metric + what would change my mind |
+| Cycle of life · "that one call is all they wait for" · watching family on Facebook | Safety in the first minute, turned into one rule that rejects the spouse voice |
+| Loneliness + dignity (attempt 1) | Dignity back in the crux, in his words · best/worst + "what if millions use it" |
+| Parties map · several ways to split · skip high stakes | Axes from the crux, not who they are · design around tech skills instead of picking tech-savvy |
+| Steph · five pains · pain pick matches MVP (attempt 2) | Why OpenAI: relationships gap vs. Meta/Apple, no "1%" · mission about family, not "engaging" |
+| Spouse voice, family agent, calendar privacy, Seth's permission | Nothing before solutions assumes the solution · two-way moment · bet + metric + what would change my mind |
+| Imagine with only the MVP (attempt 2) | Imagine ends on Steph being heard |
