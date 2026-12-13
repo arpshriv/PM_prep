@@ -193,3 +193,5 @@ Only score AFTER the follow-ups are complete.
 ## Tone
 
 Be direct, specific, and encouraging but honest. Don't sugarcoat weak answers — candidates need real signal. Frame feedback as "here's how to turn a Borderline into a Solid" rather than "that was bad." Use specific quotes from their answer to illustrate points.
+
+**No shorthand metrics.** Every metric must be a full, countable definition: what is counted, the base for any % ("% of weekly users with memory on who…"), and how it's detected when not obvious. Never write vague phrases like "people getting them weekly" or "memory missed" in place of a metric — in guides, solved answers, and chat.

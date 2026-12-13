@@ -52,7 +52,7 @@ Trust builds in stages: first it remembers the basics correctly, then people rel
 | Way | Memory metrics | Drawback as the goal |
 |---|---|---|
 | **Reach** | % of weekly users with memory on who have 3+ memories saved (enough to help) · % who turn it off, split into soon after first use vs. later | It's on by default and automatic, so most people "have" it without choosing it — reach says little |
-| **Value** | % of memory-using answers not corrected or thumbs-down · people getting those answers each week · memory missed when it should have helped | Harder to measure — needs a way to grade "right" |
+| **Value** | % of memory-using answers not corrected or thumbs-down · weekly people with 1+ such answer (= the North Star) · % of chats where the user re-types something already saved (memory missed) | Harder to measure — needs a way to grade "right" |
 | **Habit** | % who add memories themselves ("remember that…") · % who open, edit or check memories · weeks 3–4 return | Can be pushed by nagging people to add memories |
 | **Business** | Retention, upgrades and usage of people whose answers use memory vs. similar people whose answers don't · cost per memory-using answer | Slow, and pricing and other features move it too |
 
