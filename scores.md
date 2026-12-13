@@ -146,3 +146,10 @@ Score: Metric Framework: 3/4, Analytical Rigor: 2/4, Root Cause: 3/4, Decision Q
 Overall: Borderline (trending up — 7/10 answered unaided; needed help on target-setting, situation change, CEO number)
 Key feedback: Strong diagnosis, weak close — end every follow-up with "If ___ I'd ___ / if ___ I'd ___ · the deciding number is ___"; satisfied ≠ correct; randomize the nudge, not the behavior.
 ---
+
+## 2026-12-13 — OpenAI — Product Execution (Launched) — ChatGPT Memory: measure success (+3 follow-ups)
+Question: ChatGPT's memory feature has been live for over a year. You're the new PM. How would you measure its success? Follow-ups: adoption goal vs. North Star · NS +20% but turn-offs/deletions 3x · VP: on by default + auto-save without asking
+Score: Metric Framework: 3/4, Analytical Rigor: 2/4, Root Cause: 3/4, Decision Quality: 2/4, AI-Specific: 2/4
+Overall: Borderline (clear structure — risk up front, four ways with drawbacks, cost-sorted guardrails; FU2 and FU3 strong)
+Key feedback: NS needs a way to count it (memory-used log + no correction) and the goal must be set on the NS, not adoption; name memory-specific harms (sensitive, stale, surfaced at the wrong moment); end with the call, not a recap.
+---
