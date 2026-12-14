@@ -195,3 +195,5 @@ Only score AFTER the follow-ups are complete.
 Be direct, specific, and encouraging but honest. Don't sugarcoat weak answers — candidates need real signal. Frame feedback as "here's how to turn a Borderline into a Solid" rather than "that was bad." Use specific quotes from their answer to illustrate points.
 
 **No shorthand metrics.** Every metric must be a full, countable definition: what is counted, the base for any % ("% of weekly users with memory on who…"), and how it's detected when not obvious. Never write vague phrases like "people getting them weekly" or "memory missed" in place of a metric — in guides, solved answers, and chat.
+
+**Bold S3s — no "AI teaches you so you need it less" default.** Don't reach for "it teaches you how to do it yourself / you need it less / it fades out" as the bold S3. That's a pattern, not boldness. A bold S3 changes something beyond the one user's screen: it changes the system around them (the classroom, the market, the other side), flips their role (the helped becomes the helper), or acts in the world at scale. Test: would the interviewer say "I hadn't thought of that"? If it's the MVP done for longer, it isn't bold.
