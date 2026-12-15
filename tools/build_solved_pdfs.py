@@ -21,6 +21,32 @@ def pdf_from_md(parts, out, toc_title=None):
             "--metadata", f"pagetitle={toc_title or 'x'}", "-c", os.path.join(ROOT, "tools/solved.css"), "-o", html]
     subprocess.run(args, check=True, stderr=subprocess.DEVNULL)
     subprocess.run(["node", "tools/render_pdf.js", html, out], check=True)
+
+def add_toc_links(out, titles, ntoc):
+    """Make each contents-page title jump to the first later page that shows that title."""
+    import pdfplumber
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.annotations import Link
+    norm = lambda t: re.sub(r"[^a-z0-9]", "", t.lower())
+    with pdfplumber.open(out) as pdf:
+        texts = [norm(pg.extract_text() or "") for pg in pdf.pages]
+        boxes = {}
+        for i in range(ntoc):
+            pg = pdf.pages[i]
+            for ln in pg.extract_text_lines():
+                for t in titles:
+                    if t not in boxes and norm(ln["text"]).startswith(norm(t)[:30]):
+                        boxes[t] = (i, ln["x0"], pg.height - ln["bottom"], ln["x1"], pg.height - ln["top"])
+                        break
+    w = PdfWriter(clone_from=out); last = ntoc; n = 0
+    for t in titles:
+        key = norm(t)[:40]
+        tgt = next((j for j in range(last, len(texts)) if key in texts[j]), None)
+        if tgt is None or t not in boxes: continue
+        last = tgt; i, x0, y0, x1, y1 = boxes[t]
+        w.add_annotation(page_number=i, annotation=Link(rect=(x0 - 2, y0 - 2, x1 + 2, y1 + 2), target_page_index=tgt)); n += 1
+    w.write(out)
+    return n
 def build(kind, title):
     base, adds = f"tools/base-{kind}.pdf", f"tools/solved-{kind}-additions.list"
     titles = [t.strip() for t in open(f"tools/base-{kind}.titles", encoding="utf-8") if t.strip()]
@@ -43,7 +69,9 @@ def build(kind, title):
         pdf_from_md(parts, os.path.join(tmp, "adds.pdf"), title); pieces.append(os.path.join(tmp, "adds.pdf"))
     out = f"OpenAI_Solved_{kind.upper()}.pdf"
     subprocess.run(["pdfunite", *pieces, out], check=True)
+    ntoc = int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", pieces[0]], capture_output=True, text=True).stdout).group(1))
+    links = add_toc_links(out, titles + [r.split('|',1)[1].strip() for r in rows], ntoc)
     pages = re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", out], capture_output=True, text=True).stdout).group(1)
-    print(f"built {out} ({pages} pages, {len(titles)+len(rows)} questions)")
+    print(f"built {out} ({pages} pages, {len(titles)+len(rows)} questions, {links} contents links)")
 build("ps", "OpenAI: Solved Product Sense")
 build("pe", "OpenAI: Solved Product Execution")
