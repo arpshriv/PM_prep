@@ -40,7 +40,7 @@ def add_toc_links(out, titles, ntoc):
                         break
     w = PdfWriter(clone_from=out); last = ntoc; n = 0
     for t in titles:
-        key = norm(t)[:40]
+        key = norm(re.sub(r"^(★ REAL|PRACTICE) · ", "", t))[:40]
         tgt = next((j for j in range(last, len(texts)) if key in texts[j]), None)
         if tgt is None or t not in boxes: continue
         last = tgt; i, x0, y0, x1, y1 = boxes[t]
@@ -53,7 +53,8 @@ def build(kind, title):
     rows = [r.strip() for r in open(adds, encoding="utf-8") if r.strip() and not r.startswith("#")] if os.path.exists(adds) else []
     tmp = tempfile.mkdtemp(); pieces = []
     # new contents page
-    toc = "<h1 class='doc-title'>" + H.escape(title) + "</h1>\n<ul style='list-style:none;padding:0'>" + "".join(
+    legend = "<p style='font-size:10pt'><b>★ REAL</b> = reported from an actual OpenAI interview · <b>PRACTICE</b> = same format, not reported. Tap a title to jump to it.</p>" if kind == "ps" else ""
+    toc = "<h1 class='doc-title'>" + H.escape(title) + "</h1>\n" + legend + "<ul style='list-style:none;padding:0'>" + "".join(
         f"<li style='margin:6px 0;font-weight:600;font-size:11pt'>{H.escape(t)}</li>" for t in titles + [r.split('|',1)[1].strip() for r in rows]) + "</ul>"
     pdf_from_md([toc], os.path.join(tmp, "toc.pdf"), title); pieces.append(os.path.join(tmp, "toc.pdf"))
     # original pages, minus old contents page
