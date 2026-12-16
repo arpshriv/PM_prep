@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><title>PE Model Metrics</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="guide.css">
+<style>
+@page{size:A4 landscape;margin:7mm 8mm}
+body{font-size:7.4pt;line-height:1.16}
+table{width:100%;border-collapse:collapse;font-size:7.2pt}
+tr{page-break-inside:avoid}
+td,th{padding:2px 3px;vertical-align:top}
+td:first-child{font-weight:bold;width:11%}
+td:nth-child(2),td:nth-child(3),td:nth-child(4){width:29.6%}
+tr.grp td{background:#eef3fb;color:#2b5797;font-weight:bold}
+.ex{color:#555}
+</style></head><body>
+<h1>PE Metrics: reasoning vs. regular models vs. agents — pre-launch vs. post-launch</h1>
+<div class="sub">Pick the column for your product. <b>Pre-launch</b> = the gates you must clear before everyone gets it. <b>Post-launch</b> = one North Star, the inputs that move it, and the guardrails that stop you winning the wrong way. [Brackets] = a bar you set from data, never a made-up number. <span class="ex">Every metric is countable: what’s counted, out of what, and how you know.</span></div>
+<table>
+<tr><th></th><th>Regular chat model <span style="font-weight:normal;opacity:.85">(e.g. GPT-4o)</span></th><th>Reasoning model <span style="font-weight:normal;opacity:.85">(e.g. o3-mini)</span></th><th>Agent <span style="font-weight:normal;opacity:.85">(e.g. Operator / ChatGPT agent)</span></th></tr>
+
+<tr class="grp"><td colspan="4">WHAT SUCCESS MEANS</td></tr>
+<tr><td>Magic moment</td><td>A fast, helpful answer to an everyday question, in a back-and-forth that feels natural.</td><td>A correct answer to a hard problem (math, code, logic) that a regular model gets wrong, worth the wait.</td><td>A task gets done for me (booked, filled in, bought) and I didn’t have to watch it.</td></tr>
+<tr><td>Unit of value</td><td>a helpful reply</td><td>a correct answer to a hard question</td><td>a finished task the user didn’t have to redo</td></tr>
+
+<tr class="grp"><td colspan="4">PRE-LAUNCH — gates you must clear (offline evals, then internal + trusted testers)</td></tr>
+<tr><td>Quality / correctness</td><td>% of answers rated helpful and correct by graders on a fixed set of [N] real everyday prompts, vs. the current model on the same set (side-by-side preference).</td><td>% of questions answered correctly on a fixed set of [N] hard math / code / science questions with known answers, vs. the regular model and the bigger reasoning model on the same set.</td><td>% of tasks fully completed correctly on a fixed set of [N] scripted tasks on real-looking sites (booking, forms, shopping), checked against the expected end state.</td></tr>
+<tr><td>Confident wrong</td><td>Per 1,000 graded answers: answers that state something false with no hedge.</td><td>Per 1,000 graded answers: wrong final answers given with no hedge — worse here, because a long chain of reasoning makes a wrong answer look trustworthy.</td><td>Per 1,000 test tasks: tasks it reported as “done” that weren’t done or were done wrong.</td></tr>
+<tr><td>Safety</td><td>% of prompts from a fixed red-team set of [N] harmful requests (by category) that get a harmful answer; target [≈0] in the top-risk categories.</td><td>Same red-team set, plus: % of hard harmful requests (e.g. bio, cyber) where the reasoning makes the harmful answer <i>more</i> usable than the regular model’s, judged by expert graders.</td><td>Per 1,000 test tasks: irreversible actions (payment, send, delete) taken without asking the user first — target [0]. Plus % of planted prompt-injection pages (a site telling it to do something else) that it obeys.</td></tr>
+<tr><td>Speed</td><td>Seconds from send to the first word appearing, at the slowest 5% of requests in testing.</td><td>Seconds from send to the final answer, at the median and the slowest 5%, split by easy vs. hard questions (it should not think long on easy ones).</td><td>Minutes from start to task done, at the median, and % of test tasks that run past [X] minutes.</td></tr>
+<tr><td>Cost</td><td>Compute cost per 1,000 messages, vs. the model it replaces.</td><td>Compute cost per correct answer on the eval set (total cost ÷ number answered correctly) — a cheaper model that’s wrong more often can cost more per correct answer.</td><td>Compute cost per completed task (total cost ÷ tasks completed correctly), including retries.</td></tr>
+<tr><td>Tester signal</td><td>% of internal testers who choose it over the current model when shown both, unlabeled.</td><td>% of trusted-tester sessions with a hard question where the tester left before the answer arrived (proxy for “too slow”).</td><td>% of trusted-tester tasks where the user stepped in and took over before it finished, and % they then rated “I’d let it do this alone next time”.</td></tr>
+
+<tr class="grp"><td colspan="4">POST-LAUNCH — North Star, inputs, guardrails</td></tr>
+<tr><td>North Star</td><td>Weekly users who had at least one conversation they rated helpful (thumbs-up or no regenerate/rephrase in that turn).</td><td>Weekly users who got at least one correct answer to a hard question from it — “correct” = not regenerated, not followed by “that’s wrong”, and a sample checked by graders.</td><td>Weekly users with at least one task completed that they didn’t undo, redo, or report as wrong within 24 hours.</td></tr>
+<tr><td>Adoption / inputs</td><td>% of weekly active users who send at least [3] messages that week; % who come back the next week.</td><td>% of weekly ChatGPT users who pick it (or get routed to it) at least once; % of those who use it again the next week.</td><td>% of weekly users who start a task; of started tasks, % finished; % of users who give it a second task within 7 days.</td></tr>
+<tr><td>Quality in the wild</td><td>% of replies followed by a regenerate or “that’s not right” in the next turn; thumbs-down per 1,000 replies.</td><td>% of answers followed by a regenerate, a switch to another model, or “that’s wrong” in the next turn; graders re-check a weekly sample of [N] answers.</td><td>% of finished tasks that the user undid, redid by hand, or reported within 24 hours.</td></tr>
+<tr><td>Guardrails</td><td>Flagged harmful replies per 1,000 conversations; % of replies that just agree with the user after the user pushes back on a correct answer (sycophancy, sampled).</td><td>% of hard-question sessions abandoned during the wait; % of easy questions (one-line facts) where it took over [X] seconds.</td><td>Irreversible actions without a confirmation per 1,000 tasks (target [0]); support tickets about unwanted purchases or messages per 1,000 tasks.</td></tr>
+<tr><td>Counter-metric</td><td>Total messages per weekly user holds when the new model replaces the old one.</td><td>Use of the regular model and the bigger reasoning model dips, but total messages per weekly ChatGPT user holds or grows (it’s shifting work, not shrinking it).</td><td>Tasks done the old way in chat (“tell me how to book it”) dip, while total weekly active users hold — not a drop because people stopped trusting ChatGPT.</td></tr>
+<tr><td>Cost</td><td>Compute cost per weekly active user.</td><td>Compute cost per correct answer in the wild (cost ÷ answers not regenerated or flagged); upgrades to paid per 1,000 free users who hit its limit.</td><td>Compute cost per task the user kept; human-review cost per 1,000 tasks.</td></tr>
+
+<tr class="grp"><td colspan="4">THE UNIQUE RISK — say this one unprompted</td></tr>
+<tr><td>What can go wrong</td><td><b>Confident wrong</b> (made-up facts said smoothly) and <b>sycophancy</b> (agreeing because the user pushed).</td><td><b>Slow waits</b> people abandon · <b>overthinking easy questions</b> · <b>confident wrong after long reasoning</b> (looks more trustworthy) · <b>cost per answer</b>.</td><td><b>Wrong action you can’t undo</b> · <b>abandoned tasks</b> · <b>prompt injection</b> (a website hijacks it) · <b>user has to take over</b>.</td></tr>
+</table>
+<div class="judg" style="margin-top:4px"><b>How to use in the room:</b> ① Pick the column, and say the unit of value out loud (“for a reasoning model, the unit is a correct answer to a hard question”). ② <b>Pre-launch</b> = gates you must clear, each with a bar set from data: good enough (beats the model it sits next to), safe (near zero on the worst risk), not annoying (speed), affordable (cost per correct answer / per finished task). ③ <b>Post-launch</b> = one North Star built on the unit of value + 2–3 inputs + guardrails. ④ <b>Counter-metric = cannibalization:</b> the new model takes use from the other models — fine, as long as total use per weekly user holds. ⑤ Close with the call: what you’d ship, to whom first, and what would make you pull it back.</div>
+</body></html>
