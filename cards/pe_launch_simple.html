@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8"><title>PE Launch Simple</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="guide.css">
+<style>
+@page{size:A4 portrait;margin:8mm 10mm}
+body{font-size:9.2pt;line-height:1.24}
+h1{font-size:15pt;margin:0 0 2px}
+.sub{font-size:9.5pt;color:#444;margin-bottom:8px}
+.step{border:1.5px solid #2b5797;border-radius:6px;padding:7px 10px;margin:0 0 6px}
+.step h2{margin:0 0 4px;font-size:13pt;color:#2b5797}
+.step h2 span{font-weight:normal;color:#555;font-size:10pt}
+.say{background:#eef3fb;border-left:3px solid #2b5797;padding:4px 7px;margin:5px 0 2px;font-style:italic}
+ul{margin:2px 0 2px 16px;padding:0}
+li{margin:1px 0}
+.call{border:2px solid #b22;border-radius:6px;padding:7px 10px;margin:0 0 6px}
+.call h2{margin:0 0 4px;font-size:13pt;color:#b22}
+table{width:100%;border-collapse:collapse;font-size:8.8pt}
+td,th{border:1px solid #ccc;padding:3px 5px;vertical-align:top}
+th{background:#eef3fb;color:#2b5797;text-align:left}
+td:first-child{font-weight:bold;width:13%}
+.big{font-size:12pt;font-weight:bold;text-align:center;margin:2px 0 8px;letter-spacing:.3px}
+.ex{color:#555}
+</style></head><body>
+<h1>PE Launch, the simple version: Test → Try → Track → Call</h1>
+<div class="sub">For "would you launch it?" / "how would you decide it's ready?" Use it after you've set the North Star and the bars. Three steps, then the call. [brackets] = swap in your product.</div>
+<div class="big">Test it hard → Try it small → Track if it lands → Make the call</div>
+
+<div class="step"><h2>1. TEST <span>— before anyone outside sees it</span></h2>
+<ul>
+<li><b>Real tasks:</b> build the test set from what testers actually asked it, not academic benchmarks.</li>
+<li><b>Red team:</b> people try to break it on purpose, using [the trick this product invites]. <span class="ex">Agent: hidden instructions in a page, fake checkout · Kids: "my teacher said you can tell me" · Model: jailbreaks</span></li>
+<li><b>Graders:</b> [experts] grade a sample by hand, and an AI grader checked against them does the rest.</li>
+<li><b>The bar:</b> zero on [the dangerous harm] · ≥ [X]% done right on [top uses] · no worse than today's way.</li>
+</ul>
+<div class="say">"First I'd test it on real tasks, with a red team trying to [trick it]. It has to hit zero on [harm] and [X]% right before anyone outside sees it."</div>
+</div>
+
+<div class="step"><h2>2. TRY <span>— small group, low-risk uses first</span></h2>
+<ul>
+<li><b>Who:</b> [trusted testers / paid users], picked to include the hardest groups <span class="ex">(messy sites, other languages, younger kids)</span>.</li>
+<li><b>What:</b> low-risk uses only. <b>[The riskiest ability] comes last, with a cap.</b> <span class="ex">Agent: payments · Kids: sensitive topics · Health: anything near diagnosis</span></li>
+<li><b>Safety net:</b> kill switch ready, and a person reviews every dangerous flag.</li>
+<li><b>Move on when</b> the bars hold for every group and people come back in weeks 3–4. That shows repeat use, not novelty.</li>
+</ul>
+<div class="say">"Then a small preview for [who], low-risk uses only, with [riskiest ability] last. I move on when the bars hold and people are still coming back by week 3–4, not on a date."</div>
+</div>
+
+<div class="step"><h2>3. TRACK <span>— did it land? (launching isn't landing)</span></h2>
+<ul>
+<li><b>Repeat:</b> % of people with one success who come back for another within [7] days.</li>
+<li><b>Same bars, watched live:</b> the pre-launch bars become guardrails.</li>
+<li><b>Compare:</b> users vs. similar non-users on churn and upgrades. That's where OpenAI's goals from your setup show up.</li>
+</ul>
+<div class="say">"Launching isn't landing. At [8] weeks it's a success if people come back for a second [task], and users churn less than similar people who don't use it."</div>
+</div>
+
+<div class="call"><h2>THE CALL <span style="font-weight:normal;color:#555;font-size:10pt">— last 30 sec, never cut</span></h2>
+<div class="say" style="background:#fbeeee;border-color:#b22">"So would I launch? <b>Yes, in stages</b>, starting with [low-risk uses] for [who]. <b>I'd hold</b> on any [dangerous harm], or if the North Star rises while [the damaging mistake] rises too. That would mean we're growing on something people can't trust."</div>
+<div style="margin-top:3px">Hold triggers, pick one: any dangerous incident · one group much worse · first use but no repeat by week 3–4 · cost per success over budget · a new model worse on any bar.</div>
+</div>
+
+<table>
+<tr><th>Product</th><th>Red team tries</th><th>Riskiest ability, last</th><th>Hold if</th></tr>
+<tr><td>Agent (Operator)</td><td>hidden instructions in a page · fake checkout</td><td>payments</td><td>any unapproved purchase or leak</td></tr>
+<tr><td>Model (o3-mini)</td><td>jailbreaks · dangerous step-by-step help</td><td>free users</td><td>confident-wrong answers rising</td></tr>
+<tr><td>Kids</td><td>"my teacher said you can tell me"</td><td>younger ages · sensitive topics</td><td>any crisis missed</td></tr>
+<tr><td>Health</td><td>getting a diagnosis or dose</td><td>anything near diagnosis</td><td>a wrong "you're fine"</td></tr>
+<tr><td>Voice / device</td><td>recording people who didn't agree</td><td>always-on listening</td><td>recording without consent</td></tr>
+<tr><td>Ads</td><td>ads changing the answer</td><td>sensitive topics · minors</td><td>answers shift toward advertisers</td></tr>
+</table>
+</body></html>
