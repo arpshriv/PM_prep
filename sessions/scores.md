@@ -19,3 +19,10 @@ Score: Metric framework: 3/4, Analytical rigor: 2/4, Root cause/segmentation: n/
 Overall: Borderline
 Key feedback: Strong harm-first opening and "wrong completion doesn't count"; add a success sentence before the North Star, eval bar + staged launch + yes/no call, and counter-metric with rule.
 ---
+
+## 2026-12-18 — OpenAI — Product Execution (drill) — Group chats success metrics
+Question: ChatGPT launched group chats (several people + ChatGPT in one conversation). How would you define success metrics?
+Score: Metric framework: 3/4, Analytical rigor: 3/4, Decision quality: 3/4, AI-specific: 2/4
+Overall: Borderline (close to Solid)
+Key feedback: Strong purpose + success sentence and quality rules (participation ≥40%, "didn't work for me" signal); add OpenAI goals up front (growth via invites), a people-based North Star with agreement built in, and a counter-metric with its rule + privacy guardrail.
+---
