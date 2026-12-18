@@ -12,3 +12,10 @@ Score: Structure: 3/4, User empathy: 3/4, Creativity: 2/4, Specificity: 3/4, Fea
 Overall: Borderline
 Key feedback: Vivid persona (Nora, kids' mockery) and institution-scorecard risk were strong, but never chose "read for me" vs "learn to read", missed that ChatGPT's own text interface is the barrier, MVP (daily phonics) clashes with her 12–15 hr days, misreading risk only raised when probed, and the metric counted usage, not reading done on her own.
 ---
+
+## 2026-12-18 — OpenAI — Product Execution (mock) — Operator success + launch
+Question: OpenAI is about to launch Operator, a browser agent. How would you evaluate success, and decide whether to launch?
+Score: Metric framework: 3/4, Analytical rigor: 2/4, Root cause/segmentation: n/a, Decision quality: 2/4 (launch call not yet answered), AI-specific: 3/4
+Overall: Borderline
+Key feedback: Strong harm-first opening and "wrong completion doesn't count"; add a success sentence before the North Star, eval bar + staged launch + yes/no call, and counter-metric with rule.
+---
